@@ -10,7 +10,7 @@ on:
       mode:
         description: "probe (check access) or fetch (download history)"
         type: choice
-        options: [probe, fetch, putwall, callwall, walls-oos, optprobe, options, pit-probe, walls-pit]
+        options: [probe, fetch, putwall, callwall, walls-oos, optprobe, options, pit-probe, walls-pit, w945-probe, walls-945]
         default: probe
       hours:
         description: "hours of downloading in this run"
@@ -79,12 +79,13 @@ jobs:
           elif [ "${{ inputs.mode }}" = callwall ]; then cd research && python putwall_fetch.py --side call --hours ${{ inputs.hours }}
           elif [ "${{ inputs.mode }}" = optprobe ]; then cd research && python options_probe.py
           elif [ "${{ inputs.mode }}" = options ]; then cd research && python options_fetch.py --hours ${{ inputs.hours }}
+          elif [ "${{ inputs.mode }}" = w945-probe ]; then cd research && python walls945_probe.py
           elif [ "${{ inputs.mode }}" = pit-probe ]; then cd research && python walls_pit_fetch.py probe
           elif [ "${{ inputs.mode }}" = walls-pit ]; then cd research && python walls_pit_fetch.py fetch --hours ${{ inputs.hours }} --start ${{ inputs.start }}
           elif [ "${{ inputs.mode }}" = walls-oos ]; then cd research && python putwall_fetch.py --side both --start 2018-11-19 --end 2023-07-31 --hours ${{ inputs.hours }}
           else python research/theta_fetch.py ${{ inputs.mode }} --hours ${{ inputs.hours }} --symbol ${{ inputs.symbol }}; fi
       - name: Save derived data
-        if: always() && inputs.mode != 'probe' && inputs.mode != 'optprobe' && inputs.mode != 'pit-probe'
+        if: always() && inputs.mode != 'probe' && inputs.mode != 'optprobe' && inputs.mode != 'pit-probe' && inputs.mode != 'w945-probe'
         run: |
           git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
           left=$(cat research/data/remaining.txt 2>/dev/null || echo 0)
@@ -97,7 +98,7 @@ jobs:
           git diff --cached --quiet || git commit -m "research: ThetaData daily history"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push && break; sleep 5; done
       - name: Continue if days are left
-        if: success() && inputs.mode != 'probe' && inputs.mode != 'optprobe' && inputs.mode != 'pit-probe' && inputs.chain
+        if: success() && inputs.mode != 'probe' && inputs.mode != 'optprobe' && inputs.mode != 'pit-probe' && inputs.mode != 'w945-probe' && inputs.chain
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
