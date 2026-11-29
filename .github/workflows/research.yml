@@ -79,6 +79,7 @@ jobs:
           elif [ "${{ inputs.mode }}" = callwall ]; then cd research && python putwall_fetch.py --side call --hours ${{ inputs.hours }}
           elif [ "${{ inputs.mode }}" = optprobe ]; then cd research && python options_probe.py
           elif [ "${{ inputs.mode }}" = options ]; then cd research && python options_fetch.py --hours ${{ inputs.hours }}
+          elif [ "${{ inputs.mode }}" = walls-945 ]; then cd research && python walls945_fetch.py --hours ${{ inputs.hours }} --start ${{ inputs.start }}
           elif [ "${{ inputs.mode }}" = w945-probe ]; then cd research && python walls945_probe.py
           elif [ "${{ inputs.mode }}" = pit-probe ]; then cd research && python walls_pit_fetch.py probe
           elif [ "${{ inputs.mode }}" = walls-pit ]; then cd research && python walls_pit_fetch.py fetch --hours ${{ inputs.hours }} --start ${{ inputs.start }}
@@ -93,6 +94,7 @@ jobs:
           if [ "${{ inputs.mode }}" = callwall ] && [ "$left" = 0 ]; then (cd research && python callwall_test.py) || true; git add research/results_callwall.* || true; fi
           if [ "${{ inputs.mode }}" = options ] && [ "$left" = 0 ]; then (cd research && python options_test.py) || true; git add research/results_options.* || true; fi
           if [ "${{ inputs.mode }}" = walls-oos ] && [ "$left" = 0 ]; then (cd research && python walls_oos.py) || true; git add research/results_walls_oos.* research/data/*_backtest.json || true; fi
+          if [ "${{ inputs.mode }}" = walls-945 ] && [ "$left" = 0 ]; then (cd research && python walls945_test.py 200) || true; git add research/results_walls945.* || true; fi
           if [ "${{ inputs.mode }}" = walls-pit ] && [ "$left" = 0 ]; then (cd research && python walls_pit_test.py 300) || true; git add research/results_walls_pit.* || true; fi
           git add research/data
           git diff --cached --quiet || git commit -m "research: ThetaData daily history"
