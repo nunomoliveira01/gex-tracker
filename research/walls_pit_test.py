@@ -24,9 +24,9 @@ def load():
     pit = pd.read_csv(ROOT / "data" / "walls_pit.csv", parse_dates=["date"]).drop_duplicates("date").set_index("date").sort_index()
     pit = pit.rename(columns={"spy_open": "open"})
     common = cur.index.intersection(pit.index)
-    cur, pit = cur.loc[common].copy(), pit.loc[common].copy()
-    cur["open"] = pit["open"]          # same real SPY opens for both versions
-    return cur, pit
+    cur = cur.loc[common].copy()
+    cur["open"] = pit.loc[common, "open"]   # same real SPY opens for both versions
+    return cur, pit                          # pit may start earlier (2016-18: never used to build the rules)
 
 
 def spy_daily(d, tr, sign):
@@ -77,7 +77,10 @@ def with_stop(d, tr, side, k):
 
 def main():
     cur, pit = load()
-    per = {**PERIODS, "all": ("2018-11-19", "2026-11-17")}
+    first = pit.index[0].strftime("%Y-%m-%d")
+    early = {"2016–18 (never seen)": (first, "2018-11-16")} if pit.index[0] < pd.Timestamp("2018-06-01") else {}
+    PER2 = {**early, **PERIODS}
+    per = {**PER2, "all": ("2018-11-19", "2026-11-17")}
     out, L = {}, ["# Test 13 — point-in-time walls, placebo walls, disaster stops (SPY terms, daily, no costs)", ""]
 
     # 1. point-in-time vs current walls
@@ -86,8 +89,9 @@ def main():
     T = {}
     for side, (ent, opp, sign) in SIDES.items():
         for lab, d in (("current", cur), ("point-in-time", pit)):
-            tr = trades(d, side, "first", "2018-11-19"); T[(side, lab)] = tr
+            tr = trades(d, side, "first", d.index[0]); T[(side, lab)] = tr
             for pn, (a, b) in per.items():
+                if lab == "current" and pn in early: continue
                 s = score(d, tr, sign, a, b); out[f"pit|{side}|{lab}|{pn}"] = s
                 L.append(f"| {NAME[side]} | {lab} | {pn} | {s['trades']} | {s['ev_pct']}% | {s['win_pct']}% | {s['worst_pct']}% | {s['sharpe']} | {s['alpha_t']} | {s['worst_fall_pct']}% |")
     same = {side: len({s['e'] for s in T[(side, 'current')]} & {s['e'] for s in T[(side, 'point-in-time')]}) for side in SIDES}
@@ -96,8 +100,8 @@ def main():
     out["pit_overlap"] = {"same_entries": same, "wall_changed_pct": moved}
 
     # 2. placebo walls on the point-in-time data, whole period
-    L += ["## 2. Placebo walls (point-in-time data, 2018–26)", "", "| Strategy | Walls | Trades | EV/trade | Sharpe | Alpha t |", "|---|---|---|---|---|---|"]
-    a, b = per["all"]
+    L += ["## 2. Placebo walls (point-in-time data, whole period)", "", "| Strategy | Walls | Trades | EV/trade | Sharpe | Alpha t |", "|---|---|---|---|---|---|"]
+    a, b = first, "2026-11-17"
     for side, (ent, opp, sign) in SIDES.items():
         real = score(pit, T[(side, "point-in-time")], sign, a, b)
         rows = [("Real", real)]
@@ -125,7 +129,7 @@ def main():
         base = T[(side, "point-in-time")]
         for k in (None, 0.01, 0.015, 0.02, 0.03):
             tr = base if k is None else with_stop(pit, base, side, k)
-            for pn, (a2, b2) in PERIODS.items():
+            for pn, (a2, b2) in PER2.items():
                 s = score(pit, tr, sign, a2, b2)
                 ns = sum(1 for x in tr if x.get("stopped") and pd.Timestamp(a2) <= x["e"] <= pd.Timestamp(b2))
                 out[f"stop|{side}|{k}|{pn}"] = {**s, "stopped": ns}
@@ -133,13 +137,14 @@ def main():
     L.append("")
 
     # 4. by year
-    L += ["## 4. By year (point-in-time trades)", "", "| Strategy | " + " | ".join(str(y) for y in range(2019, 2027)) + " |", "|---|" + "---|" * 8]
+    Y = list(range(pit.index[0].year, 2027))
+    L += ["## 4. By year (point-in-time trades)", "", "| Strategy | " + " | ".join(str(y) for y in Y) + " |", "|---|" + "---|" * len(Y)]
     for side, (ent, opp, sign) in SIDES.items():
         tr = [s for s in T[(side, "point-in-time")] if not s["open"]]
         ys = pd.Series({s["e"]: sign * (s["x_px"] / s["e_px"] - 1) for s in tr})
         g = ys.groupby(ys.index.year).mean() * 100
         out[f"year|{side}"] = {int(k): round(float(v), 3) for k, v in g.items()}
-        L.append(f"| {NAME[side]} EV/trade | " + " | ".join(f"{g.get(y, float('nan')):+.2f}%" for y in range(2019, 2027)) + " |")
+        L.append(f"| {NAME[side]} EV/trade | " + " | ".join(f"{g.get(y, float('nan')):+.2f}%" for y in Y) + " |")
 
     (ROOT / "results_walls_pit.json").write_text(json.dumps(out, indent=1, default=str))
     (ROOT / "results_walls_pit.md").write_text("\n".join(L))

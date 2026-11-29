@@ -18,6 +18,9 @@ on:
       symbol:
         description: "options symbol (SPY also downloads XSP trades)"
         default: "SPY"
+      start:
+        description: "first day for walls-pit (YYYY-MM-DD)"
+        default: "2016-01-04"
       chain:
         description: "start the next run automatically while days are left"
         type: boolean
@@ -77,7 +80,7 @@ jobs:
           elif [ "${{ inputs.mode }}" = optprobe ]; then cd research && python options_probe.py
           elif [ "${{ inputs.mode }}" = options ]; then cd research && python options_fetch.py --hours ${{ inputs.hours }}
           elif [ "${{ inputs.mode }}" = pit-probe ]; then cd research && python walls_pit_fetch.py probe
-          elif [ "${{ inputs.mode }}" = walls-pit ]; then cd research && python walls_pit_fetch.py fetch --hours ${{ inputs.hours }}
+          elif [ "${{ inputs.mode }}" = walls-pit ]; then cd research && python walls_pit_fetch.py fetch --hours ${{ inputs.hours }} --start ${{ inputs.start }}
           elif [ "${{ inputs.mode }}" = walls-oos ]; then cd research && python putwall_fetch.py --side both --start 2018-11-19 --end 2023-07-31 --hours ${{ inputs.hours }}
           else python research/theta_fetch.py ${{ inputs.mode }} --hours ${{ inputs.hours }} --symbol ${{ inputs.symbol }}; fi
       - name: Save derived data
@@ -100,7 +103,7 @@ jobs:
         run: |
           left=$(cat research/data/remaining.txt 2>/dev/null || echo 0)
           echo "days left: $left"
-          if [ "$left" -gt 0 ]; then gh workflow run research.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=${{ inputs.mode }} -f symbol=${{ inputs.symbol }}; fi
+          if [ "$left" -gt 0 ]; then gh workflow run research.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=${{ inputs.mode }} -f symbol=${{ inputs.symbol }} -f start=${{ inputs.start }}; fi
       - name: Stop terminal
         if: always()
         run: pkill -f ThetaTerminal || true; rm -f ~/theta/creds.txt
