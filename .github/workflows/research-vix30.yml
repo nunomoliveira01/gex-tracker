@@ -1,0 +1,20 @@
+name: Research - VIX 30 check
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy scipy yfinance
+      - run: cd research && python vix30_check.py
+      - run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add research/results_vix30.*
+          git diff --cached --quiet || git commit -m "research: VIX 30 check"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 7; done
