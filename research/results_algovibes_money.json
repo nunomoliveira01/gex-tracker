@@ -1,0 +1,392 @@
+{
+ "price_now": 26173,
+ "trades_per_year": 156.9,
+ "rows": {
+  "CFD, contract 1, min 0.01 lot|10000|2012-19": {
+   "return_yr_pct": 8.8,
+   "vol_pct": 10.3,
+   "sharpe": 0.86,
+   "worst_fall_pct": -19.6,
+   "beta_ndx": 0.032,
+   "alpha_pct_yr": 8.4,
+   "alpha_t": 2.36,
+   "corr_ndx": 0.05,
+   "end_equity": 20254,
+   "trades_taken": "1395/1395"
+  },
+  "CFD, contract 1, min 0.01 lot|10000|2020-26": {
+   "return_yr_pct": 13.8,
+   "vol_pct": 9.6,
+   "sharpe": 1.39,
+   "worst_fall_pct": -9.3,
+   "beta_ndx": -0.005,
+   "alpha_pct_yr": 13.5,
+   "alpha_t": 4.08,
+   "corr_ndx": -0.01,
+   "end_equity": 29858,
+   "trades_taken": "1258/1258"
+  },
+  "CFD, contract 1, min 0.01 lot|10000|2012-26": {
+   "return_yr_pct": 11.3,
+   "vol_pct": 10.0,
+   "sharpe": 1.12,
+   "worst_fall_pct": -19.6,
+   "beta_ndx": 0.007,
+   "alpha_pct_yr": 11.1,
+   "alpha_t": 4.55,
+   "corr_ndx": 0.01,
+   "end_equity": 60590,
+   "trades_taken": "2653/2653"
+  },
+  "CFD, contract 1, min 0.01 lot|100000|2012-19": {
+   "return_yr_pct": 8.8,
+   "vol_pct": 10.3,
+   "sharpe": 0.86,
+   "worst_fall_pct": -19.6,
+   "beta_ndx": 0.032,
+   "alpha_pct_yr": 8.4,
+   "alpha_t": 2.36,
+   "corr_ndx": 0.05,
+   "end_equity": 202634,
+   "trades_taken": "1395/1395"
+  },
+  "CFD, contract 1, min 0.01 lot|100000|2020-26": {
+   "return_yr_pct": 13.8,
+   "vol_pct": 9.6,
+   "sharpe": 1.39,
+   "worst_fall_pct": -9.3,
+   "beta_ndx": -0.005,
+   "alpha_pct_yr": 13.5,
+   "alpha_t": 4.07,
+   "corr_ndx": -0.01,
+   "end_equity": 299334,
+   "trades_taken": "1258/1258"
+  },
+  "CFD, contract 1, min 0.01 lot|100000|2012-26": {
+   "return_yr_pct": 11.3,
+   "vol_pct": 10.0,
+   "sharpe": 1.12,
+   "worst_fall_pct": -19.6,
+   "beta_ndx": 0.007,
+   "alpha_pct_yr": 11.1,
+   "alpha_t": 4.55,
+   "corr_ndx": 0.01,
+   "end_equity": 606664,
+   "trades_taken": "2653/2653"
+  },
+  "CFD, contract 1, min 0.1 lot|10000|2012-19": {
+   "return_yr_pct": 8.7,
+   "vol_pct": 10.2,
+   "sharpe": 0.86,
+   "worst_fall_pct": -19.5,
+   "beta_ndx": 0.032,
+   "alpha_pct_yr": 8.3,
+   "alpha_t": 2.36,
+   "corr_ndx": 0.05,
+   "end_equity": 20164,
+   "trades_taken": "1395/1395"
+  },
+  "CFD, contract 1, min 0.1 lot|10000|2020-26": {
+   "return_yr_pct": 13.5,
+   "vol_pct": 9.3,
+   "sharpe": 1.4,
+   "worst_fall_pct": -8.9,
+   "beta_ndx": -0.004,
+   "alpha_pct_yr": 13.1,
+   "alpha_t": 4.1,
+   "corr_ndx": -0.01,
+   "end_equity": 29185,
+   "trades_taken": "1258/1258"
+  },
+  "CFD, contract 1, min 0.1 lot|10000|2012-26": {
+   "return_yr_pct": 11.1,
+   "vol_pct": 9.9,
+   "sharpe": 1.12,
+   "worst_fall_pct": -19.5,
+   "beta_ndx": 0.006,
+   "alpha_pct_yr": 10.9,
+   "alpha_t": 4.55,
+   "corr_ndx": 0.01,
+   "end_equity": 59502,
+   "trades_taken": "2653/2653"
+  },
+  "CFD, contract 1, min 0.1 lot|100000|2012-19": {
+   "return_yr_pct": 8.8,
+   "vol_pct": 10.3,
+   "sharpe": 0.86,
+   "worst_fall_pct": -19.6,
+   "beta_ndx": 0.032,
+   "alpha_pct_yr": 8.4,
+   "alpha_t": 2.36,
+   "corr_ndx": 0.05,
+   "end_equity": 202545,
+   "trades_taken": "1395/1395"
+  },
+  "CFD, contract 1, min 0.1 lot|100000|2020-26": {
+   "return_yr_pct": 13.8,
+   "vol_pct": 9.6,
+   "sharpe": 1.39,
+   "worst_fall_pct": -9.3,
+   "beta_ndx": -0.005,
+   "alpha_pct_yr": 13.5,
+   "alpha_t": 4.08,
+   "corr_ndx": -0.01,
+   "end_equity": 298579,
+   "trades_taken": "1258/1258"
+  },
+  "CFD, contract 1, min 0.1 lot|100000|2012-26": {
+   "return_yr_pct": 11.3,
+   "vol_pct": 10.0,
+   "sharpe": 1.12,
+   "worst_fall_pct": -19.6,
+   "beta_ndx": 0.007,
+   "alpha_pct_yr": 11.1,
+   "alpha_t": 4.55,
+   "corr_ndx": 0.01,
+   "end_equity": 605900,
+   "trades_taken": "2653/2653"
+  },
+  "MNQ futures ($2/pt, 1 contract)|10000|2012-19": {
+   "return_yr_pct": 7.0,
+   "vol_pct": 8.9,
+   "sharpe": 0.81,
+   "worst_fall_pct": -17.3,
+   "beta_ndx": 0.025,
+   "alpha_pct_yr": 6.8,
+   "alpha_t": 2.2,
+   "corr_ndx": 0.04,
+   "end_equity": 17680,
+   "trades_taken": "1379/1395"
+  },
+  "MNQ futures ($2/pt, 1 contract)|10000|2020-26": {
+   "return_yr_pct": 2.3,
+   "vol_pct": 3.4,
+   "sharpe": 0.7,
+   "worst_fall_pct": -5.8,
+   "beta_ndx": 0.009,
+   "alpha_pct_yr": 2.2,
+   "alpha_t": 1.92,
+   "corr_ndx": 0.06,
+   "end_equity": 12162,
+   "trades_taken": "151/1258"
+  },
+  "MNQ futures ($2/pt, 1 contract)|10000|2012-26": {
+   "return_yr_pct": 8.0,
+   "vol_pct": 7.8,
+   "sharpe": 1.02,
+   "worst_fall_pct": -17.3,
+   "beta_ndx": 0.011,
+   "alpha_pct_yr": 7.8,
+   "alpha_t": 4.1,
+   "corr_ndx": 0.03,
+   "end_equity": 36710,
+   "trades_taken": "2333/2653"
+  },
+  "MNQ futures ($2/pt, 1 contract)|100000|2012-19": {
+   "return_yr_pct": 8.6,
+   "vol_pct": 10.2,
+   "sharpe": 0.86,
+   "worst_fall_pct": -19.4,
+   "beta_ndx": 0.033,
+   "alpha_pct_yr": 8.2,
+   "alpha_t": 2.35,
+   "corr_ndx": 0.05,
+   "end_equity": 200223,
+   "trades_taken": "1395/1395"
+  },
+  "MNQ futures ($2/pt, 1 contract)|100000|2020-26": {
+   "return_yr_pct": 13.2,
+   "vol_pct": 9.0,
+   "sharpe": 1.42,
+   "worst_fall_pct": -8.4,
+   "beta_ndx": -0.003,
+   "alpha_pct_yr": 12.8,
+   "alpha_t": 4.14,
+   "corr_ndx": -0.01,
+   "end_equity": 285848,
+   "trades_taken": "1258/1258"
+  },
+  "MNQ futures ($2/pt, 1 contract)|100000|2012-26": {
+   "return_yr_pct": 11.0,
+   "vol_pct": 9.7,
+   "sharpe": 1.12,
+   "worst_fall_pct": -19.4,
+   "beta_ndx": 0.007,
+   "alpha_pct_yr": 10.8,
+   "alpha_t": 4.55,
+   "corr_ndx": 0.01,
+   "end_equity": 583723,
+   "trades_taken": "2653/2653"
+  }
+ },
+ "mc": {
+  "CFD, contract 1, min 0.01 lot|10000": {
+   "1y": {
+    "trades": 157,
+    "median_return_pct": 15.9,
+    "p5_return_pct": -0.7,
+    "p95_return_pct": 38.1,
+    "prob_loss_pct": 5.9,
+    "median_max_dd_pct": -5.6,
+    "p95_worst_dd_pct": -10.3,
+    "prob_dd_over_20_pct": 0.0,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.0
+   },
+   "5y": {
+    "trades": 784,
+    "median_return_pct": 111.4,
+    "p5_return_pct": 47.5,
+    "p95_return_pct": 206.3,
+    "prob_loss_pct": 0.0,
+    "median_max_dd_pct": -9.1,
+    "p95_worst_dd_pct": -14.9,
+    "prob_dd_over_20_pct": 0.5,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.0
+   }
+  },
+  "CFD, contract 1, min 0.01 lot|100000": {
+   "1y": {
+    "trades": 157,
+    "median_return_pct": 16.2,
+    "p5_return_pct": -0.8,
+    "p95_return_pct": 37.8,
+    "prob_loss_pct": 5.9,
+    "median_max_dd_pct": -5.6,
+    "p95_worst_dd_pct": -10.3,
+    "prob_dd_over_20_pct": 0.0,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.0
+   },
+   "5y": {
+    "trades": 784,
+    "median_return_pct": 113.2,
+    "p5_return_pct": 48.7,
+    "p95_return_pct": 210.4,
+    "prob_loss_pct": 0.0,
+    "median_max_dd_pct": -9.1,
+    "p95_worst_dd_pct": -14.8,
+    "prob_dd_over_20_pct": 0.4,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.0
+   }
+  },
+  "CFD, contract 1, min 0.1 lot|10000": {
+   "1y": {
+    "trades": 157,
+    "median_return_pct": 15.3,
+    "p5_return_pct": -0.3,
+    "p95_return_pct": 35.8,
+    "prob_loss_pct": 5.4,
+    "median_max_dd_pct": -5.2,
+    "p95_worst_dd_pct": -9.7,
+    "prob_dd_over_20_pct": 0.0,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.0
+   },
+   "5y": {
+    "trades": 784,
+    "median_return_pct": 107.8,
+    "p5_return_pct": 46.4,
+    "p95_return_pct": 195.0,
+    "prob_loss_pct": 0.0,
+    "median_max_dd_pct": -8.6,
+    "p95_worst_dd_pct": -14.3,
+    "prob_dd_over_20_pct": 0.2,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.0
+   }
+  },
+  "CFD, contract 1, min 0.1 lot|100000": {
+   "1y": {
+    "trades": 157,
+    "median_return_pct": 16.1,
+    "p5_return_pct": -0.6,
+    "p95_return_pct": 37.7,
+    "prob_loss_pct": 5.9,
+    "median_max_dd_pct": -5.6,
+    "p95_worst_dd_pct": -10.3,
+    "prob_dd_over_20_pct": 0.0,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.0
+   },
+   "5y": {
+    "trades": 784,
+    "median_return_pct": 111.8,
+    "p5_return_pct": 47.3,
+    "p95_return_pct": 206.6,
+    "prob_loss_pct": 0.0,
+    "median_max_dd_pct": -9.1,
+    "p95_worst_dd_pct": -14.9,
+    "prob_dd_over_20_pct": 0.5,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.0
+   }
+  },
+  "MNQ futures ($2/pt, 1 contract)|10000": {
+   "1y": {
+    "trades": 157,
+    "median_return_pct": 0.0,
+    "p5_return_pct": 0.0,
+    "p95_return_pct": 0.0,
+    "prob_loss_pct": 0.0,
+    "median_max_dd_pct": 0.0,
+    "p95_worst_dd_pct": 0.0,
+    "prob_dd_over_20_pct": 0.0,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 100.0
+   },
+   "5y": {
+    "trades": 784,
+    "median_return_pct": 0.0,
+    "p5_return_pct": 0.0,
+    "p95_return_pct": 0.0,
+    "prob_loss_pct": 0.0,
+    "median_max_dd_pct": 0.0,
+    "p95_worst_dd_pct": 0.0,
+    "prob_dd_over_20_pct": 0.0,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 100.0
+   }
+  },
+  "MNQ futures ($2/pt, 1 contract)|100000": {
+   "1y": {
+    "trades": 157,
+    "median_return_pct": 14.5,
+    "p5_return_pct": 0.1,
+    "p95_return_pct": 33.2,
+    "prob_loss_pct": 4.9,
+    "median_max_dd_pct": -4.8,
+    "p95_worst_dd_pct": -8.8,
+    "prob_dd_over_20_pct": 0.0,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.8
+   },
+   "5y": {
+    "trades": 784,
+    "median_return_pct": 101.0,
+    "p5_return_pct": 44.8,
+    "p95_return_pct": 185.1,
+    "prob_loss_pct": 0.0,
+    "median_max_dd_pct": -8.1,
+    "p95_worst_dd_pct": -13.1,
+    "prob_dd_over_20_pct": 0.1,
+    "prob_dd_over_30_pct": 0.0,
+    "prob_half_lost_pct": 0.0,
+    "share_trades_skipped_pct": 0.4
+   }
+  }
+ }
+}
