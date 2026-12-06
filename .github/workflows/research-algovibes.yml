@@ -1,0 +1,29 @@
+name: Research - Algovibes NQ strategy (Test 17)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/cache@v4
+        with:
+          path: research/data/duka
+          key: duka-usatech-m5-v1
+      - run: pip install pandas numpy
+      - run: npm install --no-save dukascopy-node@latest && node research/node/duka_fetch.js research/data/duka 2012 2026
+      - run: ls -la research/data/duka | head -40
+      - run: cd research && python algovibes_test.py 0.5 && python algovibes_test.py 1.0
+      - run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add research/results_algovibes_*
+          git diff --cached --quiet || git commit -m "research: Test 17 results (Algovibes NQ)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 7; done
