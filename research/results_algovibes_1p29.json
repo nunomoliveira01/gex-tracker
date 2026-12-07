@@ -1,0 +1,124 @@
+{
+ "data": {
+  "first": "2012-01-18",
+  "last": "2026-11-27",
+  "bars": 1175840,
+  "median_spread_pts": 2.11
+ },
+ "cost_per_fill": 1.29,
+ "rows": {
+  "pre-2020 (out of sample)|full rules (trailing)": {
+   "trades": 1395,
+   "total_R": -171.1,
+   "avg_R": -0.123,
+   "median_R": -0.93,
+   "win_pct": 33.2,
+   "profit_factor": 0.84,
+   "max_dd_R": -217.9,
+   "longest_losing_streak": 22,
+   "without_best_5pct_R": -597.6,
+   "long_R": -13.7,
+   "short_R": -157.4,
+   "n_long": 723,
+   "years_positive": "4/8",
+   "by_year_R": {
+    "2012": -112.8,
+    "2013": -58.1,
+    "2014": -23.3,
+    "2015": 12.7,
+    "2016": 5.1,
+    "2017": -31.1,
+    "2018": 31.8,
+    "2019": 4.5
+   },
+   "pct_at_0.5pct_risk": -85.6,
+   "random_direction": {
+    "median_R": -393.9,
+    "best_R": -244.0,
+    "p": 0.0
+   }
+  },
+  "2020-2026 (replication)|full rules (trailing)": {
+   "trades": 1258,
+   "total_R": 190.7,
+   "avg_R": 0.152,
+   "median_R": -0.53,
+   "win_pct": 37.6,
+   "profit_factor": 1.28,
+   "max_dd_R": -22.8,
+   "longest_losing_streak": 13,
+   "without_best_5pct_R": -120.7,
+   "long_R": 135.9,
+   "short_R": 54.8,
+   "n_long": 670,
+   "years_positive": "7/7",
+   "by_year_R": {
+    "2020": 6.3,
+    "2021": 24.7,
+    "2022": 31.3,
+    "2023": 20.0,
+    "2024": 49.1,
+    "2025": 14.6,
+    "2026": 44.7
+   },
+   "pct_at_0.5pct_risk": 95.4,
+   "random_direction": {
+    "median_R": 15.1,
+    "best_R": 160.0,
+    "p": 0.0
+   }
+  },
+  "pre-2020 (out of sample)|simple exit (stop + 15:55)": {
+   "trades": 1353,
+   "total_R": -216.9,
+   "avg_R": -0.16,
+   "median_R": -1.19,
+   "win_pct": 30.5,
+   "profit_factor": 0.83,
+   "max_dd_R": -284.9,
+   "longest_losing_streak": 21,
+   "without_best_5pct_R": -705.3,
+   "long_R": -36.6,
+   "short_R": -180.3,
+   "n_long": 706,
+   "years_positive": "1/8",
+   "by_year_R": {
+    "2012": -91.4,
+    "2013": -101.6,
+    "2014": -26.7,
+    "2015": -2.0,
+    "2016": -5.3,
+    "2017": -40.3,
+    "2018": 59.2,
+    "2019": -8.6
+   },
+   "pct_at_0.5pct_risk": -108.4
+  },
+  "2020-2026 (replication)|simple exit (stop + 15:55)": {
+   "trades": 1211,
+   "total_R": 289.8,
+   "avg_R": 0.239,
+   "median_R": -1.03,
+   "win_pct": 38.8,
+   "profit_factor": 1.39,
+   "max_dd_R": -15.9,
+   "longest_losing_streak": 14,
+   "without_best_5pct_R": -61.5,
+   "long_R": 193.7,
+   "short_R": 96.0,
+   "n_long": 653,
+   "years_positive": "7/7",
+   "by_year_R": {
+    "2020": 24.5,
+    "2021": 46.6,
+    "2022": 64.8,
+    "2023": 22.7,
+    "2024": 54.4,
+    "2025": 26.6,
+    "2026": 50.1
+   },
+   "pct_at_0.5pct_risk": 144.9
+  }
+ },
+ "verdict_oos": "FAIL"
+}
