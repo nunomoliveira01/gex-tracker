@@ -128,6 +128,8 @@
   .hidden { display:none !important; }
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
   .side .cards { grid-template-columns:1fr; }
+  #mom .cards { grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); }
+  #mom .q td, #mom .q th, #rule .q td, #rule .q th { white-space:nowrap; }
   .card { position:relative; background:var(--soft); border-radius:12px; padding:10px 12px; font-size:14px; }
   .card .lbl { font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; padding-right:22px; }
   .card .close { position:absolute; top:6px; right:6px; width:22px; height:22px; font-size:13px; opacity:0; }
@@ -222,30 +224,21 @@
     <div id="chartcol"><div class="chartsgrid" id="charts"></div></div>
     <aside class="side">
       <div class="panel" data-block="rule" id="rule-panel">
-        <div class="ph"><select class="sidepick" id="sidepick" title="Choose what this panel shows">
-            <option value="walls">Both walls · conditions</option><option value="pw">Put wall long · conditions</option>
-            <option value="cw">Call wall short · conditions</option><option value="all">All strategies</option></select>
+        <div class="ph"><h2>Momentum · now</h2>
           <span class="sub" id="rule-sub"></span>
           <div class="tools"><button class="ib" data-collapse="rule" title="Collapse/expand"><span class="chev">▾</span></button><button class="ib" data-hide="rule" title="Hide (bring back in ⚙)">✕</button></div></div>
-        <div class="pb"><div id="rule"><div class="side-slot" id="side-pw"><span class="muted">loading…</span></div>
-          <div class="side-slot" id="side-cw"></div></div></div>
+        <div class="pb"><div id="rule"><span class="muted">loading…</span></div></div>
       </div>
     </aside>
   </div>
 
 
-  <div class="panel" data-block="pw" id="pw-panel">
-    <div class="ph"><h2>Put wall long · NQ</h2><span class="sub" id="pw-sub">buy NQ when SPY touches the day's put wall</span>
-      <div class="tools"><button class="ib" data-collapse="pw" title="Collapse/expand"><span class="chev">▾</span></button><button class="ib" data-hide="pw" title="Hide (bring back in ⚙)">✕</button></div></div>
-    <div class="pb"><div id="pw"><span class="muted">loading…</span></div></div>
+  <div class="panel" data-block="mom" id="mom-panel">
+    <div class="ph"><h2>Momentum strategy · Nasdaq 100</h2><span class="sub" id="mom-sub">5-minute breakouts in the direction of the trend, out by 15:55 New York</span>
+      <label class="sub" title="Your account size, used to work out the lot size (risk 0.5% per trade)">Account € <input id="momacct" type="number" min="0" step="500" style="width:90px"></label>
+      <div class="tools"><button class="ib" data-collapse="mom" title="Collapse/expand"><span class="chev">▾</span></button><button class="ib" data-hide="mom" title="Hide (bring back in ⚙)">✕</button></div></div>
+    <div class="pb"><div id="mom"><span class="muted">loading…</span></div></div>
   </div>
-
-  <div class="panel" data-block="cw" id="cw-panel">
-    <div class="ph"><h2>Call wall short · NQ</h2><span class="sub" id="cw-sub">sell NQ when SPY touches the day's call wall</span>
-      <div class="tools"><button class="ib" data-collapse="cw" title="Collapse/expand"><span class="chev">▾</span></button><button class="ib" data-hide="cw" title="Hide (bring back in ⚙)">✕</button></div></div>
-    <div class="pb"><div id="cw"><span class="muted">loading…</span></div></div>
-  </div>
-
 
   <div class="panel" data-block="margin" id="margin-panel">
     <div class="ph"><h2>Borrowed money (margin)</h2><span class="sub">JP's method — "the marginal buyer"</span>
@@ -334,9 +327,8 @@ $("themebtn").onclick = () => { const d = document.documentElement.classList.tog
 // every panel and every signal card has an id; hidden = gone until turned on in ⚙; collapsed = only its title shows
 const BLOCKS = [
   ["chart", "Gamma chart", [["chart.stats", "Numbers above the chart"], ["chart.legend", "Line buttons"]]],
-  ["rule", "Live conditions · walls", []],
-  ["pw", "Put wall long · NQ", [["pw.rules", "Rules"], ["pw.now", "Now"], ["pw.pos", "Live position"], ["pw.live", "Live record"], ["pw.bt", "Backtest"]]],
-  ["cw", "Call wall short · NQ", [["cw.rules", "Rules"], ["cw.now", "Now"], ["cw.pos", "Live position"], ["cw.live", "Live record"], ["cw.bt", "Backtest"]]],
+  ["rule", "Momentum · now (side)", []],
+  ["mom", "Momentum strategy", [["mom.rules", "Rules"], ["mom.now", "Conditions"], ["mom.pos", "Position"], ["mom.live", "Live record"], ["mom.bt", "Backtest"]]],
   ["margin", "Margin", [["margin.debt", "Margin debt"], ["margin.SPX", "S&P 500"], ["margin.NDX", "Nasdaq 100"], ["margin.fx", "Dollar signal"]]],
   ["oiw", "Put block watch", [["oiw.now", "Contracts now"], ["oiw.hist", "Daily history"]]],
   ["quant", "Quant lab", [["quant.now", "Gamma now / turning"], ["quant.fuel", "Selling fuel"], ["quant.vol", "Volatility"], ["quant.week", "Expiring gamma"], ["quant.variants", "Paper variants"], ["quant.cycles", "Cycles table"]]],
@@ -372,7 +364,7 @@ const card = (id, label, html, extra = "") => isOn(id)
   ? `<div class="card" ${extra}><button class="ib close" data-hide="${id}" title="Hide this card">✕</button><div class="lbl">${label}</div>${html}</div>` : "";
 
 // chart lines that can be switched on/off
-const LINES = [["flip", "Gamma flip"], ["walls", "Live call wall / put wall"], ["strat", "Strategy walls (SPY, fixed for the day)"], ["majors", "Gamma levels (biggest +γ / −γ)"]];
+const LINES = [["flip", "Gamma flip"], ["walls", "Live call wall / put wall"], ["majors", "Gamma levels (biggest +γ / −γ)"]];
 let lineOff = new Set(store.get("lineOff", []));
 const lineOn = k => !lineOff.has(k);
 function toggleLine(k) { lineOff.has(k) ? lineOff.delete(k) : lineOff.add(k); store.set("lineOff", [...lineOff]); renderBlockList(); TICKERS.forEach(renderHead); drawAll(); }
@@ -586,7 +578,7 @@ function renderHead(t) {
       <span class="chip" title="Live: strike with the most call gamma above the price right now (updates every ~5 min) — tends to slow rallies">Call wall (live) <b class="up">${d.call_wall == null ? "–" : +d.call_wall.toFixed(2)}</b></span>
       <span class="chip muted">${d.futures ? `${d.index}${d.etf ? " + " + d.etf : ""} options · price ~${d.price_delay_min} min delayed` : `gamma as of ${d.time_et.slice(11, 16)} New York`}</span>
       ${staleNote(d)}</div>` : "";
-  const legend = isOn("chart.legend") ? [["flip", "Flip", "var(--amber)"], ["walls", "Live walls", "var(--green)"], ["strat", "Strategy walls", "var(--purple)"], ["majors", "Gamma levels", "var(--red)"]].filter(([k]) => k !== "strat" || t === "SPY")
+  const legend = isOn("chart.legend") ? [["flip", "Flip", "var(--amber)"], ["walls", "Live walls", "var(--green)"], ["majors", "Gamma levels", "var(--red)"]].filter(([k]) => k !== "strat" || t === "SPY")
     .map(([k, n, c]) => `<span class="tog ${lineOn(k) ? "" : "off"}" data-tog="${k}"><i style="background:${c}"></i>${n}</span>`).join("") : "";
   setHTML("head-" + t, stats + legend);
 }
@@ -731,7 +723,7 @@ function draw(t) {
     tags.push([y, c, label, false]); };
   if (lineOn("flip")) lvl(d.flip, C.amber, "flip " + fmt(d.flip, 1));
   if (lineOn("walls")) { lvl(d.call_wall, C.green, "call wall (live) " + d.call_wall, [2, 3]); lvl(d.put_wall, C.red, "put wall (live) " + d.put_wall, [2, 3]); }
-  if (lineOn("strat") && t === "SPY") {   // the levels the wall strategies trade on: measured at yesterday's close, fixed all day
+  if (false) {   // the levels the wall strategies trade on: measured at yesterday's close, fixed all day
     if (walls && walls.cw && walls.cw.wall_today != null) lvl(walls.cw.wall_today, C.purple, "strategy call wall " + walls.cw.wall_today, [1, 0]);
     if (walls && walls.pw && walls.pw.wall_today != null) lvl(walls.pw.wall_today, C.purple, "strategy put wall " + walls.pw.wall_today, [1, 0]); }
   if (lineOn("majors")) { lvl(d.major_pos, alpha(C.green, .8), "+γ level " + d.major_pos, [8, 3]); lvl(d.major_neg, alpha(C.red, .8), "−γ level " + d.major_neg, [8, 3]); }
@@ -788,7 +780,7 @@ function roundRect(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPat
 window.addEventListener("resize", drawAll);
 
 // ===================================================================== panels
-function refreshPanels(force) { if (force) ["rule", "side-nq", "side-pw", "side-cw", "my", "pw", "cw", "nqpc", "margin", "quant", "oiw"].forEach(id => { const el = $(id); if (el) el._h = null; }); renderMargin(); renderQuant(); renderOiw(); renderWall("pw"); renderWall("cw"); custom.forEach(c => renderWall(c.id)); }
+function refreshPanels(force) { if (force) ["rule", "mom", "margin", "quant", "oiw"].forEach(id => { const el = $(id); if (el) el._h = null; }); renderMargin(); renderQuant(); renderOiw(); renderMom(); }
 
 // ---------- my strategy: rules + scorecard
 let metrics = null;
@@ -1081,8 +1073,105 @@ function sideOut(kind, html, sub) {
   setHTML("side-" + kind, show.length > 1 ? `<h4>${esc(SIDE_NAMES[kind] || kind)}</h4>` + html : html);
   if (sub != null && show[0] === kind) $("rule-sub").innerHTML = show.length > 1 ? "" : sub;
 }
-$("sidepick").value = sidePick;
-$("sidepick").onchange = e => { sidePick = e.target.value; store.set("sidePick", sidePick); refreshPanels(true); };
+
+
+// ---------- momentum strategy (Algovibes rules, Test 17): docs/MOM_signal.json from momentum.py
+let mom = null;
+const MOM_ACCT_KEY = "momAccount";
+$("momacct").value = store.get(MOM_ACCT_KEY, 10000);
+$("momacct").onchange = e => { store.set(MOM_ACCT_KEY, Math.max(0, +e.target.value || 0)); refreshPanels(true); };
+function momLots(stopPts) {   // lots (0.01 steps, rounded down) so that the stop loses risk_pct of the account
+  const q = mom, acct = +store.get(MOM_ACCT_KEY, 10000), usd = acct * (q.eurusd || 1.16);
+  if (!stopPts || !acct) return null;
+  const byRisk = usd * q.risk_pct / 100 / (stopPts * q.contract_size), byLev = q.max_leverage * usd / ((q.now.close || 1) * q.contract_size);
+  return Math.floor(Math.min(byRisk, byLev) * 100 + 1e-9) / 100;
+}
+function renderMom() {
+  const q = mom, el = $("mom"); if (!el || !q) return;
+  const n = q.now || {}, pos = q.position, d = pos ? pos.dir : 0, cs = q.contract_size || 10;
+  const ny = s => s ? s.slice(5) : "–";
+  const sideTxt = pos ? (pos.pending ? `<span class="badge blue">signal · ${d > 0 ? "long" : "short"} at next open</span>` : `<span class="badge blue">${d > 0 ? "long" : "short"}</span>`) : `<span class="badge off">flat</span>`;
+  $("mom-sub").innerHTML = `${sideTxt} last candle ${ny(n.time)} New York · live record from ${q.start}`;
+  // conditions on the last finished candle, long and short side by side
+  const c = n.close, okL = [n.in_window, c > n.sma && n.sma_up, c > n.hh, n.er > 0.4, c > n.ub], okS = [n.in_window, c < n.sma && n.sma_dn, c < n.ll, n.er > 0.4, c < n.lb];
+  const mk = b => b ? `<span class="ok">✔</span>` : `<span class="muted">○</span>`;
+  const rowsC = [["Candle closes 09:40–15:00 NY", "", ""], [`16-candle average ${fmt(n.sma, 1)}`, "above, rising", "below, falling"],
+    ["Previous 8 candles: high / low", fmt(n.hh, 1), fmt(n.ll, 1)], [`Trend strength ${fmt(n.er, 2)} (needs &gt; 0.40)`, "", ""],
+    ["Noise band: upper / lower", fmt(n.ub, 1), fmt(n.lb, 1)]];
+  const condTbl = `<table class="q"><tr><th>Nasdaq ${fmt(c, 1)}</th><th>Long</th><th>Short</th></tr>` +
+    rowsC.map((r, i) => `<tr><td>${r[0]}</td><td>${mk(okL[i])} ${r[1]}</td><td>${mk(okS[i])} ${r[2]}</td></tr>`).join("") +
+    `<tr><td><b>Signal</b></td><td>${okL.every(Boolean) ? '<b class="ok">BUY</b>' : "–"}</td><td>${okS.every(Boolean) ? '<b class="down">SELL</b>' : "–"}</td></tr></table>`;
+  const nowTxt = `<div class="scroll">${condTbl}</div>` + `<div class="muted">All five must be true on one 5-minute candle; the trade starts at the next candle's open. Prices: Nasdaq futures from Yahoo, ~10 min late.</div>`;
+  // position + size for this account
+  let posTxt;
+  if (pos && pos.pending) {
+    const lots = momLots(pos.stop_pts);
+    posTxt = `<div class="big">${d > 0 ? "Buy" : "Sell short"} at the next open</div><div class="muted">Signal candle ${ny(pos.signal_time)} NY</div>
+      <div class="stat"><span>Stop distance</span><b>${fmt(pos.stop_pts, 1)} pts</b></div><div class="stat"><span>Size for your account</span><b>${lots == null ? "–" : fmt(lots, 2) + " lot"}</b></div>`;
+  } else if (pos) {
+    const lots = momLots(pos.stop_pts), pts = d * (pos.last - pos.entry);
+    posTxt = `<div class="big ${cls(pts)}">${d > 0 ? "Long" : "Short"} · ${sg(pts, 1)} pts · ${sg(pos.R_now, 2)} R</div>
+      <div class="stat"><span>Entry ${ny(pos.t_in)} NY</span><b>${fmt(pos.entry, 1)}</b></div>
+      <div class="stat"><span>Stop now ${Math.abs(pos.stop - (pos.entry - d * pos.stop_pts)) > 1e-6 ? "(trailing)" : "(starting)"}</span><b>${fmt(pos.stop, 1)}</b></div>
+      <div class="stat"><span>Best price so far</span><b>${fmt(pos.best, 1)}</b></div>
+      <div class="stat"><span>Last ${ny(pos.last_time)} NY</span><b>${fmt(pos.last, 1)}</b></div>
+      <div class="stat"><span>Size for your account</span><b>${lots == null ? "–" : fmt(lots, 2) + " lot"}</b></div>
+      ${lots ? `<div class="stat"><span>Open result at that size</span><b class="${cls(pts)}">${sg(pts * lots * cs, 0)} $</b></div>` : ""}
+      <div class="muted">Out at the stop or at 15:55 NY, whichever comes first.</div>`;
+  } else {
+    const lots = momLots(n.stop_pts_if_entered);
+    posTxt = `<div class="big" style="color:var(--muted)">Flat</div><div class="muted">Waiting for a signal${n.in_window ? "" : " (signals only 09:40–15:00 NY)"}.</div>
+      <div class="stat"><span>Stop if a trade started now</span><b>${fmt(n.stop_pts_if_entered, 1)} pts</b></div>
+      <div class="stat"><span>Size for your account</span><b>${lots == null ? "–" : fmt(lots, 2) + " lot"}</b></div>`;
+  }
+  posTxt += `<div class="muted" style="margin-top:4px">Size = ${q.risk_pct}% of the account lost at the stop, max ${q.max_leverage}x, CFD contract ${cs} ($${cs}/pt per lot), € at ~${fmt(q.eurusd || 1.16, 2)} $.</div>`;
+  // live record
+  const cl = q.closed || [], totR = cl.reduce((a, t) => a + t.R, 0), totP = cl.reduce((a, t) => a + t.pts, 0);
+  const liveTxt = cl.length ? `<div class="stat"><span>${cl.length} closed · ${cl.filter(t => t.R > 0).length} won</span><b class="${cls(totR)}">${sg(totR, 2)} R · ${sg(totP, 1)} pts</b></div>
+      <div class="scroll" style="max-height:260px;overflow:auto"><table class="q"><tr><th>In (NY)</th><th></th><th>Entry</th><th>Out</th><th>Exit</th><th>Pts</th><th>R</th></tr>` +
+      cl.slice().reverse().map(t => `<tr><td>${ny(t.t_in)}</td><td>${t.dir > 0 ? "long" : "short"}</td><td>${fmt(t.entry, 1)}</td><td>${t.t_out.slice(11)} <span class="muted">${esc(t.why)}</span></td><td>${fmt(t.exit, 1)}</td><td class="${cls(t.pts)}">${sg(t.pts, 1)}</td><td class="${cls(t.R)}">${sg(t.R, 2)}</td></tr>`).join("") + `</table></div>`
+    : `<span class="muted">No closed trades yet — the paper record starts ${q.start}.</span>`;
+  // backtest
+  const b = q.backtest;
+  let btTxt = `<span class="muted">Backtest not available.</span>`;
+  if (b) {
+    const P = b.periods || {}, a = b.account || {};
+    const pr = (k, lbl) => { const x = P[k] || {}; return `<tr><td>${lbl}</td><td>${x.trades ?? "–"}</td><td class="${cls(x.avg_R)}">${sg(x.avg_R, 3)}</td><td>${fmt(x.win_pct, 0)}%</td><td>${fmt(x.profit_factor, 2)}</td><td class="down">${fmt(x.max_dd_R, 0)}</td><td>${x.years_positive ?? "–"}</td></tr>`; };
+    const by = b.by_year || [], mx = Math.max(1, ...by.map(y => Math.abs(y.R)));
+    const bars = by.map(y => `<div class="stat" style="gap:6px"><span style="width:38px">${y.year}</span><span style="flex:1;display:flex;align-items:center"><i style="display:block;height:8px;border-radius:3px;width:${Math.abs(y.R) / mx * 100}%;background:${y.R >= 0 ? "var(--green)" : "var(--red)"}"></i></span><b class="${cls(y.R)}" style="width:52px;text-align:right">${sg(y.R, 0)} R</b></div>`).join("");
+    const tr = (b.trades || []).slice().reverse();
+    btTxt = `<div class="scroll"><table class="q"><tr><th>Period</th><th>Trades</th><th title="average result per trade, in units of the amount risked">Avg R</th><th>Won</th><th title="profit ÷ loss">PF</th><th>Worst fall</th><th>Years +</th></tr>
+        ${pr("2012-19", "2012–19 (unseen)")}${pr("2020-26", "2020–26")}${pr("all", "All")}</table></div>
+      <div class="stat"><span>$10,000 in 2012, 0.5% risk per trade</span><b>${a.end ? "$" + Math.round(a.end).toLocaleString("en-US") : "–"}</b></div>
+      <div class="stat muted"><span>Per year · worst fall</span><span>${sg(a.return_yr_pct, 1)}% · ${fmt(a.worst_fall_pct, 1)}%</span></div>
+      <div style="margin-top:6px">${bars}</div>
+      <details class="how" style="margin-top:8px"><summary>Last ${tr.length} backtest trades</summary><div class="scroll" style="max-height:320px;overflow-y:auto">
+      <table class="q"><tr><th>In (NY)</th><th></th><th>Entry</th><th>Out</th><th>Exit</th><th>R</th></tr>` +
+      tr.map(t => `<tr><td>${t.t_in}</td><td>${t.dir > 0 ? "long" : "short"}</td><td>${fmt(t.entry, 1)}</td><td>${t.t_out.slice(11)}</td><td>${fmt(t.exit, 1)}</td><td class="${cls(t.R)}">${sg(t.R, 2)}</td></tr>`).join("") +
+      `</table></div></details>
+      <div class="muted" style="margin-top:6px">${esc(b.data)}, Jan 2012 → Nov 2026. Costs ${fmt(b.cost_per_fill_pts, 2)} pts per fill (half of a ${fmt(q.spread_pts, 1)}-pt spread + €0.05 per 0.01 lot round trip). Costs are fixed in points, so they weigh more in the early years when the index was lower. Not investment advice.</div>`;
+  }
+  const rules = `${OL}<li><b>Chart:</b> Nasdaq 100, 5-minute candles, New York time.</li>
+    <li><b>Buy</b> when a candle closing 09:40–15:00 is: above its <b>rising</b> 16-candle average; above the <b>highest high</b> of the previous 8 candles; with trend strength (20-candle efficiency ratio) <b>above 0.40</b>; and above the upper <b>noise band</b>.</li>
+    <li><b>Sell short</b> on the mirror image (below a falling average, below the lowest low of 8, strength &gt; 0.40, below the lower band).</li>
+    <li><b>Enter</b> at the next candle's open. One trade at a time.</li>
+    <li><b>Stop</b> 2 × ATR(14) from the entry; then a <b>trailing stop</b> 3.5 × ATR behind the best price (only moves your way).</li>
+    <li><b>Close</b> anything still open at <b>15:55</b> NY. Nothing overnight.</li>
+    <li><b>Size:</b> lose ${q.risk_pct}% of the account at the stop, at most ${q.max_leverage}x.</li>
+    <li><b>Noise band:</b> max / min of today's open and yesterday's close, ± the average move from the open at that time of day over the last 14 days.</li></ol>`;
+  const html = card("mom.rules", "Rules", rules) + card("mom.now", "Conditions now", nowTxt) + card("mom.pos", "Position", posTxt) +
+    card("mom.live", "Live record (paper)", liveTxt) + card("mom.bt", "Backtest 2012–2026", btTxt);
+  if (el._h !== html) { el._h = html; el.innerHTML = `<div class="cards">${html}</div>`; }
+  // side panel
+  const side = `<div class="big" style="font-size:18px">${pos ? (pos.pending ? `Signal: ${d > 0 ? "buy" : "sell"} at next open` : `In: ${d > 0 ? "long" : "short"} ${sg(pos.R_now, 2)} R`) : "Flat — waiting"}</div>` +
+    (pos && !pos.pending ? `<div class="stat"><span>Entry · stop now</span><b>${fmt(pos.entry, 1)} · ${fmt(pos.stop, 1)}</b></div>` : "") +
+    `<div class="stat"><span>Nasdaq (last candle)</span><b>${fmt(c, 1)}</b></div>` +
+    `<table class="q"><tr><th></th><th>Long</th><th>Short</th></tr>` +
+    ["09:40–15:00 NY", "Trend average", "8-candle breakout", "Strength &gt; 0.40", "Noise band"].map((t, i) => `<tr><td>${t}</td><td>${mk(okL[i])}</td><td>${mk(okS[i])}</td></tr>`).join("") +
+    `</table><div class="muted">Details in the Momentum strategy panel below.</div>`;
+  setHTML("rule", side);
+  $("rule-sub").innerHTML = `${ny(n.time)} NY`;
+}
 
 // ---------- JP rule
 let signal = null;
@@ -1235,7 +1324,7 @@ async function gh(path, opts = {}) {
 }
 async function reloadAll() {
   await Promise.all(TICKERS.map(loadData).concat([loadStatus(),
-    getJSON("SPY_signal.json").then(j => { if (j) signal = j; }), getJSON("SPY_pc_signal.json").then(j => { if (j) pcsig = j; }), getJSON("NQ_pc_signal.json").then(j => { if (j) nqsig = j; }), getJSON("PW_signal.json").then(j => { if (j) walls.pw = j; }), getJSON("CW_signal.json").then(j => { if (j) walls.cw = j; }), loadCustom(), getJSON("strategy_metrics.json").then(j => { if (j) metrics = j; }), getJSON("SPY_quant.json").then(j => { if (j) quant = j; }),
+    getJSON("SPY_signal.json").then(j => { if (j) signal = j; }), getJSON("SPY_pc_signal.json").then(j => { if (j) pcsig = j; }), getJSON("NQ_pc_signal.json").then(j => { if (j) nqsig = j; }), getJSON("MOM_signal.json").then(j => { if (j) mom = j; }), getJSON("strategy_metrics.json").then(j => { if (j) metrics = j; }), getJSON("SPY_quant.json").then(j => { if (j) quant = j; }),
     getJSON("margin.json").then(j => { if (j) margin = j; }), getJSON("oi_watch.json").then(j => { if (j) oiw = j; })]));
   refreshPanels(); TICKERS.forEach(renderHead); drawAll();
 }

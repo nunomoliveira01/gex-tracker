@@ -137,63 +137,36 @@
       ],
       [
         "rule",
-        "Live conditions · walls",
+        "Momentum · now (side)",
         [],
         "layout"
       ],
       [
-        "pw",
-        "Put wall long · NQ",
+        "mom",
+        "Momentum strategy",
         [
           [
-            "pw.rules",
+            "mom.rules",
             "Rules"
           ],
           [
-            "pw.now",
-            "Now"
+            "mom.now",
+            "Conditions"
           ],
           [
-            "pw.pos",
-            "Live position"
+            "mom.pos",
+            "Position"
           ],
           [
-            "pw.live",
+            "mom.live",
             "Live record"
           ],
           [
-            "pw.bt",
+            "mom.bt",
             "Backtest"
           ]
         ],
-        "pw-panel"
-      ],
-      [
-        "cw",
-        "Call wall short · NQ",
-        [
-          [
-            "cw.rules",
-            "Rules"
-          ],
-          [
-            "cw.now",
-            "Now"
-          ],
-          [
-            "cw.pos",
-            "Live position"
-          ],
-          [
-            "cw.live",
-            "Live record"
-          ],
-          [
-            "cw.bt",
-            "Backtest"
-          ]
-        ],
-        "cw-panel"
+        "mom-panel"
       ],
       [
         "margin",
@@ -273,10 +246,6 @@
       [
         "walls",
         "Live call wall / put wall"
-      ],
-      [
-        "strat",
-        "Strategy walls (SPY, fixed for the day)"
       ],
       [
         "majors",

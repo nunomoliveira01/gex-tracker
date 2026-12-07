@@ -1922,6 +1922,11 @@ def _run_once(force=False, charts_only=False, file=None):
             margin_mod.maybe_build(CONFIG.get("margin"))
         except Exception as e:
             print(f"  margin indicator FAILED - {e}", file=sys.stderr)
+        try:
+            import momentum
+            momentum.run(DOCS, DATA, CONFIG.get("momentum"))
+        except Exception as e:
+            print(f"  momentum strategy FAILED - {e}", file=sys.stderr)
         for f, cfg in CONFIG.get("futures", {}).items():
             try:
                 latest[f] = run_future(f, cfg, now)
