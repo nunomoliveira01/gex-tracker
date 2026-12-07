@@ -1093,7 +1093,7 @@ function renderMom() {
   const sideTxt = pos ? (pos.pending ? `<span class="badge blue">signal · ${d > 0 ? "long" : "short"} at next open</span>` : `<span class="badge blue">${d > 0 ? "long" : "short"}</span>`) : `<span class="badge off">flat</span>`;
   $("mom-sub").innerHTML = `${sideTxt} last candle ${ny(n.time)} New York · live record from ${q.start}`;
   // conditions on the last finished candle, long and short side by side
-  const c = n.close, okL = [n.in_window, c > n.sma && n.sma_up, c > n.hh, n.er > 0.4, c > n.ub], okS = [n.in_window, c < n.sma && n.sma_dn, c < n.ll, n.er > 0.4, c < n.lb];
+  const c = n.close, has = v => v != null && c != null, okL = [n.in_window, has(n.sma) && c > n.sma && n.sma_up, has(n.hh) && c > n.hh, n.er != null && n.er > 0.4, has(n.ub) && c > n.ub], okS = [n.in_window, has(n.sma) && c < n.sma && n.sma_dn, has(n.ll) && c < n.ll, n.er != null && n.er > 0.4, has(n.lb) && c < n.lb];
   const mk = b => b ? `<span class="ok">✔</span>` : `<span class="muted">○</span>`;
   const rowsC = [["Candle closes 09:40–15:00 NY", "", ""], [`16-candle average ${fmt(n.sma, 1)}`, "above, rising", "below, falling"],
     ["Previous 8 candles: high / low", fmt(n.hh, 1), fmt(n.ll, 1)], [`Trend strength ${fmt(n.er, 2)} (needs &gt; 0.40)`, "", ""],
