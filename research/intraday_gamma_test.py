@@ -9,6 +9,7 @@ Strategy, as in the paper, checked only on the half hour (10:00 ... 15:30), ever
   sigma(t)   = average of |price(t) / open - 1| at the same time of day over the previous 14 full days
   upper(t)   = max(open, yesterday's close) x (1 + sigma(t));  lower(t) = min(open, yesterday's close) x (1 - sigma(t))
   long       while price > max(upper, VWAP);  short while price < min(lower, VWAP);  otherwise flat
+  half days (Jul 3, Dec 24, day after Thanksgiving) are not traded
   (= the paper's entry at the band with its VWAP trailing stop, except that a long is never opened below VWAP)
   fills at the half-hour price; costs 0.0035 $/share commission + 0.001 $/share slippage, each way
   "1x"   : 100% of capital, no leverage  -> the main test
@@ -46,7 +47,11 @@ def load():
     last = pd.DataFrame(P, index=h.index).ffill(axis=1).iloc[:, -1]            # the day's close (works on half days)
     h["close"] = last
     h["prev_close"] = last.shift(1)
-    h["full"] = h["n_bars"] >= 385                                              # half days are not traded
+    dt = h.index
+    half = ((dt.month == 7) & (dt.day == 3)) | ((dt.month == 12) & (dt.day == 24)) | \
+           ((dt.month == 11) & (dt.weekday == 4) & (dt.day >= 23) & (dt.day <= 29))    # 13:00 closes
+    h["full"] = ~half                                       # by calendar: halt days (Mar 2020) are kept
+
     # sigma: average |move from open| at each check over the previous 14 FULL days
     move = pd.DataFrame(np.abs(P / h["open"].to_numpy()[:, None] - 1), index=h.index, columns=CHECKS)
     full = move[h["full"]]

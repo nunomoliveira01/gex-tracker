@@ -57,7 +57,8 @@ def alpaca_month(y, m):
         return _alpaca_cache[(y, m)]
     hdr = {"APCA-API-KEY-ID": os.environ["ALPACA_KEY_ID"], "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET"]}
     start = datetime(y, m, 1, tzinfo=timezone.utc)
-    end = datetime(y + (m == 12), m % 12 + 1, 1, tzinfo=timezone.utc)
+    end = min(datetime(y + (m == 12), m % 12 + 1, 1, tzinfo=timezone.utc),
+              datetime.now(timezone.utc) - timedelta(minutes=20))       # free plan: nothing from the last 15 min
     rows, token = [], None
     while True:
         p = {"timeframe": "1Min", "start": start.isoformat(), "end": end.isoformat(), "limit": 10000,
