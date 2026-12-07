@@ -1,0 +1,92 @@
+name: Research - intraday momentum x dealer gamma (Test 18)
+
+# Step 1: mode=probe to check the data source. Step 2: mode=fetch (chains itself until every day is saved,
+# then runs the test). mode=test re-runs only the test. Raw minute bars are never saved.
+# alpaca needs repository secrets ALPACA_KEY_ID and ALPACA_SECRET (free account).
+# theta needs THETADATA_EMAIL / THETADATA_PASSWORD and ThetaData STOCK access.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [probe, fetch, test]
+        default: probe
+      source:
+        type: choice
+        options: [alpaca, theta]
+        default: alpaca
+      hours:
+        default: "5.2"
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: intraday-fetch
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas numpy yfinance
+      - uses: actions/setup-java@v4
+        if: inputs.source == 'theta' && inputs.mode != 'test'
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Start Theta Terminal
+        if: inputs.source == 'theta' && inputs.mode != 'test'
+        env:
+          TD_EMAIL: ${{ secrets.THETADATA_EMAIL }}
+          TD_PASSWORD: ${{ secrets.THETADATA_PASSWORD }}
+          TD_JAR_URL: ${{ vars.THETADATA_JAR_URL }}
+        run: |
+          if [ -z "$TD_EMAIL" ] || [ -z "$TD_PASSWORD" ]; then echo "::error::ThetaData secrets missing"; exit 1; fi
+          mkdir -p ~/theta && cd ~/theta
+          printf '%s\n%s\n' "$TD_EMAIL" "$TD_PASSWORD" > creds.txt
+          ok=0
+          for u in "$TD_JAR_URL" https://download-unstable.thetadata.us/ThetaTerminalv3.jar https://download-stable.thetadata.us/ThetaTerminalv3.jar https://download.thetadata.us/ThetaTerminalv3.jar; do
+            [ -z "$u" ] && continue
+            if curl -fsSL -o ThetaTerminalv3.jar "$u" && unzip -tq ThetaTerminalv3.jar >/dev/null 2>&1; then echo "jar from $u"; ok=1; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "::error::Could not download ThetaTerminalv3.jar"; exit 1; }
+          nohup java -Xmx6g -jar ThetaTerminalv3.jar --creds-file=creds.txt > terminal.log 2>&1 &
+          up=0
+          for i in $(seq 1 60); do curl -s -o /dev/null "http://127.0.0.1:25503/v3/option/list/symbols?format=csv" && { up=1; break; }; sleep 5; done
+          grep -viE "password|@" terminal.log | tail -20 || true
+          [ "$up" = 1 ] || { echo "::error::Theta Terminal did not start"; exit 1; }
+      - name: Fetch
+        if: inputs.mode != 'test'
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python research/intraday_fetch.py ${{ inputs.mode }} --source ${{ inputs.source }} --hours ${{ inputs.hours }}
+      - name: Test when all days are in
+        if: inputs.mode != 'probe'
+        run: |
+          left=$(cat research/data/remaining_halfhour.txt 2>/dev/null || echo 0)
+          if [ "$left" = 0 ]; then cd research && python intraday_gamma_test.py; fi
+      - name: Save
+        if: always() && inputs.mode != 'probe'
+        run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          for f in research/data/spy_halfhour.csv research/data/remaining_halfhour.txt research/results_intraday_gamma.md research/results_intraday_gamma.json; do [ -f "$f" ] && git add "$f"; done; true
+          git diff --cached --quiet || git commit -m "research: Test 18 (intraday momentum x gamma)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 7; done
+      - name: Continue if days are left
+        if: success() && inputs.mode == 'fetch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(cat research/data/remaining_halfhour.txt 2>/dev/null || echo 0)
+          if [ "$left" -gt 0 ]; then gh workflow run research-intraday.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=fetch -f source=${{ inputs.source }}; fi
+      - name: Stop terminal
+        if: always()
+        run: pkill -f ThetaTerminal || true; rm -f ~/theta/creds.txt
