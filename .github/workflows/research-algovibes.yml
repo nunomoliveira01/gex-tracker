@@ -27,8 +27,9 @@ jobs:
       - run: npm install --no-save dukascopy-node@latest && node research/node/duka_fetch.js research/data/duka 2012 2026
       - run: ls -la research/data/duka | head -40
       - run: cd research && for c in ${{ inputs.costs || '0.5 1.0' }}; do NRAND=50 python algovibes_test.py $c; done
+      - run: cd research && python momentum_backtest.py
       - run: |
           git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
-          git add research/results_algovibes_*
+          git add research/results_algovibes_* research/data/mom_backtest.json
           git diff --cached --quiet || git commit -m "research: Test 17 results (Algovibes NQ)"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 7; done

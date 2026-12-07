@@ -137,13 +137,13 @@
       ],
       [
         "rule",
-        "Live conditions \u00b7 walls",
+        "Live conditions · walls",
         [],
         "layout"
       ],
       [
         "pw",
-        "Put wall long \u00b7 NQ",
+        "Put wall long · NQ",
         [
           [
             "pw.rules",
@@ -170,7 +170,7 @@
       ],
       [
         "cw",
-        "Call wall short \u00b7 NQ",
+        "Call wall short · NQ",
         [
           [
             "cw.rules",
@@ -280,8 +280,19 @@
       ],
       [
         "majors",
-        "Gamma levels (biggest +\u03b3 / \u2212\u03b3)"
+        "Gamma levels (biggest +γ / −γ)"
       ]
     ]
+  },
+  "momentum": {
+    "name": "Momentum strategy",
+    "start": "2026-12-07 00:00",
+    "spread_pts": 1.0,
+    "commission_eur_rt_per_001_lot": 0.05,
+    "contract_size": 10,
+    "eurusd_backtest": 1.16,
+    "risk_pct": 0.5,
+    "max_leverage": 3.0,
+    "yahoo": "NQ=F"
   }
 }
