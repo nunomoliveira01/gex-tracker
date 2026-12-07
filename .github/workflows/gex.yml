@@ -49,7 +49,7 @@ jobs:
           key: docs-${{ github.run_id }}
           restore-keys: docs-
       - name: Keep the page template from the repo
-        run: git checkout -- docs/live.html
+        run: git checkout -- docs/live.html docs/blocks.js
       - name: Take snapshot
         id: run
         run: |
