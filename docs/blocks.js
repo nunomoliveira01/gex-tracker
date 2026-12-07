@@ -94,7 +94,7 @@
 
   window.BlocksEditor = function (root, opts) {
     if (!document.getElementById("bk-css")) { const st = document.createElement("style"); st.id = "bk-css"; st.textContent = STYLE; document.head.appendChild(st); }
-    let S = null, saved = "", tab = "strategies", busy = false, note = "";
+    let S = null, saved = "", tab = "tickers", busy = false, note = "";
     const dirty = () => S && JSON.stringify(S) !== saved;
     const get = (path) => path.split(".").reduce((o, k) => o == null ? o : o[k], S);
     const set = (path, v) => { const ks = path.split("."), last = ks.pop(); const o = ks.reduce((o, k) => (o[k] ??= /^\d+$/.test(k) ? [] : {}), S); o[last] = v; };
@@ -159,10 +159,10 @@
       return `<div class="bk-card"><h4>Tickers the tracker follows</h4>
           <div class="bk-f">${tags(w.tickers || [], "watchlist.tickers")}<input id="bk-newt" placeholder="Add ticker, e.g. TSLA" style="width:170px"><button class="bk-btn" data-act="addt" data-to="tickers">Add</button></div>
           <h4 style="margin-top:10px">Futures</h4><div class="bk-f">${tags(w.futures || [], "watchlist.futures")}<select id="bk-newf"><option>NQ</option><option>ES</option></select><button class="bk-btn" data-act="addt" data-to="futures">Add</button></div></div>
-        <div class="bk-card"><h4>Signals and walls</h4>
-          <div class="bk-f">Strategy signals come from <select data-bind="config.signal_ticker">${(w.tickers || ["SPY"]).concat(["SPY"]).filter((v, i, a) => a.indexOf(v) === i).map(t => `<option ${t === (c.signal_ticker || "SPY") ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
+        <div class="bk-card"><h4>Gamma and walls</h4>
+          <div class="bk-f">Gamma signals come from <select data-bind="config.signal_ticker">${(w.tickers || ["SPY"]).concat(["SPY"]).filter((v, i, a) => a.indexOf(v) === i).map(t => `<option ${t === (c.signal_ticker || "SPY") ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
           <div class="bk-f">Look for the put wall up to <input type="number" step="0.5" value="${esc(c.wall_band_pct?.put ?? 5)}" data-bind="config.wall_band_pct.put" data-num style="width:80px">% below yesterday's close, and the call wall up to <input type="number" step="0.5" value="${esc(c.wall_band_pct?.call ?? 5)}" data-bind="config.wall_band_pct.call" data-num style="width:80px">% above.</div>
-          <div class="bk-say">The backtests used 5% / 5%. A change applies from the next trading day.</div></div>
+          <div class="bk-say">These are also the walls sent to your MT5 robot (mt5_feed.json). Default 5% / 5%. A change applies from the next trading day.</div></div>
         <div class="bk-card"><h4>Open-interest alerts</h4>${oi}<button class="bk-btn" data-act="addoi">+ Add a contract to watch</button></div>`;
     }
     function layoutHTML() {
@@ -181,7 +181,7 @@
     }
     function render() {
       if (!S) { root.innerHTML = `<div class="bk"><div class="bk-msg">${esc(note || "Loading the settings…")}</div></div>`; return; }
-      const tabs = [["strategies", "Strategies"], ["tickers", "Tickers & alerts"], ["layout", "Layout"]];
+      const tabs = [["tickers", "Tickers & alerts"], ["layout", "Layout"]];   // strategy builder removed 7 Dec 2026 (site shows the momentum strategy)
       const body = tab === "strategies" ? `<div class="bk-grid">${palette()}<div>${strats().map(stratHTML).join("") || '<div class="bk-say">No strategies yet: pick one under NEW STRATEGY.</div>'}</div></div>`
         : tab === "mine" ? mineHTML() : tab === "tickers" ? tickHTML() : layoutHTML();
       const y = window.scrollY, f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.bind : null;

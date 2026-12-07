@@ -208,7 +208,7 @@
       ],
       [
         "quant",
-        "Quant lab",
+        "Gamma readings",
         [
           [
             "quant.now",
@@ -225,14 +225,6 @@
           [
             "quant.week",
             "Expiring gamma"
-          ],
-          [
-            "quant.variants",
-            "Paper variants"
-          ],
-          [
-            "quant.cycles",
-            "Cycles table"
           ]
         ],
         "quant-panel"

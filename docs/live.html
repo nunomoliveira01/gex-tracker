@@ -209,7 +209,7 @@
     <span class="pill"><span class="dot" id="livedot"></span><span id="statustext">connecting…</span></span>
     <button class="btn primary" id="refreshbtn" title="Fetch the latest data">&#8635; Refresh</button>
     <button class="btn" id="themebtn" title="Light/dark theme">☾</button>
-    <button class="btn" id="blocksbtn" title="Change strategies, tickers, alerts and layout with blocks">Blocks</button>
+    <button class="btn" id="blocksbtn" title="Change tickers, alerts and layout with blocks">Blocks</button>
     <button class="btn" id="setbtn" title="Settings: keys and what to show">⚙</button>
   </div>
 </div></div>
@@ -253,7 +253,7 @@
   </div>
 
   <div class="panel" data-block="quant" id="quant-panel">
-    <div class="ph"><h2>Quant lab · SPY</h2><span class="sub">JP's thesis measured, 5 paper versions of the rule</span>
+    <div class="ph"><h2>Gamma readings · SPY</h2><span class="sub">where dealer gamma stands, selling fuel, volatility, gamma expiring</span>
       <div class="tools"><button class="ib" data-collapse="quant" title="Collapse/expand"><span class="chev">▾</span></button><button class="ib" data-hide="quant" title="Hide (bring back in ⚙)">✕</button></div></div>
     <div class="pb"><div id="quant"><span class="muted">loading…</span></div></div>
   </div>
@@ -287,7 +287,7 @@
 </div>
 <div class="toast" id="toast"></div>
 <div class="bkwrap hidden" id="bkwrap" role="dialog" aria-label="Blocks editor"><div class="bkpanel">
-  <div class="ph"><h2>Blocks</h2><span class="sub">change the tracker's strategies, tickers, alerts and layout · saves to GitHub with your key</span>
+  <div class="ph"><h2>Blocks</h2><span class="sub">change the tracker's tickers, alerts and layout · saves to GitHub with your key</span>
     <div class="tools"><button class="ib" id="bkclose" title="Close">✕</button></div></div>
   <div class="pb"><div id="bkroot"></div></div></div></div>
 <script src="blocks.js?v=__BUILD__"></script>
@@ -331,7 +331,7 @@ const BLOCKS = [
   ["mom", "Momentum strategy", [["mom.rules", "Rules"], ["mom.now", "Conditions"], ["mom.pos", "Position"], ["mom.live", "Live record"], ["mom.bt", "Backtest"]]],
   ["margin", "Margin", [["margin.debt", "Margin debt"], ["margin.SPX", "S&P 500"], ["margin.NDX", "Nasdaq 100"], ["margin.fx", "Dollar signal"]]],
   ["oiw", "Put block watch", [["oiw.now", "Contracts now"], ["oiw.hist", "Daily history"]]],
-  ["quant", "Quant lab", [["quant.now", "Gamma now / turning"], ["quant.fuel", "Selling fuel"], ["quant.vol", "Volatility"], ["quant.week", "Expiring gamma"], ["quant.variants", "Paper variants"], ["quant.cycles", "Cycles table"]]],
+  ["quant", "Gamma readings", [["quant.now", "Gamma now / turning"], ["quant.fuel", "Selling fuel"], ["quant.vol", "Volatility"], ["quant.week", "Expiring gamma"]]],
 ];
 let hidden = new Set(store.get("hidden", [])), collapsed = new Set(store.get("collapsed", []));
 const isOn = id => !hidden.has(id);
@@ -1304,13 +1304,7 @@ function renderQuant() {
     `<td class="${cls(c.return_pct)}">${c.end ? "" : '<span class="badge blue">open</span> '}${sg(c.return_pct)}%</td><td>${c.days}</td>` +
     `<td>${c.fwd1_pct == null ? "–" : sg(c.fwd1_pct) + "%"} / ${c.fwd3_pct == null ? "–" : sg(c.fwd3_pct) + "%"} / ${c.fwd5_pct == null ? "–" : sg(c.fwd5_pct) + "%"}</td></tr>`).join("");
   setHTML("quant", `<div class="cards">${card("quant.now", "Gamma now", nowTxt)}${card("quant.fuel", "Selling fuel", fuelTxt)}
-      ${card("quant.vol", "Implied vs realised volatility", volTxt)}${card("quant.week", "Gamma expiring this week", weekTxt)}</div>
-    ${isOn("quant.variants") ? `<div class="sublbl">Paper variants (SPY points) <button class="ib" data-hide="quant.variants" title="Hide">✕</button></div>
-      <div class="scroll"><table class="q"><tr><th>Variant</th><th>Closed</th><th>Total</th><th>Worst drawdown</th><th>Open now</th></tr>${vrows}</table></div>` : ""}
-    ${isOn("quant.cycles") ? `<div class="sublbl">Cycles: gamma reaches ${q.level}bn → back to 0 <button class="ib" data-hide="quant.cycles" title="Hide">✕</button></div>
-      <div class="scroll"><table class="q"><tr><th>Start</th><th>Price</th><th>Min gamma</th><th title="selling fuel">Fuel</th><th title="implied minus realised">Impl−real</th><th>% expiring</th><th>Retail z</th><th title="% of new borrowed money losing at the start">Margin losing</th><th>Worst</th><th>Result</th><th>Days</th><th>+1d / +3d / +5d</th></tr>
-      ${crows || '<tr><td colspan="12" class="muted">no cycles yet</td></tr>'}</table></div>` : ""}
-    <details class="how" style="margin-top:10px"><summary>How to read it</summary>Recorded since ${q.first_reading} (New York). With so few cycles this proves nothing — it is for comparing the versions over the coming weeks. Older readings have no volatility or "% expiring" (recorded from 17 Nov).</details>`);
+      ${card("quant.vol", "Implied vs realised volatility", volTxt)}${card("quant.week", "Gamma expiring this week", weekTxt)}</div>`);
 }
 
 // ===================================================================== refresh / GitHub
