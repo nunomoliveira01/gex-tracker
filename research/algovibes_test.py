@@ -27,6 +27,12 @@ def load():
     m["spread"] = (j["close_a"] - j["close_b"])
     m.index = pd.to_datetime(m.index, unit="ms", utc=True).tz_convert("America/New_York").tz_localize(None)
     m = m[(m.high >= m.low) & (m.close > 0)]
+    # drop weekend bars and flat filler days (Dukascopy fills closed days with flat candles; a broker feed has none)
+    m = m[m.index.dayofweek < 5]
+    day = m.index.normalize()
+    rng_day = m.groupby(day).agg(hi=("high", "max"), lo=("low", "min"))
+    live = rng_day.index[rng_day.hi > rng_day.lo]
+    m = m[day.isin(live)]
     return m
 
 
