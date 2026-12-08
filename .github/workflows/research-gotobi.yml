@@ -1,0 +1,32 @@
+name: Research - gotobi USDJPY (Test 18)
+on:
+  workflow_dispatch:
+  push:
+    branches: [research-gotobi]
+    paths: [research/gotobi_test.py, research/node/duka_usdjpy.js, .github/workflows/research-gotobi.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/cache@v4
+        with:
+          path: research/data/usdjpy
+          key: duka-usdjpy-m1-fix-v1
+      - run: pip install pandas numpy holidays
+      - run: npm install --no-save dukascopy-node@latest && node research/node/duka_usdjpy.js research/data/usdjpy 2004 2026
+      - run: cd research && python gotobi_test.py data/usdjpy results_gotobi
+      - run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add research/results_gotobi*
+          git diff --cached --quiet || git commit -m "research: Test 18 results (gotobi USDJPY)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 7; done
