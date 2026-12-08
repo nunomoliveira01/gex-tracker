@@ -1,0 +1,23 @@
+name: Research - Algovibes recent signals check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/cache@v4
+        with:
+          path: research/data/duka
+          key: duka-usatech-m5-v1
+      - run: pip install pandas numpy
+      - run: npm install --no-save dukascopy-node@latest && node research/node/duka_fetch.js research/data/duka 2025 2026
+      - run: cd research && python algovibes_recent.py 2026-11-30

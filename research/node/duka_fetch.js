@@ -9,7 +9,7 @@ fs.mkdirSync(out, { recursive: true });
     for (const side of ['bid', 'ask']) {
       const f = `${out}/${side}_${y}.csv`;
       if (fs.existsSync(f) && y < 2026) { console.log('cached', f); continue; }
-      const to = y === 2026 ? new Date('2026-11-29') : new Date(`${y + 1}-01-01`);
+      const to = y === 2026 ? new Date(Date.now()) : new Date(`${y + 1}-01-01`);
       try {
         const rows = await getHistoricalRates({ instrument: 'usatechidxusd', dates: { from: new Date(`${y}-01-01`), to },
           timeframe: 'm5', priceType: side, format: 'json', volumes: false, batchSize: 15, pauseBetweenBatchesMs: 500, retryCount: 5 });
