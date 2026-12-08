@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/home/runner/work/gex-tracker/gex-tracker/research/gotobi_money.py", line 64, in <module>
-    s_all = daily(comm)
-            ^^^^^^^^^^^
-  File "/home/runner/work/gex-tracker/gex-tracker/research/gotobi_money.py", line 36, in daily
-    np.add.at(s.values, pos[ok], r.values[ok])
-ValueError: array to perform in place operation on is read-only
-FAILED

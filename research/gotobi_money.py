@@ -32,9 +32,9 @@ def daily(comm):
     r = RISK * (g - comm) / (STOP + SLIP + comm)
     pos = spy_r.index.searchsorted(r.index)  # same day, or next US trading day
     ok = pos < len(spy_r)
-    s = pd.Series(0.0, index=spy_r.index)
-    np.add.at(s.values, pos[ok], r.values[ok])
-    return s
+    v = np.zeros(len(spy_r))
+    np.add.at(v, pos[ok], r.values[ok])
+    return pd.Series(v, index=spy_r.index)
 
 
 def row(s, m, c):
