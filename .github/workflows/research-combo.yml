@@ -1,0 +1,20 @@
+name: Research — momentum + gotobi on one account
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  combo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy yfinance
+      - run: cd research && python bench_fetch.py && python combo_mom_gotobi.py
+      - run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add research/data/bench_daily.csv research/results_combo.* research/combo_*.csv
+          git diff --cached --quiet || git commit -m "research: momentum + gotobi combined account"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break; sleep 5; done
