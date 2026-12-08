@@ -1,0 +1,24 @@
+name: Research - gotobi USDJPY money (Test 18)
+on:
+  workflow_dispatch:
+  push:
+    branches: [research-gotobi]
+    paths: [research/gotobi_money.py, .github/workflows/research-gotobi-money.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy yfinance
+      - run: cd research && python gotobi_money.py
+      - run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add research/results_gotobi_money*
+          git diff --cached --quiet || git commit -m "research: Test 18 Sharpe/beta"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 7; done
