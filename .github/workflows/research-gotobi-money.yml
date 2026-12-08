@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas numpy yfinance
-      - run: cd research && (python gotobi_money.py > log_gotobi_money.txt 2>&1; echo "exit $?" >> log_gotobi_money.txt; cat log_gotobi_money.txt)
+      - run: cd research && { python gotobi_money.py > log_gotobi_money.txt 2>&1 || echo FAILED >> log_gotobi_money.txt; cat log_gotobi_money.txt; }
       - run: |
           git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
           git add research/results_gotobi_money* research/log_gotobi_money.txt || git add research/log_gotobi_money.txt
