@@ -2,10 +2,12 @@
 import sys
 import numpy as np
 import pandas as pd
-import algovibes_test as av
+START = sys.argv[1] if len(sys.argv) > 1 else "2026-11-23"
+sys.argv = sys.argv[:1]
+import algovibes_test as av  # noqa: E402
 
 av.COST = 0.5
-start = pd.Timestamp(sys.argv[1] if len(sys.argv) > 1 else "2026-11-23")
+start = pd.Timestamp(START)
 m = av.indicators(av.load())
 A = {k: m[k].to_numpy() for k in ("open", "high", "low", "close", "atr", "tmin")}
 A["date"] = m["date"].to_numpy()
