@@ -10,9 +10,19 @@ import yfinance as yf
 RISK, STOP, SLIP, COMM = 0.005, 12.0, 0.2, 0.7
 d = pd.read_csv("results_gotobi_days.csv", parse_dates=["date"])
 g = d[d.gotobi].set_index("date").pips
-spy = yf.download("SPY", start="2003-12-01", end="2026-12-08", auto_adjust=True, progress=False)["Close"].squeeze()
+def hist(tk):
+    for _ in range(4):
+        v = yf.Ticker(tk).history(start="2003-12-01", end="2026-12-08", interval="1d", auto_adjust=True)["Close"]
+        if len(v):
+            v.index = pd.to_datetime(v.index).tz_localize(None).normalize()
+            return v
+        __import__("time").sleep(10)
+    raise SystemExit(f"no data for {tk}")
+
+
+spy = hist("SPY")
 spy_r = spy.pct_change().dropna()
-irx = yf.download("^IRX", start="2003-12-01", end="2026-12-08", progress=False)["Close"].squeeze() / 100
+irx = hist("^IRX") / 100
 cash = (irx.reindex(spy_r.index).ffill() / 252).fillna(0)
 
 PERIODS = {"2004-15": ("2004-01-01", "2015-12-31"), "2016-26": ("2016-01-01", "2026-12-31"), "2004-26": ("2004-01-01", "2026-12-31")}
