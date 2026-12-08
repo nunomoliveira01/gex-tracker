@@ -16,9 +16,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas numpy yfinance
-      - run: cd research && python gotobi_money.py
+      - run: cd research && (python gotobi_money.py > log_gotobi_money.txt 2>&1; echo "exit $?" >> log_gotobi_money.txt; cat log_gotobi_money.txt)
       - run: |
           git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
-          git add research/results_gotobi_money*
+          git add research/results_gotobi_money* research/log_gotobi_money.txt || git add research/log_gotobi_money.txt
           git diff --cached --quiet || git commit -m "research: Test 18 Sharpe/beta"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 7; done
