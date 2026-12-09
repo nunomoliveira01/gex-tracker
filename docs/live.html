@@ -235,9 +235,22 @@
 
   <div class="panel" data-block="mom" id="mom-panel">
     <div class="ph"><h2>Momentum strategy · Nasdaq 100</h2><span class="sub" id="mom-sub">5-minute breakouts in the direction of the trend, out by 15:55 New York</span>
-      <label class="sub" title="Your account size, used to work out the lot size (risk 0.5% per trade)">Account € <input id="momacct" type="number" min="0" step="500" style="width:90px"></label>
+      <label class="sub" title="Your account size, used to work out the lot size (risk 0.5% per trade); shared with the gotobi panel">Account € <input id="momacct" type="number" min="0" step="500" style="width:90px"></label>
       <div class="tools"><button class="ib" data-collapse="mom" title="Collapse/expand"><span class="chev">▾</span></button><button class="ib" data-hide="mom" title="Hide (bring back in ⚙)">✕</button></div></div>
     <div class="pb"><div id="mom"><span class="muted">loading…</span></div></div>
+  </div>
+
+  <div class="panel" data-block="got" id="got-panel">
+    <div class="ph"><h2>Gotobi strategy · USDJPY</h2><span class="sub" id="got-sub">short the dollar at the Tokyo fix on settlement days, out 35 minutes later</span>
+      <label class="sub" title="Your account size, shared with the momentum panel">Account € <input id="gotacct" type="number" min="0" step="500" style="width:90px"></label>
+      <div class="tools"><button class="ib" data-collapse="got" title="Collapse/expand"><span class="chev">▾</span></button><button class="ib" data-hide="got" title="Hide (bring back in ⚙)">✕</button></div></div>
+    <div class="pb"><div id="got"><span class="muted">loading…</span></div></div>
+  </div>
+
+  <div class="panel" data-block="combo" id="combo-panel">
+    <div class="ph"><h2>Both strategies · one account</h2><span class="sub" id="combo-sub">momentum 0.5% + gotobi 1.75% risk per trade, sharing one balance</span>
+      <div class="tools"><button class="ib" data-collapse="combo" title="Collapse/expand"><span class="chev">▾</span></button><button class="ib" data-hide="combo" title="Hide (bring back in ⚙)">✕</button></div></div>
+    <div class="pb"><div id="combo"><span class="muted">loading…</span></div></div>
   </div>
 
   <div class="panel" data-block="margin" id="margin-panel">
@@ -329,6 +342,8 @@ const BLOCKS = [
   ["chart", "Gamma chart", [["chart.stats", "Numbers above the chart"], ["chart.legend", "Line buttons"]]],
   ["rule", "Momentum · now (side)", []],
   ["mom", "Momentum strategy", [["mom.rules", "Rules"], ["mom.now", "Conditions"], ["mom.pos", "Position"], ["mom.live", "Live record"], ["mom.bt", "Backtest"]]],
+  ["got", "Gotobi strategy", [["got.rules", "Rules"], ["got.next", "Next trades"], ["got.pos", "Position"], ["got.live", "Live record"], ["got.bt", "Backtest"]]],
+  ["combo", "Both strategies, one account", [["combo.bt", "Backtest"], ["combo.live", "Live record"]]],
   ["margin", "Margin", [["margin.debt", "Margin debt"], ["margin.SPX", "S&P 500"], ["margin.NDX", "Nasdaq 100"], ["margin.fx", "Dollar signal"]]],
   ["oiw", "Put block watch", [["oiw.now", "Contracts now"], ["oiw.hist", "Daily history"]]],
   ["quant", "Gamma readings", [["quant.now", "Gamma now / turning"], ["quant.fuel", "Selling fuel"], ["quant.vol", "Volatility"], ["quant.week", "Expiring gamma"]]],
@@ -780,7 +795,7 @@ function roundRect(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPat
 window.addEventListener("resize", drawAll);
 
 // ===================================================================== panels
-function refreshPanels(force) { if (force) ["rule", "mom", "margin", "quant", "oiw"].forEach(id => { const el = $(id); if (el) el._h = null; }); renderMargin(); renderQuant(); renderOiw(); renderMom(); }
+function refreshPanels(force) { if (force) ["rule", "mom", "got", "combo", "margin", "quant", "oiw"].forEach(id => { const el = $(id); if (el) el._h = null; }); renderMargin(); renderQuant(); renderOiw(); renderMom(); renderGot(); renderCombo(); }
 
 // ---------- my strategy: rules + scorecard
 let metrics = null;
@@ -1079,7 +1094,9 @@ function sideOut(kind, html, sub) {
 let mom = null;
 const MOM_ACCT_KEY = "momAccount";
 $("momacct").value = store.get(MOM_ACCT_KEY, 10000);
-$("momacct").onchange = e => { store.set(MOM_ACCT_KEY, Math.max(0, +e.target.value || 0)); refreshPanels(true); };
+$("momacct").onchange = e => { store.set(MOM_ACCT_KEY, Math.max(0, +e.target.value || 0)); $("gotacct").value = store.get(MOM_ACCT_KEY, 10000); refreshPanels(true); };
+$("gotacct").value = store.get(MOM_ACCT_KEY, 10000);
+$("gotacct").onchange = e => { store.set(MOM_ACCT_KEY, Math.max(0, +e.target.value || 0)); $("momacct").value = store.get(MOM_ACCT_KEY, 10000); refreshPanels(true); };
 function momLots(stopPts) {   // lots (0.01 steps, rounded down) so that the stop loses risk_pct of the account
   const q = mom, acct = +store.get(MOM_ACCT_KEY, 10000), usd = acct * (q.eurusd || 1.16);
   if (!stopPts || !acct) return null;
@@ -1101,7 +1118,10 @@ function renderMom() {
   const condTbl = `<table class="q"><tr><th>Nasdaq ${fmt(c, 1)}</th><th>Long</th><th>Short</th></tr>` +
     rowsC.map((r, i) => `<tr><td>${r[0]}</td><td>${mk(okL[i])} ${r[1]}</td><td>${mk(okS[i])} ${r[2]}</td></tr>`).join("") +
     `<tr><td><b>Signal</b></td><td>${okL.every(Boolean) ? '<b class="ok">BUY</b>' : "–"}</td><td>${okS.every(Boolean) ? '<b class="down">SELL</b>' : "–"}</td></tr></table>`;
-  const nowTxt = `<div class="scroll">${condTbl}</div>` + `<div class="muted">All five must be true on one 5-minute candle; the trade starts at the next candle's open. Prices: Nasdaq futures from Yahoo, ~10 min late.</div>`;
+  const share = q.max_cost_share ?? 0.1, costRT = 2 * (q.cost_per_fill_pts || 0.79), costPct = n.stop_pts_if_entered ? 100 * costRT / n.stop_pts_if_entered : null;
+  const costRow = `<div class="stat"><span>Cost filter: ${fmt(costRT, 2)} pts round trip vs a ${fmt(n.stop_pts_if_entered, 1)}-pt stop</span><b class="${costPct != null && costPct > share * 100 ? "down" : "ok"}">${fmt(costPct, 1)}% ${costPct != null && costPct > share * 100 ? "· would skip" : "· OK"}</b></div>`;
+  const sk = q.skipped || [];
+  const nowTxt = `<div class="scroll">${condTbl}</div>${costRow}` + `<div class="muted">All five must be true on one 5-minute candle and the cost must be under ${fmt(share * 100, 0)}% of the stop; the trade starts at the next candle's open. Prices: Nasdaq futures from Yahoo, ~10 min late.${sk.length ? ` Signals skipped by the cost filter since ${q.start}: ${sk.length}.` : ""}</div>`;
   // position + size for this account
   let posTxt;
   if (pos && pos.pending) {
@@ -1142,14 +1162,16 @@ function renderMom() {
     const tr = (b.trades || []).slice().reverse();
     btTxt = `<div class="scroll"><table class="q"><tr><th>Period</th><th>Trades</th><th title="average result per trade, in units of the amount risked">Avg R</th><th>Won</th><th title="profit ÷ loss">PF</th><th>Worst fall</th><th>Years +</th></tr>
         ${pr("2012-19", "2012–19 (unseen)")}${pr("2020-26", "2020–26")}${pr("all", "All")}</table></div>
-      <div class="stat"><span>$10,000 in 2012, 0.5% risk per trade</span><b>${a.end ? "$" + Math.round(a.end).toLocaleString("en-US") : "–"}</b></div>
+      ${b.main_case ? `<div class="stat"><span><b>With the cost filter</b> (the rules above): ${b.main_case.trades.toLocaleString("en-US")} of ${b.main_case.of.toLocaleString("en-US")} trades, first ${b.main_case.first}</span><b>$${Math.round(b.main_case.end).toLocaleString("en-US")}</b></div>
+      <div class="stat muted"><span>$10,000 at 0.5% risk · avg R · per year · worst fall</span><span>${sg(b.main_case.avg_R, 3)} R · ${sg(b.main_case.return_yr_pct, 1)}% · ${fmt(b.main_case.worst_fall_pct, 1)}%</span></div>` : ""}
+      <div class="stat"><span>Every signal, no cost filter: $10,000 in 2012, 0.5% risk</span><b>${a.end ? "$" + Math.round(a.end).toLocaleString("en-US") : "–"}</b></div>
       <div class="stat muted"><span>Per year · worst fall</span><span>${sg(a.return_yr_pct, 1)}% · ${fmt(a.worst_fall_pct, 1)}%</span></div>
       <div style="margin-top:6px">${bars}</div>
       <details class="how" style="margin-top:8px"><summary>Last ${tr.length} backtest trades</summary><div class="scroll" style="max-height:320px;overflow-y:auto">
       <table class="q"><tr><th>In (NY)</th><th></th><th>Entry</th><th>Out</th><th>Exit</th><th>R</th></tr>` +
       tr.map(t => `<tr><td>${t.t_in}</td><td>${t.dir > 0 ? "long" : "short"}</td><td>${fmt(t.entry, 1)}</td><td>${t.t_out.slice(11)}</td><td>${fmt(t.exit, 1)}</td><td class="${cls(t.R)}">${sg(t.R, 2)}</td></tr>`).join("") +
       `</table></div></details>
-      <div class="muted" style="margin-top:6px">${esc(b.data)}, Jan 2012 → Nov 2026. Costs ${fmt(b.cost_per_fill_pts, 2)} pts per fill (half of a ${fmt(q.spread_pts, 1)}-pt spread + €0.05 per 0.01 lot round trip). Costs are fixed in points, so they weigh more in the early years when the index was lower. Not investment advice.</div>`;
+      <div class="muted" style="margin-top:6px">${esc(b.data)}, Jan 2012 → Nov 2026. Costs ${fmt(b.cost_per_fill_pts, 2)} pts per fill (half of a ${fmt(q.spread_pts, 1)}-pt spread + €0.05 per 0.01 lot round trip). Costs are fixed in points, so they weigh more in the early years when the index was lower — which is why the cost filter kept the strategy out of almost every trade before 2018. The table and yearly bars count every signal. Not investment advice.</div>`;
   }
   const rules = `${OL}<li><b>Chart:</b> Nasdaq 100, 5-minute candles, New York time.</li>
     <li><b>Buy</b> when a candle closing 09:40–15:00 is: above its <b>rising</b> 16-candle average; above the <b>highest high</b> of the previous 8 candles; with trend strength (20-candle efficiency ratio) <b>above 0.40</b>; and above the upper <b>noise band</b>.</li>
@@ -1157,6 +1179,7 @@ function renderMom() {
     <li><b>Enter</b> at the next candle's open. One trade at a time.</li>
     <li><b>Stop</b> 2 × ATR(14) from the entry; then a <b>trailing stop</b> 3.5 × ATR behind the best price (only moves your way).</li>
     <li><b>Close</b> anything still open at <b>15:55</b> NY. Nothing overnight.</li>
+    <li><b>Skip</b> the trade when the round-trip cost (2 × ${fmt(q.cost_per_fill_pts, 2)} pts) is more than ${fmt((q.max_cost_share ?? 0.1) * 100, 0)}% of the stop distance.</li>
     <li><b>Size:</b> lose ${q.risk_pct}% of the account at the stop, at most ${q.max_leverage}x.</li>
     <li><b>Noise band:</b> max / min of today's open and yesterday's close, ± the average move from the open at that time of day over the last 14 days.</li></ol>`;
   const html = card("mom.rules", "Rules", rules) + card("mom.now", "Conditions now", nowTxt) + card("mom.pos", "Position", posTxt) +
@@ -1171,6 +1194,113 @@ function renderMom() {
     `</table><div class="muted">Details in the Momentum strategy panel below.</div>`;
   setHTML("rule", side);
   $("rule-sub").innerHTML = `${ny(n.time)} NY`;
+}
+
+// ---------- gotobi strategy (Test 18): docs/GOTOBI_signal.json from gotobi.py
+let got = null;
+function gotLots(price) {   // standard lots (100,000 $), 0.01 steps, so that a stopped trade loses risk_pct incl. costs
+  const q = got, acct = +store.get(MOM_ACCT_KEY, 10000), usd = acct * (q.eurusd || 1.16);
+  if (!acct || !price) return null;
+  const pipUsdPerLot = 1000 / price;   // 0.01 yen x 100,000
+  return Math.floor(usd * q.risk_pct / 100 / (q.risk_pips * pipUsdPerLot) * 100 + 1e-9) / 100;
+}
+function renderGot() {
+  const q = got, el = $("got"); if (!el || !q) return;
+  const pos = q.position, nx = q.next_days || [], px = (q.last || {}).price;
+  const dayName = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  $("got-sub").innerHTML = (pos ? `<span class="badge blue">short</span>` : `<span class="badge off">flat</span>`) +
+    ` next ${nx.length ? dayName(nx[0]) + " 00:55 UTC" : "–"} · live record from ${q.start}`;
+  const lots = gotLots(px);
+  const nextTxt = `<div class="big" style="font-size:18px">${nx.length ? (nx[0] === todayUtc ? "Today" : dayName(nx[0])) + " · sell at 00:55 UTC" : "–"}</div>
+    <div class="muted">09:55 Tokyo (00:55 UTC, 00:55 Lisbon in winter). Out at 01:30 UTC unless the stop is hit first.</div>
+    <div class="scroll"><table class="q"><tr><th>Trade day</th><th>Sell (UTC)</th><th>Buy back (UTC)</th></tr>${nx.map(d => `<tr><td>${dayName(d)} ${d.slice(0, 4)}</td><td>00:55</td><td>01:30</td></tr>`).join("")}</table></div>`;
+  let posTxt;
+  if (pos) {
+    posTxt = `<div class="big ${cls(pos.pips_now)}">Short · ${sg(pos.pips_now, 1)} pips · ${sg(pos.R_now, 2)} R</div>
+      <div class="stat"><span>Sold at 00:55 UTC</span><b>${fmt(pos.entry, 3)}</b></div><div class="stat"><span>Stop</span><b>${fmt(pos.stop, 3)}</b></div>
+      <div class="stat"><span>Last ${pos.last_time} UTC</span><b>${fmt(pos.last, 3)}</b></div>
+      <div class="stat"><span>Size for your account</span><b>${lots == null ? "–" : fmt(lots, 2) + " lot"}</b></div>
+      <div class="muted">Buy back at 01:30 UTC or at the stop.</div>`;
+  } else {
+    posTxt = `<div class="big" style="color:var(--muted)">Flat</div>
+      <div class="stat"><span>USDJPY ${q.last ? q.last.time.slice(5) + " UTC" : ""}</span><b>${fmt(px, 3)}</b></div>
+      <div class="stat"><span>Stop distance</span><b>${fmt(q.stop_pips, 0)} pips</b></div>
+      <div class="stat"><span>Size for your account</span><b>${lots == null ? "–" : fmt(lots, 2) + " lot"}</b></div>`;
+  }
+  posTxt += `<div class="muted" style="margin-top:4px">Size = ${q.risk_pct}% of the account lost if stopped (12 pips + 0.2 slippage + 0.7 commission = ${fmt(q.risk_pips, 1)} pips), 1 lot = 100,000 $, € at ~${fmt(q.eurusd || 1.16, 2)} $.</div>`;
+  const cl = q.closed || [], totR = cl.reduce((a, t) => a + t.R, 0), totP = cl.reduce((a, t) => a + t.pips, 0);
+  const liveTxt = cl.length ? `<div class="stat"><span>${cl.length} closed · ${cl.filter(t => t.R > 0).length} won</span><b class="${cls(totR)}">${sg(totR, 2)} R · ${sg(totP, 1)} pips</b></div>
+      <div class="scroll" style="max-height:260px;overflow:auto"><table class="q"><tr><th>Day</th><th>Sold</th><th>Out (UTC)</th><th>Bought</th><th>Pips</th><th>R</th></tr>` +
+      cl.slice().reverse().map(t => `<tr><td>${t.date.slice(5)}</td><td>${fmt(t.entry, 3)}</td><td>${t.t_out} <span class="muted">${esc(t.why)}</span></td><td>${fmt(t.exit, 3)}</td><td class="${cls(t.pips)}">${sg(t.pips, 1)}</td><td class="${cls(t.R)}">${sg(t.R, 2)}</td></tr>`).join("") + `</table></div>
+      <div class="muted">Yahoo mid prices (no bid/ask), so each trade pays ${fmt(q.cost_pips, 1)} pips: a ${fmt(q.spread_pips, 1)}-pip spread, 0.2 slippage, 0.7 commission.</div>`
+    : `<span class="muted">No closed trades yet — the paper record starts ${q.start}.</span>`;
+  const b = q.backtest;
+  let btTxt = `<span class="muted">Backtest not available.</span>`;
+  if (b) {
+    const P = b.periods || {}, a = b.account || {}, a12 = b.account_2012 || {};
+    const pr = (k, lbl) => { const x = P[k] || {}; return `<tr><td>${lbl}</td><td>${x.trades ?? "–"}</td><td class="${cls(x.avg_R)}">${sg(x.avg_R, 3)}</td><td>${sg(x.avg_pips, 2)}</td><td>${fmt(x.win_pct, 0)}%</td><td>${fmt(x.profit_factor, 2)}</td><td class="down">${fmt(x.max_dd_R, 0)}</td><td>${x.years_positive ?? "–"}</td></tr>`; };
+    const by = b.by_year || [], mx = Math.max(1, ...by.map(y => Math.abs(y.R)));
+    const bars = by.map(y => `<div class="stat" style="gap:6px"><span style="width:38px">${y.year}</span><span style="flex:1;display:flex;align-items:center"><i style="display:block;height:8px;border-radius:3px;width:${Math.abs(y.R) / mx * 100}%;background:${y.R >= 0 ? "var(--green)" : "var(--red)"}"></i></span><b class="${cls(y.R)}" style="width:52px;text-align:right">${sg(y.R, 0)} R</b></div>`).join("");
+    const tr = (b.trades || []).slice().reverse();
+    btTxt = `<div class="scroll"><table class="q"><tr><th>Period</th><th>Trades</th><th title="average result per trade, in units of the amount risked">Avg R</th><th title="average pips per trade after all costs">Pips</th><th>Won</th><th title="profit ÷ loss">PF</th><th>Worst fall</th><th>Years +</th></tr>
+        ${pr("2004-11", "2004–11")}${pr("2012-19", "2012–19")}${pr("2020-26", "2020–26")}${pr("all", "All")}</table></div>
+      <div class="stat"><span>$10,000 in ${(a.from || "").slice(0, 4)}, ${fmt(a.risk_pct, 2)}% risk per trade</span><b>${a.end ? "$" + Math.round(a.end).toLocaleString("en-US") : "–"}</b></div>
+      <div class="stat muted"><span>Per year · worst fall</span><span>${sg(a.return_yr_pct, 1)}% · ${fmt(a.worst_fall_pct, 1)}%</span></div>
+      <div class="stat muted"><span>From Feb 2012 (the momentum test's span)</span><span>$${Math.round(a12.end || 0).toLocaleString("en-US")} · ${sg(a12.return_yr_pct, 1)}%/yr · ${fmt(a12.worst_fall_pct, 1)}%</span></div>
+      <div style="margin-top:6px">${bars}</div>
+      <details class="how" style="margin-top:8px"><summary>Last ${tr.length} backtest trades</summary><div class="scroll" style="max-height:320px;overflow-y:auto">
+      <table class="q"><tr><th>Day</th><th>Spread</th><th></th><th>Pips</th><th>R</th></tr>` +
+      tr.map(t => `<tr><td>${t.date}</td><td>${fmt(t.spread, 1)}</td><td>${t.stopped ? '<span class="down">stop</span>' : ""}</td><td class="${cls(t.pips)}">${sg(t.pips, 1)}</td><td class="${cls(t.R)}">${sg(t.R, 2)}</td></tr>`).join("") +
+      `</table></div></details>
+      <div class="muted" style="margin-top:6px">${esc(b.data)}, 2004 → Dec 2026. Costs: ${esc(b.costs)}. The edge is small (about 1 pip a trade after costs), so the spread at 09:55 Tokyo matters. Not investment advice.</div>`;
+  }
+  const rules = `${OL}<li><b>Market:</b> USDJPY.</li>
+    <li><b>Trade days</b> ("gotobi"): the 5th, 10th, 15th, 20th, 25th and 30th of the month, plus the last day of February. If that day is a weekend or a Japanese holiday (or 31 Dec–3 Jan), use the business day before.</li>
+    <li><b>Sell</b> at <b>09:55 Tokyo</b> (00:55 UTC), the Tokyo fix, when Japanese companies' dollar buying is done.</li>
+    <li><b>Stop</b> 12 pips above the entry.</li>
+    <li><b>Buy back</b> at <b>10:30 Tokyo</b> (01:30 UTC) if the stop wasn't hit.</li>
+    <li><b>Size:</b> lose ${q.risk_pct}% of the account if stopped, commission included.</li></ol>`;
+  const html = card("got.rules", "Rules", rules) + card("got.next", "Next trades", nextTxt) + card("got.pos", "Position", posTxt) +
+    card("got.live", "Live record (paper)", liveTxt) + card("got.bt", "Backtest 2004–2026", btTxt);
+  if (el._h !== html) { el._h = html; el.innerHTML = `<div class="cards">${html}</div>`; }
+}
+
+// ---------- both strategies on one account: backtest (research/results_combo_v2.json) + live paper account
+let combo = null;
+function renderCombo() {
+  const el = $("combo"); if (!el || !combo) return;
+  const S = combo.stats || {}, B = combo.bench || {}, C = S["Both, one account"] || {};
+  const cols = [["Momentum alone", "Momentum"], ["Gotobi alone", "Gotobi"], ["Both, one account", "<b>Both</b>"], ["Old setting: 1% / 1%", "Old 1% / 1%"], ["SPY", "SPY"], ["QQQ", "QQQ"]];
+  const get = (k, f) => (S[k] || B[k] || {})[f];
+  const usd = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US");
+  const row = (lbl, f, fm) => `<tr><td>${lbl}</td>${cols.map(([k]) => `<td${k === "Both, one account" ? ' style="font-weight:700"' : ""}>${fm(get(k, f))}</td>`).join("")}</tr>`;
+  const pc = v => v == null ? "–" : fmt(v, 1) + "%";
+  const bt = `<div class="scroll"><table class="q"><tr><th>${combo.period}</th>${cols.map(c => `<th>${c[1]}</th>`).join("")}</tr>
+      ${row("$10,000 becomes", "final", usd)}${row("Return per year", "return_yr_pct", pc)}${row("Sharpe", "sharpe", v => fmt(v, 2))}
+      ${row("Worst fall", "worst_fall_pct", v => `<span class="down">${pc(v)}</span>`)}${row("Beta to SPY", "beta_SPY", v => fmt(v, 2))}
+      ${row("Alpha t-stat", "alpha_t_SPY", v => fmt(v, 2))}${row("Months with a gain", "months_positive_pct", v => v == null ? "–" : fmt(v, 0) + "%")}</table></div>
+    <div class="stat"><span>Profit from momentum · gotobi (both, one account)</span><b>${usd((C.by_strategy_usd || {}).momentum)} · ${usd((C.by_strategy_usd || {}).gotobi)}</b></div>
+    <div class="stat"><span>Correlation of their daily returns</span><b>${fmt(combo.corr, 2)}</b></div>
+    <div class="muted">Momentum ${combo.settings.momentum_risk_pct}% risk with the cost filter and a ${combo.settings.momentum_cap_x}x cap; gotobi ${combo.settings.gotobi_risk_pct}% risk; one $10,000 balance, profits kept in. Worst fall ${fmt(C.worst_fall_pct, 0)}% on ${C.worst_fall_date}; positive every year since 2016. Backtest, not investment advice.</div>`;
+  // live paper account: both closed paper records in time order, sized on the running balance
+  let live = `<span class="muted">Waiting for both live records.</span>`;
+  if (mom && got) {
+    const st = mom.start > got.start ? mom.start : got.start, acct = +store.get(MOM_ACCT_KEY, 10000) || 10000;
+    const ev = (mom.closed || []).filter(t => t.t_in >= st).map(t => ({ key: t.t_in.slice(0, 10) + " 1" + t.t_in.slice(11), when: t.t_in.slice(5) + " NY", s: "Momentum", R: t.R, risk: mom.risk_pct }))
+      .concat((got.closed || []).filter(t => t.date >= st).map(t => ({ key: t.date + " 0", when: t.date.slice(5) + " 00:55 UTC", s: "Gotobi", R: t.R, risk: got.risk_pct })))
+      .sort((a, b) => a.key < b.key ? -1 : 1);
+    let eq = acct; ev.forEach(e => { e.pnl = eq * e.risk / 100 * e.R; eq += e.pnl; e.eq = eq; });
+    const chg = eq / acct - 1;
+    live = ev.length ? `<div class="stat"><span>€${acct.toLocaleString("en-US")} on ${st} → now (${ev.length} trades)</span><b class="${cls(chg)}">€${Math.round(eq).toLocaleString("en-US")} · ${sg(chg * 100, 2)}%</b></div>
+      <div class="scroll" style="max-height:260px;overflow:auto"><table class="q"><tr><th>When</th><th>Strategy</th><th>Risk</th><th>R</th><th>€</th><th>Balance</th></tr>` +
+      ev.slice().reverse().map(e => `<tr><td>${e.when}</td><td>${e.s}</td><td>${e.risk}%</td><td class="${cls(e.R)}">${sg(e.R, 2)}</td><td class="${cls(e.pnl)}">${sg(e.pnl, 0)}</td><td>${Math.round(e.eq).toLocaleString("en-US")}</td></tr>`).join("") + `</table></div>
+      <div class="muted">Paper trades from the two panels above, in time order, each sized on the balance at the time. Account size from the box in either panel.</div>`
+      : `<span class="muted">No closed paper trades since ${st} yet.</span>`;
+  }
+  const html = card("combo.bt", "Backtest · one $10,000 account", bt) + card("combo.live", "Live record (paper) · one account", live);
+  if (el._h !== html) { el._h = html; el.innerHTML = `<div class="cards">${html}</div>`; }
+  $("combo-sub").innerHTML = `momentum ${combo.settings.momentum_risk_pct}% + gotobi ${combo.settings.gotobi_risk_pct}% risk per trade · backtest ${fmt(C.return_yr_pct, 1)}%/yr, Sharpe ${fmt(C.sharpe, 2)}, worst fall ${fmt(C.worst_fall_pct, 0)}%`;
 }
 
 // ---------- JP rule
@@ -1318,7 +1448,7 @@ async function gh(path, opts = {}) {
 }
 async function reloadAll() {
   await Promise.all(TICKERS.map(loadData).concat([loadStatus(),
-    getJSON("SPY_signal.json").then(j => { if (j) signal = j; }), getJSON("SPY_pc_signal.json").then(j => { if (j) pcsig = j; }), getJSON("NQ_pc_signal.json").then(j => { if (j) nqsig = j; }), getJSON("MOM_signal.json").then(j => { if (j) mom = j; }), getJSON("strategy_metrics.json").then(j => { if (j) metrics = j; }), getJSON("SPY_quant.json").then(j => { if (j) quant = j; }),
+    getJSON("SPY_signal.json").then(j => { if (j) signal = j; }), getJSON("SPY_pc_signal.json").then(j => { if (j) pcsig = j; }), getJSON("NQ_pc_signal.json").then(j => { if (j) nqsig = j; }), getJSON("MOM_signal.json").then(j => { if (j) mom = j; }), getJSON("GOTOBI_signal.json").then(j => { if (j) got = j; }), getJSON("COMBO_backtest.json").then(j => { if (j) combo = j; }), getJSON("strategy_metrics.json").then(j => { if (j) metrics = j; }), getJSON("SPY_quant.json").then(j => { if (j) quant = j; }),
     getJSON("margin.json").then(j => { if (j) margin = j; }), getJSON("oi_watch.json").then(j => { if (j) oiw = j; })]));
   refreshPanels(); TICKERS.forEach(renderHead); drawAll();
 }
@@ -1367,7 +1497,9 @@ const movable = () => [...$("wrap").children].filter(el => el.id && el.id !== "w
 function applyOrder() {
   const saved = store.get(ORDER_KEY, null); if (!saved) return;
   const wrap = $("wrap"), els = movable(), byId = Object.fromEntries(els.map(e => [e.id, e]));
-  saved.filter(id => byId[id]).concat(els.map(e => e.id).filter(id => !saved.includes(id))).forEach(id => wrap.appendChild(byId[id]));
+  const def = els.map(e => e.id), order = saved.filter(id => byId[id]);
+  def.forEach((id, i) => { if (order.includes(id)) return; const prev = def.slice(0, i).reverse().find(p => order.includes(p)); order.splice(prev ? order.indexOf(prev) + 1 : 0, 0, id); });
+  order.forEach(id => wrap.appendChild(byId[id]));
 }
 function saveOrder() { store.set(ORDER_KEY, movable().map(e => e.id)); }
 function addHandles() {

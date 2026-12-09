@@ -1927,6 +1927,11 @@ def _run_once(force=False, charts_only=False, file=None):
             momentum.run(DOCS, DATA, CONFIG.get("momentum"))
         except Exception as e:
             print(f"  momentum strategy FAILED - {e}", file=sys.stderr)
+        try:
+            import gotobi
+            gotobi.run(DOCS, DATA, CONFIG.get("gotobi"))
+        except Exception as e:
+            print(f"  gotobi strategy FAILED - {e}", file=sys.stderr)
         for f, cfg in CONFIG.get("futures", {}).items():
             try:
                 latest[f] = run_future(f, cfg, now)

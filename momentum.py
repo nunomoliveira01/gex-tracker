@@ -12,6 +12,8 @@ Rules (5-minute candles, New York time):
   enter at the next candle's open; stop 2 x ATR(14); trailing stop 3.5 x ATR behind the best price; out at 15:55
   noise bands: max/min(today's open, yesterday's 15:55 close) x (1 +/- average |move from the open| at that time
   of day over the previous 14 days)
+  cost filter (main case, 9 Dec 2026): skip a signal when the round-trip cost (2 x cost per fill) is more than
+  config "max_cost_share" (10%) of the stop distance - same rule as mt5/AlgovibesNQ.mq5 v1.20
 """
 import json
 from pathlib import Path
@@ -83,8 +85,9 @@ def conditions(m):
     return np.where(lo, 1, np.where(sh, -1, 0))
 
 
-def paper_trades(m, start, cost):
-    """Trades whose signal candle starts at or after `start`. Returns (closed list, open position or None)."""
+def paper_trades(m, start, cost, max_share=0.10, skipped=None):
+    """Trades whose signal candle starts at or after `start`. Returns (closed list, open position or None).
+    Signals whose round-trip cost is more than max_share of the stop are skipped (listed in `skipped`)."""
     sig = conditions(m)
     o, h, l, c = (m[k].to_numpy() for k in ("open", "high", "low", "close"))
     tmin, date, atr, ts = m.tmin.to_numpy(), m.date.to_numpy(), m.atr.to_numpy(), m.index
@@ -93,6 +96,11 @@ def paper_trades(m, start, cost):
         if i <= busy:
             continue
         d, j = int(sig[i]), i + 1
+        if max_share and 2 * cost > max_share * STOP_ATR * atr[i]:
+            if skipped is not None:
+                skipped.append({"time": f"{ts[i]:%Y-%m-%d %H:%M}", "dir": d, "stop_pts": round(float(STOP_ATR * atr[i]), 2),
+                                "cost_share_pct": round(float(200 * cost / (STOP_ATR * atr[i])), 1)})
+            continue
         if j >= n:                                     # signal on the last candle: enter at the next open
             return closed, {"dir": d, "signal_time": f"{ts[i]:%Y-%m-%d %H:%M}", "pending": True,
                             "stop_pts": round(float(STOP_ATR * atr[i]), 2)}
@@ -127,6 +135,25 @@ def paper_trades(m, start, cost):
     return closed, None
 
 
+def main_case(bt, cost, risk=0.005, cap=20.0, share=0.10):
+    """The backtest with the main-case rules: cost filter, 0.5% risk, position at most `cap` x the account."""
+    tr = [t for t in bt.get("trades", []) if 2 * cost <= share * t["stop_pts"]]
+    if not tr:
+        return None
+    eq, peak, worst, curve = 10000.0, 10000.0, 0.0, []
+    for t in tr:
+        lev = risk * t["entry"] / t["stop_pts"]
+        r = risk * (cap / lev if lev > cap else 1.0)
+        eq *= 1 + r * t["R"]
+        peak = max(peak, eq); worst = min(worst, eq / peak - 1)
+    R = np.array([t["R"] for t in tr])
+    first, last = pd.Timestamp(bt["trades"][0]["t_in"]), pd.Timestamp(bt["trades"][-1]["t_in"])
+    yrs = (last - first).days / 365.25
+    return {"trades": len(tr), "of": len(bt["trades"]), "first": tr[0]["t_in"][:10], "avg_R": round(float(R.mean()), 3),
+            "win_pct": round(float((R > 0).mean() * 100), 1), "profit_factor": round(float(R[R > 0].sum() / -R[R < 0].sum()), 2),
+            "end": round(eq, 2), "return_yr_pct": round(((eq / 10000) ** (1 / yrs) - 1) * 100, 1), "worst_fall_pct": round(worst * 100, 1)}
+
+
 def now_state(m):
     """Every condition on the last finished candle, for the 'Now' card."""
     r = m.iloc[-1]
@@ -138,12 +165,15 @@ def now_state(m):
             "stop_pts_if_entered": f(STOP_ATR * r.atr)}
 
 
+
 def run(docs: Path, data: Path, cfg: dict, bars=None):
     cfg = cfg or {}
     cost = cost_per_fill(cfg)
     start = pd.Timestamp(cfg.get("start", "2026-12-07 00:00"))
     m = indicators(bars if bars is not None else yahoo_bars(cfg.get("yahoo", "NQ=F")))
-    closed, pos = paper_trades(m, start, cost)
+    share = cfg.get("max_cost_share", 0.10)
+    skipped = []
+    closed, pos = paper_trades(m, start, cost, share, skipped)
     # keep closed trades across Yahoo's 60-day window
     store = data / "momentum_live.csv"
     old = pd.read_csv(store).to_dict("records") if store.exists() else []
@@ -154,10 +184,12 @@ def run(docs: Path, data: Path, cfg: dict, bars=None):
     bt_file = Path(__file__).resolve().parent / "research" / "data" / "mom_backtest.json"
     bt = json.loads(bt_file.read_text()) if bt_file.exists() else None
     if bt:
+        bt["main_case"] = main_case(bt, cost, cfg.get("risk_pct", 0.5) / 100, cfg.get("max_leverage", 20.0), share)
         bt["trades"] = bt.get("trades", [])[-400:]
     out = {"name": cfg.get("name", "Momentum strategy"), "start": f"{start:%Y-%m-%d}", "updated": pd.Timestamp.now(tz="UTC").isoformat(),
            "source": cfg.get("yahoo", "NQ=F"), "cost_per_fill_pts": round(cost, 3), "contract_size": cfg.get("contract_size", 10),
-           "risk_pct": cfg.get("risk_pct", 0.5), "eurusd": cfg.get("eurusd_backtest", 1.16), "max_leverage": cfg.get("max_leverage", 3.0), "spread_pts": cfg.get("spread_pts", 1.0),
+           "risk_pct": cfg.get("risk_pct", 0.5), "eurusd": cfg.get("eurusd_backtest", 1.16), "max_leverage": cfg.get("max_leverage", 20.0), "spread_pts": cfg.get("spread_pts", 1.0), "max_cost_share": share,
+           "skipped": skipped[-50:],
            "now": now_state(m), "position": pos, "closed": allc, "backtest": bt}
     (docs / "MOM_signal.json").write_text(json.dumps(out, separators=(",", ":"), default=str))
     state = "flat" if not pos else ("pending " if pos.get("pending") else "") + ("long" if pos["dir"] > 0 else "short")

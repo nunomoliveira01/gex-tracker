@@ -253,7 +253,16 @@
     "contract_size": 10,
     "eurusd_backtest": 1.16,
     "risk_pct": 0.5,
-    "max_leverage": 3.0,
-    "yahoo": "NQ=F"
+    "max_leverage": 20.0,
+    "yahoo": "NQ=F",
+    "max_cost_share": 0.1
+  },
+  "gotobi": {
+    "name": "Gotobi USDJPY",
+    "start": "2026-12-01 00:00",
+    "risk_pct": 1.75,
+    "spread_pips": 0.4,
+    "eurusd": 1.16,
+    "yahoo": "JPY=X"
   }
 }
