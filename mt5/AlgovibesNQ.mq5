@@ -22,7 +22,7 @@
 //| Not investment advice. Start with TradeEnabled=false or a demo.  |
 //+------------------------------------------------------------------+
 #property copyright "Nuno - Algovibes NQ rebuild"
-#property version   "1.20"
+#property version   "1.21"
 
 #include <Trade\Trade.mqh>
 
@@ -51,6 +51,36 @@ input ulong  Magic        = 270001;
 
 CTrade   trade;
 datetime g_lastBar = 0;
+datetime g_lastWarn = 0;      // last "cannot close" warning (so it is not repeated every 5 s)
+datetime g_lastFlatMsg = 0;   // last "flat at 15:55" message
+
+bool CanTrade()
+{
+   return TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) && MQLInfoInteger(MQL_TRADE_ALLOWED) && AccountInfoInteger(ACCOUNT_TRADE_EXPERT);
+}
+
+// Close at 15:55 NY. If Algo Trading is off, say so once every 10 minutes (phone too) instead of retrying in silence.
+void CloseAtEnd(ulong tk, int dir)
+{
+   if(!TradeEnabled) { if(TimeCurrent() - g_lastFlatMsg >= 300) { g_lastFlatMsg = TimeCurrent(); Notify(StringFormat("AlgovibesNQ: flat at 15:55 NY (%s) - signals only", dir > 0 ? "long" : "short")); } return; }
+   if(!CanTrade())
+   {
+      if(TimeCurrent() - g_lastWarn >= 600)
+      {
+         g_lastWarn = TimeCurrent();
+         Notify(StringFormat("AlgovibesNQ: CANNOT CLOSE the %s position - Algo Trading is OFF in MetaTrader. Turn it on or close the position by hand. The broker stop-loss is still in place.", dir > 0 ? "long" : "short"));
+      }
+      return;
+   }
+   trade.SetExpertMagicNumber(Magic);
+   if(trade.PositionClose(tk) || trade.ResultRetcode() == TRADE_RETCODE_POSITION_CLOSED)
+      Notify(StringFormat("AlgovibesNQ: flat at 15:55 NY (%s closed)", dir > 0 ? "long" : "short"));
+   else if(TimeCurrent() - g_lastWarn >= 60)
+   {
+      g_lastWarn = TimeCurrent();
+      Notify(StringFormat("AlgovibesNQ: close at 15:55 failed, retcode %u %s - retrying", trade.ResultRetcode(), trade.ResultRetcodeDescription()));
+   }
+}
 
 //--- New York time ---------------------------------------------------
 datetime NthSunday(int y, int m, int n)
@@ -161,8 +191,7 @@ void Evaluate()
       int dir = (type == POSITION_TYPE_BUY) ? 1 : -1;
       if(mNow >= 955 || keyNow != NyDay(SrvToNy(ot)))
       {
-         Notify(StringFormat("AlgovibesNQ: flat at 15:55 NY (%s)", dir > 0 ? "long" : "short"));
-         if(TradeEnabled) { trade.SetExpertMagicNumber(Magic); trade.PositionClose(tk); }
+         CloseAtEnd(tk, dir);
          return;
       }
       if(UseTrailing)
@@ -174,7 +203,8 @@ void Evaluate()
          double nsl = NormalizeDouble(ext - dir * TrailAtr * atr[c], dg);
          if((dir > 0 && nsl > sl + _Point) || (dir < 0 && (sl == 0 || nsl < sl - _Point)))
          {
-            if(TradeEnabled) { trade.SetExpertMagicNumber(Magic); if(!trade.PositionModify(tk, nsl, 0)) Print("Trail modify failed ", trade.ResultRetcode()); }
+            if(TradeEnabled && !CanTrade()) { if(TimeCurrent() - g_lastWarn >= 600) { g_lastWarn = TimeCurrent(); Notify("AlgovibesNQ: trailing stop NOT moved - Algo Trading is OFF in MetaTrader"); } }
+            else if(TradeEnabled) { trade.SetExpertMagicNumber(Magic); if(!trade.PositionModify(tk, nsl, 0)) Print("Trail modify failed ", trade.ResultRetcode()); }
             else Print(StringFormat("AlgovibesNQ: trailing stop -> %.2f", nsl));
          }
       }
@@ -266,9 +296,6 @@ void OnTimer()
    if(t[0] != g_lastBar) { g_lastBar = t[0]; Evaluate(); return; }
    ulong tk; long type; double sl; datetime ot;
    if(GetPos(tk, type, sl, ot) && NyMin(SrvToNy(TimeTradeServer())) >= 955)
-   {
-      Notify("AlgovibesNQ: flat at 15:55 NY");
-      if(TradeEnabled) { trade.SetExpertMagicNumber(Magic); trade.PositionClose(tk); }
-   }
+      CloseAtEnd(tk, type == POSITION_TYPE_BUY ? 1 : -1);
 }
 //+------------------------------------------------------------------+
