@@ -1,0 +1,113 @@
+{
+ "version": "A",
+ "cost_pips_per_fill": 0.45,
+ "financing": true,
+ "first": "2012-01-01 17:00:00",
+ "last": "2026-12-10 07:00:00",
+ "rows": {
+  "2012-19": {
+   "trades": 773,
+   "per_year": 97.0,
+   "total_R": -29.2,
+   "avg_R": -0.038,
+   "win_pct": 33.0,
+   "profit_factor": 0.93,
+   "max_dd_R": -50.8,
+   "years_positive": "3/8",
+   "by_year_R": {
+    "2012": -11.4,
+    "2013": -23.4,
+    "2014": -16.0,
+    "2015": 14.3,
+    "2016": -6.2,
+    "2017": 9.4,
+    "2018": -3.9,
+    "2019": 8.0
+   },
+   "long_R": -17.3,
+   "short_R": -11.8,
+   "financing_R": -4.6,
+   "avg_nights": 1.28,
+   "median_stop_pips": 32.1,
+   "without_best_5pct_R": -215.0,
+   "pct_at_0.5pct_risk": -14.6,
+   "random_direction": {
+    "median_R": -2.5,
+    "best_R": 80.5,
+    "p": 0.805
+   }
+  },
+  "2020-26": {
+   "trades": 685,
+   "per_year": 98.0,
+   "total_R": -37.0,
+   "avg_R": -0.054,
+   "win_pct": 32.1,
+   "profit_factor": 0.9,
+   "max_dd_R": -52.0,
+   "years_positive": "3/7",
+   "by_year_R": {
+    "2020": -16.3,
+    "2021": 6.3,
+    "2022": 2.7,
+    "2023": -6.4,
+    "2024": -14.8,
+    "2025": -14.3,
+    "2026": 5.8
+   },
+   "long_R": -10.1,
+   "short_R": -27.0,
+   "financing_R": -3.5,
+   "avg_nights": 1.12,
+   "median_stop_pips": 26.9,
+   "without_best_5pct_R": -190.1,
+   "pct_at_0.5pct_risk": -18.5,
+   "random_direction": {
+    "median_R": -16.3,
+    "best_R": 70.1,
+    "p": 0.75
+   }
+  },
+  "all": {
+   "trades": 1458,
+   "per_year": 97.0,
+   "total_R": -66.2,
+   "avg_R": -0.045,
+   "win_pct": 32.6,
+   "profit_factor": 0.92,
+   "max_dd_R": -76.2,
+   "years_positive": "6/15",
+   "by_year_R": {
+    "2012": -11.4,
+    "2013": -23.4,
+    "2014": -16.0,
+    "2015": 14.3,
+    "2016": -6.2,
+    "2017": 9.4,
+    "2018": -3.9,
+    "2019": 8.0,
+    "2020": -16.3,
+    "2021": 6.3,
+    "2022": 2.7,
+    "2023": -6.4,
+    "2024": -14.8,
+    "2025": -14.3,
+    "2026": 5.8
+   },
+   "long_R": -27.4,
+   "short_R": -38.8,
+   "financing_R": -8.1,
+   "avg_nights": 1.2,
+   "median_stop_pips": 29.5,
+   "without_best_5pct_R": -402.5,
+   "pct_at_0.5pct_risk": -33.1,
+   "random_direction": {
+    "median_R": -32.2,
+    "best_R": 84.8,
+    "p": 0.825
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "corr_daily_R_with_nasdaq_momentum": 0.015
+}
