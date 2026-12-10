@@ -1,0 +1,38 @@
+name: Research - Beat the Market (Test 19)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/cache@v4
+        with:
+          path: research/data/dukav
+          key: dukav-ndx-spx-m5-v1
+      - run: pip install pandas numpy
+      - run: npm install --no-save dukascopy-node@latest
+      - run: node research/node/duka_fetch_v.js usatechidxusd research/data/dukav/ndx 2012 2026
+      - run: node research/node/duka_fetch_v.js usa500idxusd research/data/dukav/spx 2012 2026
+      - run: ls -la research/data/dukav/ndx research/data/dukav/spx | head -70; head -3 research/data/dukav/ndx/bid_2020.csv
+      - run: |
+          cd research
+          python beat_market_test.py ndx 0.79 vwap
+          python beat_market_test.py ndx 1.58 vwap
+          python beat_market_test.py ndx 0.79 twap
+          python beat_market_test.py spx 0.25 vwap
+          python beat_market_test.py spx 0.5 vwap
+      - run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add research/results_beatmarket_* research/beatmarket_trades_*
+          git diff --cached --quiet || git commit -m "research: Test 19 results (Beat the Market)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 7; done
