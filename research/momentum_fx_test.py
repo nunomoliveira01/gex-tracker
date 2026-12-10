@@ -9,10 +9,12 @@ import sys
 import numpy as np
 import pandas as pd
 
-import algovibes_test as T
+ARGS = sys.argv[1:]
+sys.argv = sys.argv[:1]          # algovibes_test reads its own cost from the command line when imported
+import algovibes_test as T      # noqa: E402
 
-VER = sys.argv[1] if len(sys.argv) > 1 else "A"
-COST_PIPS = float(sys.argv[2]) if len(sys.argv) > 2 else 0.45
+VER = ARGS[0] if len(ARGS) > 0 else "A"
+COST_PIPS = float(ARGS[1]) if len(ARGS) > 1 else 0.45
 PIP = 0.0001
 T.COST = COST_PIPS * PIP
 NRAND = 200
