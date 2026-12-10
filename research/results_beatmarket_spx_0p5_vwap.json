@@ -1,0 +1,224 @@
+{
+ "market": "spx",
+ "cost_per_fill": 0.5,
+ "average": "vwap",
+ "volume_share_nonzero": 1.0,
+ "first_day": "2013-06-19",
+ "last_day": "2026-12-09",
+ "corr_with_test17": null,
+ "results": {
+  "2012-19": {
+   "days": 1444,
+   "trades": 1347,
+   "days_with_trade_pct": 60.0,
+   "win_pct": 28.0,
+   "avg_pts": -0.65,
+   "avg_ret_bp": -3.18,
+   "profit_factor": 0.76,
+   "1x": {
+    "return_yr_pct": -7.4,
+    "sharpe": -1.33,
+    "t": -3.18,
+    "worst_fall_pct": -37.5,
+    "end_10k": 6456
+   },
+   "voltarget": {
+    "return_yr_pct": -21.8,
+    "sharpe": -1.62,
+    "t": -3.88,
+    "worst_fall_pct": -77.0,
+    "end_10k": 2447
+   },
+   "years_positive": "1/7",
+   "by_year_1x_pct": {
+    "2013": -4.2,
+    "2014": -9.5,
+    "2015": -4.5,
+    "2016": -16.1,
+    "2017": -10.4,
+    "2018": 6.3,
+    "2019": -4.4
+   },
+   "total_1x_pct": -42.9,
+   "total_without_best10_pct": -63.3,
+   "avg_lev": 2.97,
+   "random_dir": {
+    "median_pct": -58.9,
+    "best_pct": -24.1,
+    "p": 0.12
+   }
+  },
+  "2020-26": {
+   "days": 1726,
+   "trades": 1581,
+   "days_with_trade_pct": 61.0,
+   "win_pct": 37.3,
+   "avg_pts": 0.23,
+   "avg_ret_bp": 0.81,
+   "profit_factor": 1.06,
+   "1x": {
+    "return_yr_pct": 1.6,
+    "sharpe": 0.26,
+    "t": 0.69,
+    "worst_fall_pct": -14.1,
+    "end_10k": 11168
+   },
+   "voltarget": {
+    "return_yr_pct": 4.8,
+    "sharpe": 0.39,
+    "t": 1.02,
+    "worst_fall_pct": -31.9,
+    "end_10k": 13755
+   },
+   "years_positive": "3/7",
+   "by_year_1x_pct": {
+    "2020": -1.9,
+    "2021": 6.2,
+    "2022": 11.4,
+    "2023": 5.1,
+    "2024": -2.0,
+    "2025": -2.7,
+    "2026": -3.4
+   },
+   "total_1x_pct": 12.8,
+   "total_without_best10_pct": -12.2,
+   "avg_lev": 2.39,
+   "random_dir": {
+    "median_pct": -30.3,
+    "best_pct": 13.6,
+    "p": 0.005
+   }
+  },
+  "all": {
+   "days": 3170,
+   "trades": 2928,
+   "days_with_trade_pct": 61.0,
+   "win_pct": 33.0,
+   "avg_pts": -0.18,
+   "avg_ret_bp": -1.03,
+   "profit_factor": 0.93,
+   "1x": {
+    "return_yr_pct": -2.6,
+    "sharpe": -0.37,
+    "t": -1.31,
+    "worst_fall_pct": -39.6,
+    "end_10k": 7210
+   },
+   "voltarget": {
+    "return_yr_pct": -8.3,
+    "sharpe": -0.52,
+    "t": -1.84,
+    "worst_fall_pct": -77.0,
+    "end_10k": 3365
+   },
+   "years_positive": "4/14",
+   "by_year_1x_pct": {
+    "2013": -4.2,
+    "2014": -9.5,
+    "2015": -4.5,
+    "2016": -16.1,
+    "2017": -10.4,
+    "2018": 6.3,
+    "2019": -4.4,
+    "2020": -1.9,
+    "2021": 6.2,
+    "2022": 11.4,
+    "2023": 5.1,
+    "2024": -2.0,
+    "2025": -2.7,
+    "2026": -3.4
+   },
+   "total_1x_pct": -30.1,
+   "total_without_best10_pct": -56.7,
+   "avg_lev": 2.66,
+   "random_dir": {
+    "median_pct": -90.3,
+    "best_pct": -43.7,
+    "p": 0.0
+   }
+  },
+  "paper_to_2024-04": {
+   "days": 2523,
+   "trades": 2319,
+   "days_with_trade_pct": 60.0,
+   "win_pct": 32.8,
+   "avg_pts": 0.04,
+   "avg_ret_bp": -0.92,
+   "profit_factor": 0.94,
+   "1x": {
+    "return_yr_pct": -2.3,
+    "sharpe": -0.32,
+    "t": -1.02,
+    "worst_fall_pct": -39.6,
+    "end_10k": 7913
+   },
+   "voltarget": {
+    "return_yr_pct": -7.8,
+    "sharpe": -0.49,
+    "t": -1.54,
+    "worst_fall_pct": -77.0,
+    "end_10k": 4415
+   },
+   "years_positive": "5/12",
+   "by_year_1x_pct": {
+    "2013": -4.2,
+    "2014": -9.5,
+    "2015": -4.5,
+    "2016": -16.1,
+    "2017": -10.4,
+    "2018": 6.3,
+    "2019": -4.4,
+    "2020": -1.9,
+    "2021": 6.2,
+    "2022": 11.4,
+    "2023": 5.1,
+    "2024": 0.8
+   },
+   "total_1x_pct": -21.2,
+   "total_without_best10_pct": -46.2,
+   "avg_lev": 2.66,
+   "random_dir": {
+    "median_pct": -82.7,
+    "best_pct": -31.0,
+    "p": 0.0
+   }
+  },
+  "after_paper_2024-05+": {
+   "days": 647,
+   "trades": 609,
+   "days_with_trade_pct": 61.0,
+   "win_pct": 33.7,
+   "avg_pts": -1.03,
+   "avg_ret_bp": -1.45,
+   "profit_factor": 0.89,
+   "1x": {
+    "return_yr_pct": -3.6,
+    "sharpe": -0.57,
+    "t": -0.92,
+    "worst_fall_pct": -14.1,
+    "end_10k": 9112
+   },
+   "voltarget": {
+    "return_yr_pct": -10.0,
+    "sharpe": -0.65,
+    "t": -1.04,
+    "worst_fall_pct": -31.9,
+    "end_10k": 7622
+   },
+   "years_positive": "0/3",
+   "by_year_1x_pct": {
+    "2024": -2.8,
+    "2025": -2.7,
+    "2026": -3.4
+   },
+   "total_1x_pct": -8.8,
+   "total_without_best10_pct": -27.2,
+   "avg_lev": 2.62,
+   "random_dir": {
+    "median_pct": -7.8,
+    "best_pct": 19.9,
+    "p": 0.525
+   }
+  }
+ }
+}
