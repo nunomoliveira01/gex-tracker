@@ -22,7 +22,7 @@
 //| your broker's server time (most are UTC+2, +3 in US summer).     |
 //+------------------------------------------------------------------+
 #property copyright "gex-tracker Test 18"
-#property version   "1.10"
+#property version   "1.11"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -47,6 +47,9 @@ input bool   VerboseLog          = true;
 
 CTrade trade;
 string GV_LAST;   // global variable: last entry date (UTC midnight), survives restarts
+ulong  g_closeTicket = 0;      // position we last asked to close (OnTick and OnTimer can both fire in the same instant)
+uint   g_closeTick   = 0;      // GetTickCount() of that request
+ulong  g_reportPos   = 0;      // position whose result still has to be written to the log
 
 //--- Japanese national holidays 2004-2035 (Python 'holidays' package, JP), yyyymmdd, sorted
 int JP_HOL[] = {
@@ -253,6 +256,34 @@ double LotsForRisk(double bid, double sl)
    return MathMin(lots, vmax);
   }
 
+// Fill price, commission and result of a closed position, from the account history. Returns false if not there yet.
+bool ReportPosition(ulong posId)
+  {
+   if(!HistorySelectByPosition(posId)) return false;
+   double inPx = 0, outPx = 0, profit = 0, comm = 0, swap = 0, vol = 0;
+   bool hasIn = false, hasOut = false;
+   for(int i = 0; i < HistoryDealsTotal(); i++)
+     {
+      ulong d = HistoryDealGetTicket(i);
+      if(d == 0) continue;
+      long entry = HistoryDealGetInteger(d, DEAL_ENTRY);
+      if(entry == DEAL_ENTRY_IN)  { inPx = HistoryDealGetDouble(d, DEAL_PRICE); vol = HistoryDealGetDouble(d, DEAL_VOLUME); hasIn = true; }
+      if(entry == DEAL_ENTRY_OUT || entry == DEAL_ENTRY_OUT_BY) { outPx = HistoryDealGetDouble(d, DEAL_PRICE); hasOut = true; }
+      profit += HistoryDealGetDouble(d, DEAL_PROFIT);
+      comm   += HistoryDealGetDouble(d, DEAL_COMMISSION) + HistoryDealGetDouble(d, DEAL_FEE);
+      swap   += HistoryDealGetDouble(d, DEAL_SWAP);
+     }
+   if(!hasIn || !hasOut) return false;
+   double pip = PipSize();
+   double commPips = 0;
+   double pipValuePerLot = 0;
+   if(vol > 0 && OrderCalcProfit(ORDER_TYPE_SELL, _Symbol, 1.0, inPx, inPx - pip, pipValuePerLot) && pipValuePerLot > 0)
+      commPips = -comm / (vol * pipValuePerLot);
+   PrintFormat("Gotobi: result #%I64u  sold %.3f, bought %.3f = %+.1f pips before commission | commission %.2f (= %.2f pips) | profit %.2f, swap %.2f, net %.2f %s",
+               posId, inPx, outPx, (inPx - outPx) / pip, comm, commPips, profit, swap, profit + comm + swap, AccountInfoString(ACCOUNT_CURRENCY));
+   return true;
+  }
+
 //+------------------------------------------------------------------+
 //| Core logic, called every tick and every second                   |
 //+------------------------------------------------------------------+
@@ -264,6 +295,9 @@ void Run()
    int entrySec = EntryHourUTC * 3600 + EntryMinuteUTC * 60;
    int exitSec  = ExitHourUTC * 3600 + ExitMinuteUTC * 60;
 
+   //--- result of the last closed trade, once the broker's history has it
+   if(g_reportPos != 0 && ReportPosition(g_reportPos)) g_reportPos = 0;
+
    ulong tk = 0;
    bool have = FindPosition(tk);
 
@@ -274,10 +308,23 @@ void Run()
       bool stale = (TimeCurrent() - opened) > 3 * 3600;
       if(sec >= exitSec || sec < entrySec || stale)
         {
-         if(trade.PositionClose(tk))
-            { if(VerboseLog) PrintFormat("Gotobi: closed #%I64u at %s UTC", tk, TimeToString(now, TIME_DATE | TIME_SECONDS)); }
+         // already asked to close this one in the last 10 s: the terminal just hasn't removed it from the list yet
+         if(tk == g_closeTicket && GetTickCount() - g_closeTick < 10000) return;
+         g_closeTicket = tk; g_closeTick = GetTickCount();
+         ulong posId = (ulong)PositionGetInteger(POSITION_IDENTIFIER);
+         bool ok = trade.PositionClose(tk);
+         uint rc = trade.ResultRetcode();
+         if(ok || rc == TRADE_RETCODE_POSITION_CLOSED)   // 10036 = already closed: that is a success too
+           {
+            if(VerboseLog) PrintFormat("Gotobi: closed #%I64u at %s UTC", tk, TimeToString(now, TIME_DATE | TIME_SECONDS));
+            g_reportPos = posId;
+            if(ReportPosition(posId)) g_reportPos = 0;
+           }
          else
-            PrintFormat("Gotobi: close failed #%I64u, retcode %u", tk, trade.ResultRetcode());
+           {
+            PrintFormat("Gotobi: close failed #%I64u, retcode %u %s - will retry", tk, rc, trade.ResultRetcodeDescription());
+            g_closeTicket = 0;   // allow an immediate retry
+           }
         }
       return;
      }
@@ -302,9 +349,20 @@ void Run()
    if(lots <= 0) return;
    if(trade.Sell(lots, _Symbol, 0.0, sl, 0.0, "gotobi"))
      {
+      // some brokers return price 0 in the order result: take the fill from the deal, or from the position
+      double fill = trade.ResultPrice(), comm = 0;
+      ulong deal = trade.ResultDeal();
+      if(deal > 0 && HistoryDealSelect(deal))
+        {
+         if(fill <= 0) fill = HistoryDealGetDouble(deal, DEAL_PRICE);
+         comm = HistoryDealGetDouble(deal, DEAL_COMMISSION) + HistoryDealGetDouble(deal, DEAL_FEE);
+        }
+      ulong ptk = 0;
+      if(fill <= 0 && FindPosition(ptk)) fill = PositionGetDouble(POSITION_PRICE_OPEN);
       if(VerboseLog)
-         PrintFormat("Gotobi: SELL %.2f %s at %.3f, SL %.3f, spread %.1f pips (%s UTC)", lots, _Symbol,
-                     trade.ResultPrice(), sl, spreadPips, TimeToString(now, TIME_DATE | TIME_SECONDS));
+         PrintFormat("Gotobi: SELL %.2f %s at %.3f (bid was %.3f, %.1f pips slippage), SL %.3f, spread %.1f pips, entry commission %.2f (%s UTC)",
+                     lots, _Symbol, fill, t.bid, fill > 0 ? (t.bid - fill) / pip : 0.0, sl, spreadPips, comm,
+                     TimeToString(now, TIME_DATE | TIME_SECONDS));
      }
    else
       PrintFormat("Gotobi: sell failed, retcode %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription());
