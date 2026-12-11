@@ -22,7 +22,7 @@
 //| Not investment advice. Start with TradeEnabled=false or a demo.  |
 //+------------------------------------------------------------------+
 #property copyright "Nuno - Algovibes NQ rebuild"
-#property version   "1.21"
+#property version   "1.22"
 
 #include <Trade\Trade.mqh>
 
@@ -129,6 +129,34 @@ double NormLots(double lots)
    return MathMin(mx, lots);
 }
 
+//--- trailing stop: the broker refuses a stop at or past the current price ("invalid stops", 10016) or closer than its
+//    minimum distance. If the price is already through the new stop, close now (the backtest exits at the next open);
+//    if it is only too close, put the stop as close as the broker allows.
+void MoveTrail(ulong tk, int dir, double sl, double nsl, int dg)
+{
+   double bid = SymbolInfoDouble(Sym, SYMBOL_BID), ask = SymbolInfoDouble(Sym, SYMBOL_ASK), pt = SymbolInfoDouble(Sym, SYMBOL_POINT);
+   double minDist = (double)MathMax(SymbolInfoInteger(Sym, SYMBOL_TRADE_STOPS_LEVEL), SymbolInfoInteger(Sym, SYMBOL_TRADE_FREEZE_LEVEL)) * pt;
+   double px = dir > 0 ? bid : ask;                       // the side the stop is checked against
+   trade.SetExpertMagicNumber(Magic);
+   if((dir > 0 && px <= nsl) || (dir < 0 && px >= nsl))
+   {
+      if(trade.PositionClose(tk) || trade.ResultRetcode() == TRADE_RETCODE_POSITION_CLOSED)
+         Notify(StringFormat("AlgovibesNQ: trailing stop %.2f already passed (price %.2f) - position closed", nsl, px));
+      else
+         Print(StringFormat("AlgovibesNQ: trailing stop passed but close failed, retcode %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription()));
+      return;
+   }
+   if(minDist > 0 && MathAbs(px - nsl) < minDist + pt)
+   {
+      double lim = NormalizeDouble(px - dir * (minDist + pt), dg);
+      if((dir > 0 && lim <= sl + pt) || (dir < 0 && lim >= sl - pt)) return;   // no improvement possible yet
+      nsl = lim;
+   }
+   if(!trade.PositionModify(tk, nsl, 0))
+      Print(StringFormat("AlgovibesNQ: trailing stop -> %.2f refused, retcode %u %s (price %.2f, broker minimum distance %.2f)",
+            nsl, trade.ResultRetcode(), trade.ResultRetcodeDescription(), px, minDist));
+}
+
 //--- main evaluation on each new 5-minute bar --------------------------
 void Evaluate()
 {
@@ -204,7 +232,7 @@ void Evaluate()
          if((dir > 0 && nsl > sl + _Point) || (dir < 0 && (sl == 0 || nsl < sl - _Point)))
          {
             if(TradeEnabled && !CanTrade()) { if(TimeCurrent() - g_lastWarn >= 600) { g_lastWarn = TimeCurrent(); Notify("AlgovibesNQ: trailing stop NOT moved - Algo Trading is OFF in MetaTrader"); } }
-            else if(TradeEnabled) { trade.SetExpertMagicNumber(Magic); if(!trade.PositionModify(tk, nsl, 0)) Print("Trail modify failed ", trade.ResultRetcode()); }
+            else if(TradeEnabled) MoveTrail(tk, dir, sl, nsl, dg);
             else Print(StringFormat("AlgovibesNQ: trailing stop -> %.2f", nsl));
          }
       }
