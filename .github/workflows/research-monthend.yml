@@ -1,0 +1,55 @@
+name: Research - month-end fix + Dash for Cash
+on:
+  workflow_dispatch:
+  push:
+    branches: [research-monthend]
+    paths: [research/monthend_fix_test.py, research/dash_for_cash_test.py, research/node/duka_fix.js, .github/workflows/research-monthend.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [eurusd, gbpusd, usdjpy, audusd]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/cache@v4
+        with:
+          path: research/data/fix
+          key: duka-fix-m1-${{ matrix.pair }}-v1
+      - run: npm install --no-save dukascopy-node@latest && node research/node/duka_fix.js research/data/fix ${{ matrix.pair }} 2004 2026
+      - run: ls -la research/data/fix | head -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fix-${{ matrix.pair }}
+          path: research/data/fix/${{ matrix.pair }}_*.csv
+  analyse:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fix-*
+          path: research/data/fix
+          merge-multiple: true
+      - run: pip install pandas numpy holidays yfinance
+      - run: cd research && python dash_for_cash_test.py results_dash_for_cash
+      - run: cd research && python monthend_fix_test.py data/fix results_monthend_fix
+      - if: always()
+        run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add research/results_dash_for_cash* research/results_monthend_fix* || true
+          git diff --cached --quiet || git commit -m "research: month-end fix + Dash for Cash results"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 7; done
