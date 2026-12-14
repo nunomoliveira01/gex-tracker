@@ -9,6 +9,9 @@ name: Dealer gamma snapshot
 on:
   schedule:
     - cron: "17 * * * *"
+    # extra restarts just before the US open (13:30 UTC in summer, 14:30 UTC in winter), so a broken
+    # chain can't leave the day's walls uncalculated for hours (happened 8 and 9 Dec 2026)
+    - cron: "20,26 13,14 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
@@ -102,14 +105,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at')
+          # GitHub's API sometimes times out; retry instead of letting the chain die (8 Dec 2026)
+          retry() { for i in 1 2 3 4 5 6; do out=$("$@" 2>/dev/null) && { echo "$out"; return 0; }; sleep 10; done; return 1; }
+          created=$(retry gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at') || created=$(date -u -d '-1 min' +%Y-%m-%dT%H:%M:%SZ)
           start=$(date -d "$created" +%s)
           if [ "${{ needs.snapshot.outputs.skip }}" = "true" ]; then wait=$(( 3300 - ($(date +%s) - start) )); else wait=$(( 300 - ($(date +%s) - start) )); fi
           if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
-          newer=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/gex.yml/runs?per_page=20" \
-                  --jq "[.workflow_runs[] | select(.created_at > \"$created\")] | length")
+          newer=$(retry gh api "repos/$GITHUB_REPOSITORY/actions/workflows/gex.yml/runs?per_page=20" \
+                  --jq "[.workflow_runs[] | select(.created_at > \"$created\")] | length") || newer=0
           if [ "$newer" = "0" ]; then
-            gh workflow run gex.yml -R "$GITHUB_REPOSITORY" --ref main -f force=false && echo "next run started"
+            retry gh workflow run gex.yml -R "$GITHUB_REPOSITORY" --ref main -f force=false && echo "next run started"
           else
             echo "a newer run already exists - it carries on the chain"
           fi
