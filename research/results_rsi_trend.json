@@ -53,14 +53,14 @@
     "alpha_t": -0.71
    },
    "2026 (unseen)": {
-    "pnl_usd": 204420,
-    "per_year_usd": 213750,
-    "sharpe": 0.916,
+    "pnl_usd": 203740,
+    "per_year_usd": 213039,
+    "sharpe": 0.913,
     "max_dd_usd": -174563,
     "max_dd_pct_1M": -17.5,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": -1623,
-    "alpha_usd_yr": 219819,
+    "usd_per_1pct_spy": -1627,
+    "alpha_usd_yr": 218989,
     "alpha_t": 0.92
    }
   },
@@ -94,8 +94,8 @@
     "max_dd_usd": -142395,
     "max_dd_pct_1M": -14.2,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": 1580,
-    "alpha_usd_yr": 75392,
+    "usd_per_1pct_spy": 1581,
+    "alpha_usd_yr": 75519,
     "alpha_t": 0.56
    }
   },
@@ -123,15 +123,15 @@
     "alpha_t": 0.08
    },
    "2026 (unseen)": {
-    "pnl_usd": 282170,
-    "per_year_usd": 295049,
-    "sharpe": 1.481,
+    "pnl_usd": 281490,
+    "per_year_usd": 294338,
+    "sharpe": 1.477,
     "max_dd_usd": -116543,
     "max_dd_pct_1M": -11.7,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": -43,
-    "alpha_usd_yr": 295211,
-    "alpha_t": 1.45
+    "usd_per_1pct_spy": -46,
+    "alpha_usd_yr": 294508,
+    "alpha_t": 1.44
    }
   },
   "RSI ES": {
@@ -158,15 +158,15 @@
     "alpha_t": -0.29
    },
    "2026 (unseen)": {
-    "pnl_usd": 60285,
-    "per_year_usd": 63037,
-    "sharpe": 1.155,
+    "pnl_usd": 60110,
+    "per_year_usd": 62854,
+    "sharpe": 1.152,
     "max_dd_usd": -41030,
     "max_dd_pct_1M": -4.1,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": -1970,
-    "alpha_usd_yr": 70400,
-    "alpha_t": 1.53
+    "usd_per_1pct_spy": -1972,
+    "alpha_usd_yr": 70067,
+    "alpha_t": 1.52
    }
   },
   "Trend ES": {
@@ -199,8 +199,8 @@
     "max_dd_usd": -33392,
     "max_dd_pct_1M": -3.3,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": 675,
-    "alpha_usd_yr": -235,
+    "usd_per_1pct_spy": 676,
+    "alpha_usd_yr": -181,
     "alpha_t": -0.01
    }
   },
@@ -228,15 +228,15 @@
     "alpha_t": -0.73
    },
    "2026 (unseen)": {
-    "pnl_usd": 96620,
-    "per_year_usd": 101030,
-    "sharpe": 0.754,
+    "pnl_usd": 96115,
+    "per_year_usd": 100502,
+    "sharpe": 0.75,
     "max_dd_usd": -102990,
     "max_dd_pct_1M": -10.3,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": -2296,
-    "alpha_usd_yr": 109616,
-    "alpha_t": 0.83
+    "usd_per_1pct_spy": -2302,
+    "alpha_usd_yr": 108921,
+    "alpha_t": 0.82
    }
   },
   "Trend NQ": {
@@ -270,7 +270,7 @@
     "max_dd_pct_1M": -7.1,
     "years_positive": "1/1",
     "usd_per_1pct_spy": 1362,
-    "alpha_usd_yr": 11825,
+    "alpha_usd_yr": 11934,
     "alpha_t": 0.21
    }
   },
@@ -298,14 +298,14 @@
     "alpha_t": 1.27
    },
    "2026 (unseen)": {
-    "pnl_usd": 16150,
-    "per_year_usd": 16887,
+    "pnl_usd": 16140,
+    "per_year_usd": 16877,
     "sharpe": 0.314,
     "max_dd_usd": -56960,
     "max_dd_pct_1M": -5.7,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": 1177,
-    "alpha_usd_yr": 12485,
+    "usd_per_1pct_spy": 1179,
+    "alpha_usd_yr": 12567,
     "alpha_t": 0.24
    }
   },
@@ -339,8 +339,8 @@
     "max_dd_usd": -45937,
     "max_dd_pct_1M": -4.6,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": -874,
-    "alpha_usd_yr": 11634,
+    "usd_per_1pct_spy": -875,
+    "alpha_usd_yr": 11564,
     "alpha_t": 0.27
    }
   },
@@ -368,14 +368,14 @@
     "alpha_t": -1.43
    },
    "2026 (unseen)": {
-    "pnl_usd": 31365,
-    "per_year_usd": 32797,
+    "pnl_usd": 31375,
+    "per_year_usd": 32807,
     "sharpe": 0.243,
     "max_dd_usd": -98880,
     "max_dd_pct_1M": -9.9,
     "years_positive": "1/1",
-    "usd_per_1pct_spy": 1465,
-    "alpha_usd_yr": 27318,
+    "usd_per_1pct_spy": 1469,
+    "alpha_usd_yr": 27435,
     "alpha_t": 0.2
    }
   },
@@ -410,7 +410,7 @@
     "max_dd_pct_1M": -6.7,
     "years_positive": "1/1",
     "usd_per_1pct_spy": 417,
-    "alpha_usd_yr": 52168,
+    "alpha_usd_yr": 52202,
     "alpha_t": 0.52
    }
   }
@@ -451,7 +451,7 @@
    "2023": 14009,
    "2024": 3952,
    "2025": -183962,
-   "2026": 204420
+   "2026": 203740
   },
   "Trend": {
    "2000": -1317,
@@ -509,7 +509,7 @@
    "2023": 124202,
    "2024": 51474,
    "2025": -128659,
-   "2026": 282170
+   "2026": 281490
   }
  },
  "variants": {

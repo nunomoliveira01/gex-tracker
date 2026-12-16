@@ -1,14 +1,8 @@
-Traceback (most recent call last):
-  File "/home/runner/work/gex-tracker/gex-tracker/research/rsi_trend_combo.py", line 267, in <module>
-    fetch() if sys.argv[1] == "fetch" else run()
-                                           ^^^^^
-  File "/home/runner/work/gex-tracker/gex-tracker/research/rsi_trend_combo.py", line 221, in run
-    dk = load("duka")
-         ^^^^^^^^^^^^
-  File "/home/runner/work/gex-tracker/gex-tracker/research/rsi_trend_combo.py", line 47, in load
-    d.index = pd.to_datetime(d.timestamp, unit="ms").normalize()
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/generic.py", line 6434, in __getattr__
-    return object.__getattribute__(self, name)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'Series' object has no attribute 'normalize'
+/home/runner/work/gex-tracker/gex-tracker/research/rsi_trend_combo.py:49: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[d.index.dayofweek < 5]
+/home/runner/work/gex-tracker/gex-tracker/research/rsi_trend_combo.py:49: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[d.index.dayofweek < 5]
+/home/runner/work/gex-tracker/gex-tracker/research/rsi_trend_combo.py:49: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[d.index.dayofweek < 5]
+/home/runner/work/gex-tracker/gex-tracker/research/rsi_trend_combo.py:49: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[d.index.dayofweek < 5]
