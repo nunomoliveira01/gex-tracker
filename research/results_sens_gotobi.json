@@ -1,0 +1,699 @@
+{
+ "rebuild_check": {
+  "matched_days": 1643,
+  "avg_pips_new": 1.602,
+  "avg_pips_old": 1.83,
+  "corr": 0.995,
+  "same_within_0.5pip_pct": 99.3,
+  "ok": false
+ },
+ "live": {
+  "entry": 55,
+  "exit": 90,
+  "stop": 12.0
+ },
+ "rows": [
+  {
+   "setting": "entry",
+   "value": 45,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": -0.199,
+    "win": 47.0,
+    "t_stat": -0.4,
+    "sharpe": -0.141,
+    "avg_R": -0.0155
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": -1.036,
+    "win": 44.1,
+    "t_stat": -2.45,
+    "sharpe": -0.866,
+    "avg_R": -0.0803
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 0.155,
+    "win": 46.5,
+    "t_stat": 0.26,
+    "sharpe": 0.098,
+    "avg_R": 0.012
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": -0.384,
+    "win": 45.8,
+    "t_stat": -1.32,
+    "sharpe": -0.275,
+    "avg_R": -0.0298
+   }
+  },
+  {
+   "setting": "entry",
+   "value": 50,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": -0.343,
+    "win": 45.6,
+    "t_stat": -0.74,
+    "sharpe": -0.26,
+    "avg_R": -0.0266
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": -0.962,
+    "win": 43.7,
+    "t_stat": -2.38,
+    "sharpe": -0.843,
+    "avg_R": -0.0746
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 0.459,
+    "win": 47.9,
+    "t_stat": 0.75,
+    "sharpe": 0.282,
+    "avg_R": 0.0356
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": -0.317,
+    "win": 45.7,
+    "t_stat": -1.11,
+    "sharpe": -0.232,
+    "avg_R": -0.0246
+   }
+  },
+  {
+   "setting": "entry",
+   "value": 55,
+   "live": true,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.029,
+    "win": 54.0,
+    "t_stat": 2.39,
+    "sharpe": 0.846,
+    "avg_R": 0.0798
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.077,
+    "win": 47.2,
+    "t_stat": 0.19,
+    "sharpe": 0.068,
+    "avg_R": 0.006
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.752,
+    "win": 53.9,
+    "t_stat": 3.19,
+    "sharpe": 1.207,
+    "avg_R": 0.1358
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.915,
+    "win": 51.6,
+    "t_stat": 3.47,
+    "sharpe": 0.723,
+    "avg_R": 0.0709
+   }
+  },
+  {
+   "setting": "exit",
+   "value": 75,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 0.831,
+    "win": 51.4,
+    "t_stat": 2.31,
+    "sharpe": 0.815,
+    "avg_R": 0.0644
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.211,
+    "win": 47.4,
+    "t_stat": 0.52,
+    "sharpe": 0.184,
+    "avg_R": 0.0164
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.906,
+    "win": 53.3,
+    "t_stat": 3.87,
+    "sharpe": 1.462,
+    "avg_R": 0.1478
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.94,
+    "win": 50.6,
+    "t_stat": 3.9,
+    "sharpe": 0.812,
+    "avg_R": 0.0728
+   }
+  },
+  {
+   "setting": "exit",
+   "value": 80,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.033,
+    "win": 54.5,
+    "t_stat": 2.62,
+    "sharpe": 0.927,
+    "avg_R": 0.0801
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.248,
+    "win": 49.7,
+    "t_stat": 0.56,
+    "sharpe": 0.199,
+    "avg_R": 0.0192
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 2.478,
+    "win": 56.5,
+    "t_stat": 4.66,
+    "sharpe": 1.762,
+    "avg_R": 0.1921
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 1.196,
+    "win": 53.4,
+    "t_stat": 4.56,
+    "sharpe": 0.951,
+    "avg_R": 0.0927
+   }
+  },
+  {
+   "setting": "exit",
+   "value": 85,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.203,
+    "win": 53.8,
+    "t_stat": 2.9,
+    "sharpe": 1.027,
+    "avg_R": 0.0932
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.085,
+    "win": 47.6,
+    "t_stat": 0.21,
+    "sharpe": 0.075,
+    "avg_R": 0.0066
+   },
+   "2020-26": {
+    "trades": 496,
+    "avg_pips": 2.378,
+    "win": 57.3,
+    "t_stat": 4.28,
+    "sharpe": 1.618,
+    "avg_R": 0.1843
+   },
+   "all": {
+    "trades": 1644,
+    "avg_pips": 1.167,
+    "win": 52.7,
+    "t_stat": 4.44,
+    "sharpe": 0.926,
+    "avg_R": 0.0905
+   }
+  },
+  {
+   "setting": "exit",
+   "value": 90,
+   "live": true,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.029,
+    "win": 54.0,
+    "t_stat": 2.39,
+    "sharpe": 0.846,
+    "avg_R": 0.0798
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.077,
+    "win": 47.2,
+    "t_stat": 0.19,
+    "sharpe": 0.068,
+    "avg_R": 0.006
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.752,
+    "win": 53.9,
+    "t_stat": 3.19,
+    "sharpe": 1.207,
+    "avg_R": 0.1358
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.915,
+    "win": 51.6,
+    "t_stat": 3.47,
+    "sharpe": 0.723,
+    "avg_R": 0.0709
+   }
+  },
+  {
+   "setting": "exit",
+   "value": 95,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.067,
+    "win": 52.8,
+    "t_stat": 2.4,
+    "sharpe": 0.847,
+    "avg_R": 0.0827
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.028,
+    "win": 48.4,
+    "t_stat": 0.07,
+    "sharpe": 0.023,
+    "avg_R": 0.0022
+   },
+   "2020-26": {
+    "trades": 498,
+    "avg_pips": 1.691,
+    "win": 52.8,
+    "t_stat": 2.94,
+    "sharpe": 1.112,
+    "avg_R": 0.1311
+   },
+   "all": {
+    "trades": 1646,
+    "avg_pips": 0.893,
+    "win": 51.3,
+    "t_stat": 3.22,
+    "sharpe": 0.672,
+    "avg_R": 0.0692
+   }
+  },
+  {
+   "setting": "exit",
+   "value": 100,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.349,
+    "win": 54.4,
+    "t_stat": 2.91,
+    "sharpe": 1.029,
+    "avg_R": 0.1046
+   },
+   "2012-19": {
+    "trades": 573,
+    "avg_pips": -0.032,
+    "win": 46.4,
+    "t_stat": -0.07,
+    "sharpe": -0.026,
+    "avg_R": -0.0025
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.896,
+    "win": 50.9,
+    "t_stat": 3.07,
+    "sharpe": 1.159,
+    "avg_R": 0.1469
+   },
+   "all": {
+    "trades": 1644,
+    "avg_pips": 1.033,
+    "win": 50.5,
+    "t_stat": 3.56,
+    "sharpe": 0.742,
+    "avg_R": 0.0801
+   }
+  },
+  {
+   "setting": "exit",
+   "value": 105,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.497,
+    "win": 54.7,
+    "t_stat": 3.2,
+    "sharpe": 1.13,
+    "avg_R": 0.116
+   },
+   "2012-19": {
+    "trades": 573,
+    "avg_pips": 0.025,
+    "win": 45.9,
+    "t_stat": 0.06,
+    "sharpe": 0.02,
+    "avg_R": 0.0019
+   },
+   "2020-26": {
+    "trades": 498,
+    "avg_pips": 1.838,
+    "win": 50.0,
+    "t_stat": 2.89,
+    "sharpe": 1.091,
+    "avg_R": 0.1425
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 1.087,
+    "win": 50.2,
+    "t_stat": 3.66,
+    "sharpe": 0.762,
+    "avg_R": 0.0843
+   }
+  },
+  {
+   "setting": "stop",
+   "value": 8.0,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 0.572,
+    "win": 48.8,
+    "t_stat": 1.4,
+    "sharpe": 0.494,
+    "avg_R": 0.0643
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.055,
+    "win": 45.1,
+    "t_stat": 0.15,
+    "sharpe": 0.052,
+    "avg_R": 0.0062
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.586,
+    "win": 49.5,
+    "t_stat": 3.07,
+    "sharpe": 1.159,
+    "avg_R": 0.1782
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.698,
+    "win": 47.7,
+    "t_stat": 2.8,
+    "sharpe": 0.585,
+    "avg_R": 0.0784
+   }
+  },
+  {
+   "setting": "stop",
+   "value": 10.0,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 0.879,
+    "win": 52.6,
+    "t_stat": 2.08,
+    "sharpe": 0.737,
+    "avg_R": 0.0806
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.165,
+    "win": 47.0,
+    "t_stat": 0.42,
+    "sharpe": 0.149,
+    "avg_R": 0.0152
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.705,
+    "win": 52.1,
+    "t_stat": 3.19,
+    "sharpe": 1.207,
+    "avg_R": 0.1564
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.879,
+    "win": 50.5,
+    "t_stat": 3.41,
+    "sharpe": 0.711,
+    "avg_R": 0.0807
+   }
+  },
+  {
+   "setting": "stop",
+   "value": 12.0,
+   "live": true,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.029,
+    "win": 54.0,
+    "t_stat": 2.39,
+    "sharpe": 0.846,
+    "avg_R": 0.0798
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.077,
+    "win": 47.2,
+    "t_stat": 0.19,
+    "sharpe": 0.068,
+    "avg_R": 0.006
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.752,
+    "win": 53.9,
+    "t_stat": 3.19,
+    "sharpe": 1.207,
+    "avg_R": 0.1358
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.915,
+    "win": 51.6,
+    "t_stat": 3.47,
+    "sharpe": 0.723,
+    "avg_R": 0.0709
+   }
+  },
+  {
+   "setting": "stop",
+   "value": 14.0,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.088,
+    "win": 54.4,
+    "t_stat": 2.49,
+    "sharpe": 0.879,
+    "avg_R": 0.073
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.036,
+    "win": 47.9,
+    "t_stat": 0.09,
+    "sharpe": 0.031,
+    "avg_R": 0.0024
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.78,
+    "win": 54.5,
+    "t_stat": 3.2,
+    "sharpe": 1.208,
+    "avg_R": 0.1195
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.93,
+    "win": 52.2,
+    "t_stat": 3.46,
+    "sharpe": 0.72,
+    "avg_R": 0.0624
+   }
+  },
+  {
+   "setting": "stop",
+   "value": 16.0,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.086,
+    "win": 54.7,
+    "t_stat": 2.44,
+    "sharpe": 0.863,
+    "avg_R": 0.0643
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.086,
+    "win": 48.8,
+    "t_stat": 0.2,
+    "sharpe": 0.072,
+    "avg_R": 0.0051
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.88,
+    "win": 55.3,
+    "t_stat": 3.32,
+    "sharpe": 1.253,
+    "avg_R": 0.1112
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.977,
+    "win": 52.8,
+    "t_stat": 3.57,
+    "sharpe": 0.744,
+    "avg_R": 0.0578
+   }
+  },
+  {
+   "setting": "stop",
+   "value": null,
+   "live": false,
+   "extra": false,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": 1.126,
+    "win": 55.1,
+    "t_stat": 2.42,
+    "sharpe": 0.854
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": 0.166,
+    "win": 49.3,
+    "t_stat": 0.37,
+    "sharpe": 0.132
+   },
+   "2020-26": {
+    "trades": 497,
+    "avg_pips": 1.814,
+    "win": 56.5,
+    "t_stat": 2.98,
+    "sharpe": 1.127
+   },
+   "all": {
+    "trades": 1645,
+    "avg_pips": 0.999,
+    "win": 53.5,
+    "t_stat": 3.44,
+    "sharpe": 0.716
+   }
+  },
+  {
+   "setting": "entry",
+   "value": 60,
+   "live": false,
+   "extra": true,
+   "2004-11": {
+    "trades": 574,
+    "avg_pips": -0.558,
+    "win": 46.0,
+    "t_stat": -1.47,
+    "sharpe": -0.52,
+    "avg_R": -0.0433
+   },
+   "2012-19": {
+    "trades": 574,
+    "avg_pips": -1.267,
+    "win": 38.5,
+    "t_stat": -3.76,
+    "sharpe": -1.328,
+    "avg_R": -0.0982
+   },
+   "2020-26": {
+    "trades": 496,
+    "avg_pips": -0.439,
+    "win": 44.8,
+    "t_stat": -0.93,
+    "sharpe": -0.353,
+    "avg_R": -0.0341
+   },
+   "all": {
+    "trades": 1644,
+    "avg_pips": -0.77,
+    "win": 43.0,
+    "t_stat": -3.39,
+    "sharpe": -0.706,
+    "avg_R": -0.0597
+   }
+  }
+ ],
+ "verdict": {
+  "entry": {
+   "smooth": false,
+   "lone_peak_flag": false,
+   "live": 0.0709,
+   "one_step": [
+    -0.0246
+   ],
+   "two_step": [
+    -0.0298
+   ]
+  },
+  "exit": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live": 0.0709,
+   "one_step": [
+    0.0905,
+    0.0692
+   ],
+   "two_step": [
+    0.0927,
+    0.0801
+   ]
+  },
+  "stop": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live": 0.0709,
+   "one_step": [
+    0.0807,
+    0.0624
+   ],
+   "two_step": [
+    0.0784,
+    0.0578
+   ]
+  }
+ },
+ "pass": false
+}

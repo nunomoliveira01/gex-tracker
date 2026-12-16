@@ -1,0 +1,1371 @@
+{
+ "cost_per_fill": 0.79,
+ "live": {
+  "SMA_N": 16,
+  "HH_N": 8,
+  "ER_N": 20,
+  "ER_MIN": 0.4,
+  "ATR_N": 14,
+  "NOISE_N": 14,
+  "STOP_ATR": 2.0,
+  "TRAIL_ATR": 3.5
+ },
+ "rows": [
+  {
+   "setting": "SMA_N",
+   "value": 12,
+   "live": false,
+   "2012-19": {
+    "trades": 1339,
+    "avg_R": 0.0338,
+    "total_R": 45.2,
+    "pf": 1.05,
+    "win": 35.2,
+    "sharpe": 0.219
+   },
+   "2020-26": {
+    "trades": 1119,
+    "avg_R": 0.1882,
+    "total_R": 210.6,
+    "pf": 1.365,
+    "win": 38.6,
+    "sharpe": 1.448
+   },
+   "all": {
+    "trades": 2458,
+    "avg_R": 0.1041,
+    "total_R": 255.8,
+    "pf": 1.172,
+    "win": 36.7,
+    "sharpe": 0.722
+   },
+   "filtered_all": {
+    "trades": 1350,
+    "avg_R": 0.1734,
+    "total_R": 234.1,
+    "pf": 1.333,
+    "win": 38.5,
+    "sharpe": 1.016
+   }
+  },
+  {
+   "setting": "SMA_N",
+   "value": 14,
+   "live": false,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "SMA_N",
+   "value": 16,
+   "live": true,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "SMA_N",
+   "value": 18,
+   "live": false,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "SMA_N",
+   "value": 20,
+   "live": false,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "HH_N",
+   "value": 6,
+   "live": false,
+   "2012-19": {
+    "trades": 1347,
+    "avg_R": 0.0401,
+    "total_R": 54.0,
+    "pf": 1.059,
+    "win": 35.3,
+    "sharpe": 0.261
+   },
+   "2020-26": {
+    "trades": 1123,
+    "avg_R": 0.1903,
+    "total_R": 213.7,
+    "pf": 1.369,
+    "win": 38.8,
+    "sharpe": 1.471
+   },
+   "all": {
+    "trades": 2470,
+    "avg_R": 0.1084,
+    "total_R": 267.8,
+    "pf": 1.18,
+    "win": 36.9,
+    "sharpe": 0.754
+   },
+   "filtered_all": {
+    "trades": 1356,
+    "avg_R": 0.1737,
+    "total_R": 235.5,
+    "pf": 1.333,
+    "win": 38.6,
+    "sharpe": 1.023
+   }
+  },
+  {
+   "setting": "HH_N",
+   "value": 7,
+   "live": false,
+   "2012-19": {
+    "trades": 1346,
+    "avg_R": 0.032,
+    "total_R": 43.0,
+    "pf": 1.047,
+    "win": 35.1,
+    "sharpe": 0.208
+   },
+   "2020-26": {
+    "trades": 1121,
+    "avg_R": 0.1891,
+    "total_R": 212.0,
+    "pf": 1.366,
+    "win": 38.6,
+    "sharpe": 1.457
+   },
+   "all": {
+    "trades": 2467,
+    "avg_R": 0.1034,
+    "total_R": 255.0,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.72
+   },
+   "filtered_all": {
+    "trades": 1355,
+    "avg_R": 0.1716,
+    "total_R": 232.5,
+    "pf": 1.328,
+    "win": 38.5,
+    "sharpe": 1.009
+   }
+  },
+  {
+   "setting": "HH_N",
+   "value": 8,
+   "live": true,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "HH_N",
+   "value": 9,
+   "live": false,
+   "2012-19": {
+    "trades": 1337,
+    "avg_R": 0.0347,
+    "total_R": 46.4,
+    "pf": 1.051,
+    "win": 35.2,
+    "sharpe": 0.225
+   },
+   "2020-26": {
+    "trades": 1116,
+    "avg_R": 0.1897,
+    "total_R": 211.7,
+    "pf": 1.368,
+    "win": 38.6,
+    "sharpe": 1.456
+   },
+   "all": {
+    "trades": 2453,
+    "avg_R": 0.1052,
+    "total_R": 258.1,
+    "pf": 1.174,
+    "win": 36.7,
+    "sharpe": 0.729
+   },
+   "filtered_all": {
+    "trades": 1347,
+    "avg_R": 0.1746,
+    "total_R": 235.2,
+    "pf": 1.335,
+    "win": 38.5,
+    "sharpe": 1.022
+   }
+  },
+  {
+   "setting": "HH_N",
+   "value": 10,
+   "live": false,
+   "2012-19": {
+    "trades": 1336,
+    "avg_R": 0.0344,
+    "total_R": 46.0,
+    "pf": 1.051,
+    "win": 35.1,
+    "sharpe": 0.223
+   },
+   "2020-26": {
+    "trades": 1116,
+    "avg_R": 0.1888,
+    "total_R": 210.7,
+    "pf": 1.366,
+    "win": 38.6,
+    "sharpe": 1.449
+   },
+   "all": {
+    "trades": 2452,
+    "avg_R": 0.1047,
+    "total_R": 256.7,
+    "pf": 1.173,
+    "win": 36.7,
+    "sharpe": 0.725
+   },
+   "filtered_all": {
+    "trades": 1347,
+    "avg_R": 0.1739,
+    "total_R": 234.3,
+    "pf": 1.334,
+    "win": 38.5,
+    "sharpe": 1.018
+   }
+  },
+  {
+   "setting": "ER_N",
+   "value": 15,
+   "live": false,
+   "2012-19": {
+    "trades": 1564,
+    "avg_R": 0.0114,
+    "total_R": 17.8,
+    "pf": 1.017,
+    "win": 34.2,
+    "sharpe": 0.083
+   },
+   "2020-26": {
+    "trades": 1340,
+    "avg_R": 0.1755,
+    "total_R": 235.1,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.431
+   },
+   "all": {
+    "trades": 2904,
+    "avg_R": 0.0871,
+    "total_R": 252.9,
+    "pf": 1.143,
+    "win": 36.2,
+    "sharpe": 0.665
+   },
+   "filtered_all": {
+    "trades": 1620,
+    "avg_R": 0.1614,
+    "total_R": 261.5,
+    "pf": 1.303,
+    "win": 38.1,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "ER_N",
+   "value": 20,
+   "live": true,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "ER_N",
+   "value": 25,
+   "live": false,
+   "2012-19": {
+    "trades": 1161,
+    "avg_R": 0.0534,
+    "total_R": 62.0,
+    "pf": 1.079,
+    "win": 36.3,
+    "sharpe": 0.318
+   },
+   "2020-26": {
+    "trades": 961,
+    "avg_R": 0.1931,
+    "total_R": 185.5,
+    "pf": 1.38,
+    "win": 40.0,
+    "sharpe": 1.393
+   },
+   "all": {
+    "trades": 2122,
+    "avg_R": 0.1166,
+    "total_R": 247.5,
+    "pf": 1.194,
+    "win": 38.0,
+    "sharpe": 0.748
+   },
+   "filtered_all": {
+    "trades": 1156,
+    "avg_R": 0.1925,
+    "total_R": 222.5,
+    "pf": 1.379,
+    "win": 40.3,
+    "sharpe": 1.052
+   }
+  },
+  {
+   "setting": "ER_MIN",
+   "value": 0.3,
+   "live": false,
+   "2012-19": {
+    "trades": 1660,
+    "avg_R": 0.0122,
+    "total_R": 20.3,
+    "pf": 1.018,
+    "win": 34.5,
+    "sharpe": 0.091
+   },
+   "2020-26": {
+    "trades": 1410,
+    "avg_R": 0.1529,
+    "total_R": 215.6,
+    "pf": 1.284,
+    "win": 38.1,
+    "sharpe": 1.33
+   },
+   "all": {
+    "trades": 3070,
+    "avg_R": 0.0768,
+    "total_R": 235.9,
+    "pf": 1.125,
+    "win": 36.2,
+    "sharpe": 0.607
+   },
+   "filtered_all": {
+    "trades": 1710,
+    "avg_R": 0.134,
+    "total_R": 229.2,
+    "pf": 1.247,
+    "win": 37.8,
+    "sharpe": 0.895
+   }
+  },
+  {
+   "setting": "ER_MIN",
+   "value": 0.35,
+   "live": false,
+   "2012-19": {
+    "trades": 1527,
+    "avg_R": 0.0036,
+    "total_R": 5.6,
+    "pf": 1.005,
+    "win": 34.4,
+    "sharpe": 0.026
+   },
+   "2020-26": {
+    "trades": 1285,
+    "avg_R": 0.1533,
+    "total_R": 197.0,
+    "pf": 1.286,
+    "win": 37.4,
+    "sharpe": 1.274
+   },
+   "all": {
+    "trades": 2812,
+    "avg_R": 0.072,
+    "total_R": 202.5,
+    "pf": 1.117,
+    "win": 35.8,
+    "sharpe": 0.542
+   },
+   "filtered_all": {
+    "trades": 1558,
+    "avg_R": 0.1352,
+    "total_R": 210.6,
+    "pf": 1.25,
+    "win": 37.4,
+    "sharpe": 0.86
+   }
+  },
+  {
+   "setting": "ER_MIN",
+   "value": 0.4,
+   "live": true,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "ER_MIN",
+   "value": 0.45,
+   "live": false,
+   "2012-19": {
+    "trades": 1166,
+    "avg_R": 0.0308,
+    "total_R": 36.0,
+    "pf": 1.045,
+    "win": 35.1,
+    "sharpe": 0.183
+   },
+   "2020-26": {
+    "trades": 960,
+    "avg_R": 0.2065,
+    "total_R": 198.2,
+    "pf": 1.401,
+    "win": 40.2,
+    "sharpe": 1.461
+   },
+   "all": {
+    "trades": 2126,
+    "avg_R": 0.1101,
+    "total_R": 234.2,
+    "pf": 1.18,
+    "win": 37.4,
+    "sharpe": 0.699
+   },
+   "filtered_all": {
+    "trades": 1155,
+    "avg_R": 0.2056,
+    "total_R": 237.5,
+    "pf": 1.398,
+    "win": 40.1,
+    "sharpe": 1.102
+   }
+  },
+  {
+   "setting": "ER_MIN",
+   "value": 0.5,
+   "live": false,
+   "2012-19": {
+    "trades": 988,
+    "avg_R": 0.0258,
+    "total_R": 25.4,
+    "pf": 1.037,
+    "win": 34.2,
+    "sharpe": 0.137
+   },
+   "2020-26": {
+    "trades": 795,
+    "avg_R": 0.2311,
+    "total_R": 183.7,
+    "pf": 1.454,
+    "win": 40.9,
+    "sharpe": 1.473
+   },
+   "all": {
+    "trades": 1783,
+    "avg_R": 0.1173,
+    "total_R": 209.2,
+    "pf": 1.19,
+    "win": 37.2,
+    "sharpe": 0.668
+   },
+   "filtered_all": {
+    "trades": 964,
+    "avg_R": 0.2089,
+    "total_R": 201.4,
+    "pf": 1.404,
+    "win": 40.0,
+    "sharpe": 1.021
+   }
+  },
+  {
+   "setting": "ATR_N",
+   "value": 10,
+   "live": false,
+   "2012-19": {
+    "trades": 1308,
+    "avg_R": 0.021,
+    "total_R": 27.5,
+    "pf": 1.033,
+    "win": 35.9,
+    "sharpe": 0.149
+   },
+   "2020-26": {
+    "trades": 1108,
+    "avg_R": 0.1699,
+    "total_R": 188.3,
+    "pf": 1.338,
+    "win": 39.4,
+    "sharpe": 1.375
+   },
+   "all": {
+    "trades": 2416,
+    "avg_R": 0.0893,
+    "total_R": 215.8,
+    "pf": 1.155,
+    "win": 37.5,
+    "sharpe": 0.669
+   },
+   "filtered_all": {
+    "trades": 1374,
+    "avg_R": 0.1685,
+    "total_R": 231.5,
+    "pf": 1.335,
+    "win": 39.7,
+    "sharpe": 1.045
+   }
+  },
+  {
+   "setting": "ATR_N",
+   "value": 14,
+   "live": true,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "ATR_N",
+   "value": 20,
+   "live": false,
+   "2012-19": {
+    "trades": 1399,
+    "avg_R": -0.0169,
+    "total_R": -23.6,
+    "pf": 0.976,
+    "win": 34.8,
+    "sharpe": -0.114
+   },
+   "2020-26": {
+    "trades": 1158,
+    "avg_R": 0.1685,
+    "total_R": 195.1,
+    "pf": 1.314,
+    "win": 38.2,
+    "sharpe": 1.289
+   },
+   "all": {
+    "trades": 2557,
+    "avg_R": 0.0671,
+    "total_R": 171.5,
+    "pf": 1.106,
+    "win": 36.3,
+    "sharpe": 0.475
+   },
+   "filtered_all": {
+    "trades": 1350,
+    "avg_R": 0.1542,
+    "total_R": 208.2,
+    "pf": 1.287,
+    "win": 38.4,
+    "sharpe": 0.893
+   }
+  },
+  {
+   "setting": "NOISE_N",
+   "value": 10,
+   "live": false,
+   "2012-19": {
+    "trades": 1346,
+    "avg_R": 0.0367,
+    "total_R": 49.4,
+    "pf": 1.054,
+    "win": 34.8,
+    "sharpe": 0.237
+   },
+   "2020-26": {
+    "trades": 1136,
+    "avg_R": 0.1709,
+    "total_R": 194.1,
+    "pf": 1.326,
+    "win": 37.7,
+    "sharpe": 1.329
+   },
+   "all": {
+    "trades": 2482,
+    "avg_R": 0.0981,
+    "total_R": 243.5,
+    "pf": 1.161,
+    "win": 36.1,
+    "sharpe": 0.682
+   },
+   "filtered_all": {
+    "trades": 1369,
+    "avg_R": 0.159,
+    "total_R": 217.7,
+    "pf": 1.301,
+    "win": 37.6,
+    "sharpe": 0.943
+   }
+  },
+  {
+   "setting": "NOISE_N",
+   "value": 14,
+   "live": true,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "NOISE_N",
+   "value": 20,
+   "live": false,
+   "2012-19": {
+    "trades": 1330,
+    "avg_R": 0.0343,
+    "total_R": 45.6,
+    "pf": 1.051,
+    "win": 35.0,
+    "sharpe": 0.223
+   },
+   "2020-26": {
+    "trades": 1116,
+    "avg_R": 0.1896,
+    "total_R": 211.6,
+    "pf": 1.367,
+    "win": 38.2,
+    "sharpe": 1.454
+   },
+   "all": {
+    "trades": 2446,
+    "avg_R": 0.1052,
+    "total_R": 257.2,
+    "pf": 1.174,
+    "win": 36.4,
+    "sharpe": 0.73
+   },
+   "filtered_all": {
+    "trades": 1353,
+    "avg_R": 0.1727,
+    "total_R": 233.7,
+    "pf": 1.331,
+    "win": 37.9,
+    "sharpe": 1.015
+   }
+  },
+  {
+   "setting": "STOP_ATR",
+   "value": 1.5,
+   "live": false,
+   "2012-19": {
+    "trades": 1404,
+    "avg_R": 0.0208,
+    "total_R": 29.3,
+    "pf": 1.025,
+    "win": 31.6,
+    "sharpe": 0.111
+   },
+   "2020-26": {
+    "trades": 1195,
+    "avg_R": 0.1828,
+    "total_R": 218.4,
+    "pf": 1.297,
+    "win": 33.8,
+    "sharpe": 1.234
+   },
+   "all": {
+    "trades": 2599,
+    "avg_R": 0.0953,
+    "total_R": 247.7,
+    "pf": 1.131,
+    "win": 32.6,
+    "sharpe": 0.558
+   },
+   "filtered_all": {
+    "trades": 1285,
+    "avg_R": 0.1764,
+    "total_R": 226.6,
+    "pf": 1.284,
+    "win": 33.5,
+    "sharpe": 0.842
+   }
+  },
+  {
+   "setting": "STOP_ATR",
+   "value": 1.75,
+   "live": false,
+   "2012-19": {
+    "trades": 1365,
+    "avg_R": 0.039,
+    "total_R": 53.2,
+    "pf": 1.053,
+    "win": 33.8,
+    "sharpe": 0.23
+   },
+   "2020-26": {
+    "trades": 1158,
+    "avg_R": 0.1784,
+    "total_R": 206.5,
+    "pf": 1.314,
+    "win": 36.3,
+    "sharpe": 1.3
+   },
+   "all": {
+    "trades": 2523,
+    "avg_R": 0.103,
+    "total_R": 259.7,
+    "pf": 1.156,
+    "win": 34.9,
+    "sharpe": 0.66
+   },
+   "filtered_all": {
+    "trades": 1326,
+    "avg_R": 0.178,
+    "total_R": 236.1,
+    "pf": 1.314,
+    "win": 36.3,
+    "sharpe": 0.955
+   }
+  },
+  {
+   "setting": "STOP_ATR",
+   "value": 2.0,
+   "live": true,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "STOP_ATR",
+   "value": 2.25,
+   "live": false,
+   "2012-19": {
+    "trades": 1314,
+    "avg_R": 0.0376,
+    "total_R": 49.4,
+    "pf": 1.061,
+    "win": 36.6,
+    "sharpe": 0.266
+   },
+   "2020-26": {
+    "trades": 1106,
+    "avg_R": 0.1696,
+    "total_R": 187.5,
+    "pf": 1.354,
+    "win": 40.0,
+    "sharpe": 1.415
+   },
+   "all": {
+    "trades": 2420,
+    "avg_R": 0.0979,
+    "total_R": 236.9,
+    "pf": 1.176,
+    "win": 38.1,
+    "sharpe": 0.74
+   },
+   "filtered_all": {
+    "trades": 1386,
+    "avg_R": 0.1653,
+    "total_R": 229.1,
+    "pf": 1.344,
+    "win": 40.1,
+    "sharpe": 1.065
+   }
+  },
+  {
+   "setting": "STOP_ATR",
+   "value": 2.5,
+   "live": false,
+   "2012-19": {
+    "trades": 1297,
+    "avg_R": 0.0391,
+    "total_R": 50.7,
+    "pf": 1.069,
+    "win": 37.7,
+    "sharpe": 0.299
+   },
+   "2020-26": {
+    "trades": 1097,
+    "avg_R": 0.1589,
+    "total_R": 174.4,
+    "pf": 1.361,
+    "win": 41.4,
+    "sharpe": 1.436
+   },
+   "all": {
+    "trades": 2394,
+    "avg_R": 0.094,
+    "total_R": 225.1,
+    "pf": 1.184,
+    "win": 39.4,
+    "sharpe": 0.769
+   },
+   "filtered_all": {
+    "trades": 1443,
+    "avg_R": 0.1521,
+    "total_R": 219.4,
+    "pf": 1.344,
+    "win": 41.2,
+    "sharpe": 1.084
+   }
+  },
+  {
+   "setting": "TRAIL_ATR",
+   "value": 2.5,
+   "live": false,
+   "2012-19": {
+    "trades": 1466,
+    "avg_R": -0.0511,
+    "total_R": -75.0,
+    "pf": 0.911,
+    "win": 34.9,
+    "sharpe": -0.449
+   },
+   "2020-26": {
+    "trades": 1211,
+    "avg_R": 0.1338,
+    "total_R": 162.0,
+    "pf": 1.309,
+    "win": 40.1,
+    "sharpe": 1.274
+   },
+   "all": {
+    "trades": 2677,
+    "avg_R": 0.0325,
+    "total_R": 87.0,
+    "pf": 1.064,
+    "win": 37.3,
+    "sharpe": 0.294
+   },
+   "filtered_all": {
+    "trades": 1474,
+    "avg_R": 0.1256,
+    "total_R": 185.2,
+    "pf": 1.289,
+    "win": 40.2,
+    "sharpe": 0.917
+   }
+  },
+  {
+   "setting": "TRAIL_ATR",
+   "value": 3.0,
+   "live": false,
+   "2012-19": {
+    "trades": 1387,
+    "avg_R": -0.0066,
+    "total_R": -9.1,
+    "pf": 0.99,
+    "win": 34.7,
+    "sharpe": -0.048
+   },
+   "2020-26": {
+    "trades": 1149,
+    "avg_R": 0.178,
+    "total_R": 204.5,
+    "pf": 1.374,
+    "win": 40.2,
+    "sharpe": 1.478
+   },
+   "all": {
+    "trades": 2536,
+    "avg_R": 0.077,
+    "total_R": 195.3,
+    "pf": 1.137,
+    "win": 37.2,
+    "sharpe": 0.592
+   },
+   "filtered_all": {
+    "trades": 1390,
+    "avg_R": 0.1652,
+    "total_R": 229.7,
+    "pf": 1.344,
+    "win": 40.1,
+    "sharpe": 1.05
+   }
+  },
+  {
+   "setting": "TRAIL_ATR",
+   "value": 3.5,
+   "live": true,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win": 35.1,
+    "sharpe": 0.216
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1874,
+    "total_R": 209.9,
+    "pf": 1.363,
+    "win": 38.6,
+    "sharpe": 1.444
+   },
+   "all": {
+    "trades": 2460,
+    "avg_R": 0.1034,
+    "total_R": 254.3,
+    "pf": 1.171,
+    "win": 36.7,
+    "sharpe": 0.718
+   },
+   "filtered_all": {
+    "trades": 1352,
+    "avg_R": 0.1718,
+    "total_R": 232.3,
+    "pf": 1.33,
+    "win": 38.5,
+    "sharpe": 1.01
+   }
+  },
+  {
+   "setting": "TRAIL_ATR",
+   "value": 4.0,
+   "live": false,
+   "2012-19": {
+    "trades": 1327,
+    "avg_R": 0.0197,
+    "total_R": 26.1,
+    "pf": 1.027,
+    "win": 34.1,
+    "sharpe": 0.124
+   },
+   "2020-26": {
+    "trades": 1103,
+    "avg_R": 0.1988,
+    "total_R": 219.2,
+    "pf": 1.367,
+    "win": 39.7,
+    "sharpe": 1.465
+   },
+   "all": {
+    "trades": 2430,
+    "avg_R": 0.101,
+    "total_R": 245.4,
+    "pf": 1.158,
+    "win": 36.6,
+    "sharpe": 0.678
+   },
+   "filtered_all": {
+    "trades": 1335,
+    "avg_R": 0.1819,
+    "total_R": 242.9,
+    "pf": 1.332,
+    "win": 39.0,
+    "sharpe": 1.016
+   }
+  },
+  {
+   "setting": "TRAIL_ATR",
+   "value": 4.5,
+   "live": false,
+   "2012-19": {
+    "trades": 1315,
+    "avg_R": 0.0231,
+    "total_R": 30.4,
+    "pf": 1.031,
+    "win": 34.0,
+    "sharpe": 0.14
+   },
+   "2020-26": {
+    "trades": 1094,
+    "avg_R": 0.2231,
+    "total_R": 244.1,
+    "pf": 1.401,
+    "win": 39.4,
+    "sharpe": 1.553
+   },
+   "all": {
+    "trades": 2409,
+    "avg_R": 0.1139,
+    "total_R": 274.5,
+    "pf": 1.173,
+    "win": 36.4,
+    "sharpe": 0.729
+   },
+   "filtered_all": {
+    "trades": 1322,
+    "avg_R": 0.2023,
+    "total_R": 267.4,
+    "pf": 1.359,
+    "win": 38.8,
+    "sharpe": 1.072
+   }
+  }
+ ],
+ "verdict": {
+  "SMA_N": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live_avg_R": 0.1034,
+   "one_step": [
+    0.1034,
+    0.1034
+   ],
+   "two_step": [
+    0.1041,
+    0.1034
+   ]
+  },
+  "HH_N": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live_avg_R": 0.1034,
+   "one_step": [
+    0.1034,
+    0.1052
+   ],
+   "two_step": [
+    0.1084,
+    0.1047
+   ]
+  },
+  "ER_N": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live_avg_R": 0.1034,
+   "one_step": [
+    0.0871,
+    0.1166
+   ],
+   "two_step": []
+  },
+  "ER_MIN": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live_avg_R": 0.1034,
+   "one_step": [
+    0.072,
+    0.1101
+   ],
+   "two_step": [
+    0.0768,
+    0.1173
+   ]
+  },
+  "ATR_N": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live_avg_R": 0.1034,
+   "one_step": [
+    0.0893,
+    0.0671
+   ],
+   "two_step": []
+  },
+  "NOISE_N": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live_avg_R": 0.1034,
+   "one_step": [
+    0.0981,
+    0.1052
+   ],
+   "two_step": []
+  },
+  "STOP_ATR": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live_avg_R": 0.1034,
+   "one_step": [
+    0.103,
+    0.0979
+   ],
+   "two_step": [
+    0.0953,
+    0.094
+   ]
+  },
+  "TRAIL_ATR": {
+   "smooth": true,
+   "lone_peak_flag": false,
+   "live_avg_R": 0.1034,
+   "one_step": [
+    0.077,
+    0.101
+   ],
+   "two_step": [
+    0.0325,
+    0.1139
+   ]
+  }
+ },
+ "pass": true
+}
