@@ -1,0 +1,31 @@
+name: Research - Test 23 RSI + trend combined (ES, NQ, CL, GC)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/research-rsi-trend.yml, research/rsi_trend_combo.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install pandas numpy yfinance
+      - run: npm install --no-save dukascopy-node@latest
+      - run: cd research && python rsi_trend_combo.py fetch
+      - run: node research/node/duka_daily.js research/data/combo2/duka 2003 usa500idxusd usatechidxusd lightcmdusd xauusd || true
+      - run: cd research && python rsi_trend_combo.py run
+      - if: always()
+        run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add research/results_rsi_trend.* || true
+          git diff --cached --quiet || git commit -m "research: Test 23 RSI + trend results"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 7; done
