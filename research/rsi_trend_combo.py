@@ -44,7 +44,7 @@ def load(src="yahoo"):
             d = pd.read_csv(f, index_col=0, parse_dates=True)
         else:
             d = pd.read_csv(f)
-            d.index = pd.to_datetime(d.timestamp, unit="ms").normalize()
+            d.index = pd.DatetimeIndex(pd.to_datetime(d.timestamp, unit="ms")).normalize()
             d = d.rename(columns=str.capitalize)[["Open", "High", "Low", "Close"]]
             d = d[d.index.dayofweek < 5]
             d = d[(d.High > d.Low)]                     # drop flat filler days
@@ -111,24 +111,24 @@ def ncdf(x):
 
 
 def stats(p, spy, a, b):
+    """Fixed 1 contract, so everything is in dollars (account size does not change Sharpe, t-stats or $ drawdowns).
+    Drawdown % is shown against a $1M account (about one contract of each market at 2026 prices)."""
     p = p.loc[a:b]
     if len(p) < 20:
         return {}
-    eq = START_CAP + p.cumsum()
-    r = p / eq.shift(1).fillna(START_CAP)
-    yrs = len(p) / 252
-    dd = (eq / eq.cummax().clip(lower=START_CAP) - 1).min()
+    cum = p.cumsum()
+    dd = float((cum - np.maximum.accumulate(np.maximum(cum, 0))).min())
     yr = p.groupby(p.index.year).sum()
-    out = {"pnl_usd": round(float(p.sum())), "cagr_pct": round(((eq.iloc[-1] / START_CAP) ** (1 / yrs) - 1) * 100, 2) if eq.iloc[-1] > 0 else None,
-           "sharpe": round(float(r.mean() / r.std() * sqrt(252)), 3) if r.std() > 0 else None,
-           "max_dd_pct": round(float(dd * 100), 1), "years_positive": f"{int((yr > 0).sum())}/{len(yr)}"}
-    s = spy.reindex(r.index).fillna(0.0)
+    out = {"pnl_usd": round(float(p.sum())), "per_year_usd": round(float(p.sum() / (len(p) / 252))),
+           "sharpe": round(float(p.mean() / p.std() * sqrt(252)), 3) if p.std() > 0 else None,
+           "max_dd_usd": round(dd), "max_dd_pct_1M": round(dd / 1e4, 1), "years_positive": f"{int((yr > 0).sum())}/{len(yr)}"}
+    s = spy.reindex(p.index).fillna(0.0)
     if s.std() > 0:
         X = np.c_[np.ones(len(s)), s.values]
-        coef, *_ = np.linalg.lstsq(X, r.values, rcond=None)
-        res = r.values - X @ coef
+        coef, *_ = np.linalg.lstsq(X, p.values, rcond=None)
+        res = p.values - X @ coef
         se = np.sqrt(res.var(ddof=2) * np.linalg.inv(X.T @ X)[0, 0])
-        out.update(beta=round(float(coef[1]), 3), alpha_yr_pct=round(float(coef[0] * 252 * 100), 2), alpha_t=round(float(coef[0] / se), 2))
+        out.update(usd_per_1pct_spy=round(float(coef[1] / 100)), alpha_usd_yr=round(float(coef[0] * 252)), alpha_t=round(float(coef[0] / se), 2))
     return out
 
 
@@ -198,11 +198,11 @@ def run():
             row = {"setting": k, "value": str(val)}
             for c in ["RSI", "Trend", "Combined"]:
                 row[c] = stats(x[c], spy, a, b)
-                xr = x[c].loc[a:b] / START_CAP
+                xr = x[c].loc[a:b]
                 trial_srs.append(float(xr.mean() / xr.std()))
             sens.append(row)
     res["nearby_settings"] = sens
-    main_r = df.Combined.loc[a:b] / START_CAP
+    main_r = df.Combined.loc[a:b]
     res["versions_tried"] = len(trial_srs)
     res["deflated_sharpe_combined"] = deflated_sharpe(main_r, np.array(trial_srs))
     # shuffled trade order (extra line only)
@@ -211,11 +211,11 @@ def run():
     rng = np.random.default_rng(23)
 
     def worst(x):
-        eq = START_CAP + np.cumsum(x)
-        return float((eq / np.maximum.accumulate(np.maximum(eq, START_CAP)) - 1).min())
+        c = np.cumsum(x)
+        return float((c - np.maximum.accumulate(np.maximum(c, 0))).min())
     real_order = worst(tr)
     sims = np.array([worst(rng.permutation(tr)) for _ in range(2000)])
-    res["shuffle"] = {"trades": int(len(tr)), "median_worst_pct": round(float(np.median(sims) * 100), 1),
+    res["shuffle"] = {"trades": int(len(tr)), "real_worst_usd": round(real_order), "median_worst_usd": round(float(np.median(sims))),
                       "share_smoother_than_real_pct": round(float((sims > real_order).mean() * 100), 1)}
     # Dukascopy cross-check (roll-free)
     dk = load("duka")
@@ -228,7 +228,7 @@ def run():
     R, T_, C = rows["RSI"][VIDEO], rows["Trend"][VIDEO], rows["Combined"][VIDEO]
     u = rows["Combined"]["2000-09 (unseen)"]
     res["verdict"] = {
-        "1_combining_helps": bool(C["sharpe"] > max(R["sharpe"], T_["sharpe"]) and C["max_dd_pct"] > R["max_dd_pct"]),
+        "1_combining_helps": bool(C["sharpe"] > max(R["sharpe"], T_["sharpe"]) and C["max_dd_usd"] > R["max_dd_usd"]),
         "2_uncorrelated": bool(res["corr_rsi_trend_daily"] < 0.3),
         "3_worth_trading": bool(C.get("alpha_t", 0) >= 2 and u.get("pnl_usd", 0) > 0)}
     (ROOT / "results_rsi_trend.json").write_text(json.dumps(res, indent=1, default=str))
@@ -236,20 +236,20 @@ def run():
 
 
 def report(res):
-    L = ["# Test 23 - RSI + trend on ES, NQ, CL, GC (1 contract each, $100k, next-open fills, $2.50 + 1 tick per side)", "",
-         f"Data: {res['data']}", "", "| Stream | Period | P&L $ | CAGR % | Sharpe | Max DD % | Years + | Beta | Alpha %/yr | Alpha t |", "|---|---|---|---|---|---|---|---|---|---|"]
+    L = ["# Test 23 - RSI + trend on ES, NQ, CL, GC (1 contract each, in dollars, next-open fills, $2.50 + 1 tick per side)", "",
+         f"Data: {res['data']}", "", "| Stream | Period | P&L $ | $ per year | Sharpe | Max DD $ | DD % of $1M | Years + | $ per 1% SPY | Alpha $/yr | Alpha t |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for c, per in res["main_rows"].items():
         for pn, s in per.items():
             if s:
-                L.append(f"| {c} | {pn} | {s['pnl_usd']:,} | {s['cagr_pct']} | {s['sharpe']} | {s['max_dd_pct']} | {s['years_positive']} | {s.get('beta')} | {s.get('alpha_yr_pct')} | {s.get('alpha_t')} |")
+                L.append(f"| {c} | {pn} | {s['pnl_usd']:,} | {s['per_year_usd']:,} | {s['sharpe']} | {s['max_dd_usd']:,} | {s['max_dd_pct_1M']} | {s['years_positive']} | {s.get('usd_per_1pct_spy')} | {s.get('alpha_usd_yr')} | {s.get('alpha_t')} |")
     L += ["", f"Correlation RSI vs trend, 2010-25: daily {res['corr_rsi_trend_daily']}, monthly {res['corr_rsi_trend_monthly']}, by market {res['corr_by_market']}", ""]
-    L += ["## Variants (2010-25)", "", "| Variant | Stream | P&L $ | Sharpe | Max DD % |", "|---|---|---|---|---|"]
+    L += ["## Variants (2010-25)", "", "| Variant | Stream | P&L $ | Sharpe | Max DD $ |", "|---|---|---|---|---|"]
     for n, x in res["variants"].items():
         for c, s in x.items():
-            L.append(f"| {n} | {c} | {s['pnl_usd']:,} | {s['sharpe']} | {s['max_dd_pct']} |")
-    L += ["", "## Nearby settings (2010-25)", "", "| Setting | Value | RSI Sharpe | Trend Sharpe | Combined Sharpe | Combined max DD % |", "|---|---|---|---|---|---|"]
+            L.append(f"| {n} | {c} | {s['pnl_usd']:,} | {s['sharpe']} | {s['max_dd_usd']:,} |")
+    L += ["", "## Nearby settings (2010-25)", "", "| Setting | Value | RSI Sharpe | Trend Sharpe | Combined Sharpe | Combined max DD $ |", "|---|---|---|---|---|---|"]
     for r in res["nearby_settings"]:
-        L.append(f"| {r['setting']} | {r['value']} | {r['RSI']['sharpe']} | {r['Trend']['sharpe']} | {r['Combined']['sharpe']} | {r['Combined']['max_dd_pct']} |")
+        L.append(f"| {r['setting']} | {r['value']} | {r['RSI']['sharpe']} | {r['Trend']['sharpe']} | {r['Combined']['sharpe']} | {r['Combined']['max_dd_usd']:,} |")
     L += ["", f"Versions tried: {res['versions_tried']}; deflated Sharpe (combined): {res['deflated_sharpe_combined']}", f"Shuffle: {res['shuffle']}", ""]
     if "dukascopy_check" in res:
         L += ["## Dukascopy roll-free cross-check (2012-25)", "", f"Markets: {res['dukascopy_check']['markets']}", "", "| Stream | Dukascopy P&L $ / Sharpe | Yahoo same years P&L $ / Sharpe |", "|---|---|---|"]
