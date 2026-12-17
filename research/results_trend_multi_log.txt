@@ -1,0 +1,865 @@
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:65: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  px = px[px.index.dayofweek < 5]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:45: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(d.index.dayofweek < 5) & (d.high > d.low)]
+/home/runner/work/gex-tracker/gex-tracker/research/trend_multi.py:65: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  px = px[px.index.dayofweek < 5]
+{
+ "main": {
+  "lookbacks": [
+   21,
+   63,
+   252
+  ],
+  "vol_win": 60,
+  "rebal": "weekly",
+  "tmult": 1.0,
+  "fmult": 1.0
+ },
+ "B multi-asset": {
+  "all": {
+   "from": "1991-01-02",
+   "to": "2026-12-17",
+   "cagr_pct": -1.11,
+   "vol_pct": 10.68,
+   "sharpe": -0.051,
+   "max_dd_pct": -64.8,
+   "beta": -0.051,
+   "alpha_pct_yr": 0.0,
+   "alpha_t": 0.0,
+   "years_positive": "16/36"
+  },
+  "to 2009": {
+   "from": "1991-01-02",
+   "to": "2009-12-31",
+   "cagr_pct": 2.49,
+   "vol_pct": 10.54,
+   "sharpe": 0.286,
+   "max_dd_pct": -32.9,
+   "beta": -0.061,
+   "alpha_pct_yr": 3.51,
+   "alpha_t": 1.48,
+   "years_positive": "13/19"
+  },
+  "2010-26": {
+   "from": "2010-01-01",
+   "to": "2026-12-17",
+   "cagr_pct": -4.99,
+   "vol_pct": 10.82,
+   "sharpe": -0.418,
+   "max_dd_pct": -63.9,
+   "beta": -0.037,
+   "alpha_pct_yr": -4.02,
+   "alpha_t": -1.56,
+   "years_positive": "3/17"
+  },
+  "avg_gross": 1.53,
+  "max_gross": 5.0,
+  "years": {
+   "1991": 2.4,
+   "1992": -3.1,
+   "1993": 1.1,
+   "1994": -17.8,
+   "1995": 17.0,
+   "1996": 8.7,
+   "1997": 22.3,
+   "1998": 15.8,
+   "1999": 8.5,
+   "2000": -17.8,
+   "2001": -0.3,
+   "2002": 7.9,
+   "2003": 2.4,
+   "2004": -5.5,
+   "2005": -11.9,
+   "2006": 0.4,
+   "2007": 2.8,
+   "2008": 27.4,
+   "2009": 1.4,
+   "2010": -3.2,
+   "2011": -16.8,
+   "2012": -1.1,
+   "2013": 8.6,
+   "2014": -0.7,
+   "2015": -7.0,
+   "2016": -20.5,
+   "2017": 2.6,
+   "2018": -4.8,
+   "2019": -20.4,
+   "2020": -5.3,
+   "2021": -5.7,
+   "2022": -2.0,
+   "2023": -8.2,
+   "2024": -2.4,
+   "2025": 14.8,
+   "2026": -8.4
+  },
+  "crises": {
+   "2008": 27.4,
+   "Q1 2020": 3.0,
+   "2022": -2.0,
+   "Apr 2025": -0.3
+  },
+  "spy_same_crises": {
+   "2008": -36.8,
+   "Q1 2020": -23.0,
+   "2022": -18.2,
+   "Apr 2025": -0.9
+  },
+  "contribution_pct_points": {
+   "SP500": 21.6,
+   "NDX": 31.4,
+   "WS30": 7.8,
+   "GDAXI": 10.6,
+   "STOXX50E": -7.2,
+   "UK100": -1.4,
+   "J225": 10.4,
+   "SPA35": 22.1,
+   "EURUSD": 7.6,
+   "GBPUSD": 3.1,
+   "USDJPY": 10.3,
+   "AUDUSD": -0.4,
+   "USDCAD": -3.6,
+   "USDCHF": -9.6,
+   "NZDUSD": -7.0,
+   "XAUUSD": 8.9,
+   "XAGUSD": -1.5,
+   "XTIUSD": 11.2,
+   "XNGUSD": -2.4
+  },
+  "by_group": {
+   "energy": 8.8,
+   "fx": 0.3,
+   "indices": 95.2,
+   "metals": 7.4
+  },
+  "variants": {
+   "double costs": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": -4.56,
+     "vol_pct": 10.68,
+     "sharpe": -0.383,
+     "max_dd_pct": -86.2,
+     "beta": -0.051,
+     "alpha_pct_yr": -3.55,
+     "alpha_t": -2.03,
+     "years_positive": "10/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -8.76,
+     "vol_pct": 10.83,
+     "sharpe": -0.792,
+     "max_dd_pct": -81.5,
+     "beta": -0.037,
+     "alpha_pct_yr": -8.07,
+     "alpha_t": -3.12,
+     "years_positive": "2/17"
+    }
+   },
+   "12m only": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": 2.82,
+     "vol_pct": 10.7,
+     "sharpe": 0.314,
+     "max_dd_pct": -40.4,
+     "beta": 0.063,
+     "alpha_pct_yr": 2.68,
+     "alpha_t": 1.54,
+     "years_positive": "25/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": 0.45,
+     "vol_pct": 10.67,
+     "sharpe": 0.095,
+     "max_dd_pct": -40.4,
+     "beta": 0.12,
+     "alpha_pct_yr": -0.63,
+     "alpha_t": -0.25,
+     "years_positive": "10/17"
+    }
+   },
+   "3+12m": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": 1.36,
+     "vol_pct": 10.67,
+     "sharpe": 0.18,
+     "max_dd_pct": -49.0,
+     "beta": -0.007,
+     "alpha_pct_yr": 2.0,
+     "alpha_t": 1.14,
+     "years_positive": "19/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -1.69,
+     "vol_pct": 10.72,
+     "sharpe": -0.106,
+     "max_dd_pct": -49.0,
+     "beta": 0.021,
+     "alpha_pct_yr": -1.42,
+     "alpha_t": -0.55,
+     "years_positive": "6/17"
+    }
+   },
+   "vol 30d": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": -0.97,
+     "vol_pct": 10.58,
+     "sharpe": -0.039,
+     "max_dd_pct": -64.4,
+     "beta": -0.048,
+     "alpha_pct_yr": 0.1,
+     "alpha_t": 0.06,
+     "years_positive": "16/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -4.81,
+     "vol_pct": 10.72,
+     "sharpe": -0.406,
+     "max_dd_pct": -63.6,
+     "beta": -0.032,
+     "alpha_pct_yr": -3.91,
+     "alpha_t": -1.53,
+     "years_positive": "3/17"
+    }
+   },
+   "vol 120d": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": -1.06,
+     "vol_pct": 10.8,
+     "sharpe": -0.044,
+     "max_dd_pct": -64.8,
+     "beta": -0.054,
+     "alpha_pct_yr": 0.1,
+     "alpha_t": 0.05,
+     "years_positive": "16/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -4.95,
+     "vol_pct": 10.98,
+     "sharpe": -0.407,
+     "max_dd_pct": -64.0,
+     "beta": -0.042,
+     "alpha_pct_yr": -3.9,
+     "alpha_t": -1.49,
+     "years_positive": "3/17"
+    }
+   },
+   "daily rebal": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": -0.66,
+     "vol_pct": 10.54,
+     "sharpe": -0.01,
+     "max_dd_pct": -56.1,
+     "beta": -0.062,
+     "alpha_pct_yr": 0.57,
+     "alpha_t": 0.33,
+     "years_positive": "14/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -3.71,
+     "vol_pct": 10.57,
+     "sharpe": -0.305,
+     "max_dd_pct": -54.8,
+     "beta": -0.063,
+     "alpha_pct_yr": -2.37,
+     "alpha_t": -0.94,
+     "years_positive": "4/17"
+    }
+   },
+   "monthly rebal": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": 0.31,
+     "vol_pct": 10.91,
+     "sharpe": 0.083,
+     "max_dd_pct": -48.1,
+     "beta": -0.017,
+     "alpha_pct_yr": 1.09,
+     "alpha_t": 0.61,
+     "years_positive": "19/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -2.06,
+     "vol_pct": 11.01,
+     "sharpe": -0.134,
+     "max_dd_pct": -48.1,
+     "beta": -0.005,
+     "alpha_pct_yr": -1.41,
+     "alpha_t": -0.53,
+     "years_positive": "7/17"
+    }
+   },
+   "no financing": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": 1.76,
+     "vol_pct": 10.68,
+     "sharpe": 0.217,
+     "max_dd_pct": -46.0,
+     "beta": -0.051,
+     "alpha_pct_yr": 2.86,
+     "alpha_t": 1.64,
+     "years_positive": "21/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -1.92,
+     "vol_pct": 10.82,
+     "sharpe": -0.125,
+     "max_dd_pct": -46.0,
+     "beta": -0.037,
+     "alpha_pct_yr": -0.84,
+     "alpha_t": -0.33,
+     "years_positive": "7/17"
+    }
+   }
+  }
+ },
+ "A indices": {
+  "all": {
+   "from": "1991-01-02",
+   "to": "2026-12-17",
+   "cagr_pct": -0.92,
+   "vol_pct": 10.4,
+   "sharpe": -0.037,
+   "max_dd_pct": -60.6,
+   "beta": -0.027,
+   "alpha_pct_yr": -0.1,
+   "alpha_t": -0.06,
+   "years_positive": "16/36"
+  },
+  "to 2009": {
+   "from": "1991-01-02",
+   "to": "2009-12-31",
+   "cagr_pct": 2.19,
+   "vol_pct": 10.39,
+   "sharpe": 0.261,
+   "max_dd_pct": -28.7,
+   "beta": -0.054,
+   "alpha_pct_yr": 3.14,
+   "alpha_t": 1.34,
+   "years_positive": "11/19"
+  },
+  "2010-26": {
+   "from": "2010-01-01",
+   "to": "2026-12-17",
+   "cagr_pct": -4.29,
+   "vol_pct": 10.41,
+   "sharpe": -0.369,
+   "max_dd_pct": -58.2,
+   "beta": 0.01,
+   "alpha_pct_yr": -3.98,
+   "alpha_t": -1.6,
+   "years_positive": "5/17"
+  },
+  "avg_gross": 1.0,
+  "max_gross": 3.5,
+  "years": {
+   "1991": 2.4,
+   "1992": -3.1,
+   "1993": 1.1,
+   "1994": -17.8,
+   "1995": 17.0,
+   "1996": 8.7,
+   "1997": 22.3,
+   "1998": 15.8,
+   "1999": 8.5,
+   "2000": -17.8,
+   "2001": -0.3,
+   "2002": 7.9,
+   "2003": 2.4,
+   "2004": -3.9,
+   "2005": -2.2,
+   "2006": -3.4,
+   "2007": -9.6,
+   "2008": 20.3,
+   "2009": 6.3,
+   "2010": -12.6,
+   "2011": -11.9,
+   "2012": 2.7,
+   "2013": 12.3,
+   "2014": -15.1,
+   "2015": -10.0,
+   "2016": -15.0,
+   "2017": 14.7,
+   "2018": -7.2,
+   "2019": -15.0,
+   "2020": 1.3,
+   "2021": -2.6,
+   "2022": -10.6,
+   "2023": -0.6,
+   "2024": -0.3,
+   "2025": 10.1,
+   "2026": -7.5
+  },
+  "crises": {
+   "2008": 20.3,
+   "Q1 2020": 6.9,
+   "2022": -10.6,
+   "Apr 2025": -8.7
+  },
+  "spy_same_crises": {
+   "2008": -36.8,
+   "Q1 2020": -23.0,
+   "2022": -18.2,
+   "Apr 2025": -0.9
+  },
+  "contribution_pct_points": {
+   "SP500": 24.3,
+   "NDX": 37.6,
+   "WS30": 4.6,
+   "GDAXI": 12.5,
+   "STOXX50E": -9.4,
+   "UK100": -11.0,
+   "J225": 11.9,
+   "SPA35": 27.9
+  },
+  "by_group": {
+   "indices": 98.3
+  },
+  "variants": {
+   "double costs": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": -3.87,
+     "vol_pct": 10.4,
+     "sharpe": -0.328,
+     "max_dd_pct": -81.1,
+     "beta": -0.027,
+     "alpha_pct_yr": -3.12,
+     "alpha_t": -1.83,
+     "years_positive": "13/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -7.24,
+     "vol_pct": 10.41,
+     "sharpe": -0.67,
+     "max_dd_pct": -73.8,
+     "beta": 0.01,
+     "alpha_pct_yr": -7.11,
+     "alpha_t": -2.86,
+     "years_positive": "4/17"
+    }
+   },
+   "12m only": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": 2.51,
+     "vol_pct": 10.53,
+     "sharpe": 0.288,
+     "max_dd_pct": -47.6,
+     "beta": 0.115,
+     "alpha_pct_yr": 1.8,
+     "alpha_t": 1.06,
+     "years_positive": "22/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -0.52,
+     "vol_pct": 10.65,
+     "sharpe": 0.004,
+     "max_dd_pct": -47.6,
+     "beta": 0.22,
+     "alpha_pct_yr": -2.98,
+     "alpha_t": -1.25,
+     "years_positive": "7/17"
+    }
+   },
+   "3+12m": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": 1.23,
+     "vol_pct": 10.32,
+     "sharpe": 0.17,
+     "max_dd_pct": -49.2,
+     "beta": 0.032,
+     "alpha_pct_yr": 1.42,
+     "alpha_t": 0.84,
+     "years_positive": "21/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -1.75,
+     "vol_pct": 10.37,
+     "sharpe": -0.118,
+     "max_dd_pct": -49.2,
+     "beta": 0.089,
+     "alpha_pct_yr": -2.45,
+     "alpha_t": -1.0,
+     "years_positive": "7/17"
+    }
+   },
+   "vol 30d": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": -0.9,
+     "vol_pct": 10.33,
+     "sharpe": -0.036,
+     "max_dd_pct": -60.9,
+     "beta": -0.025,
+     "alpha_pct_yr": -0.1,
+     "alpha_t": -0.06,
+     "years_positive": "17/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -4.27,
+     "vol_pct": 10.36,
+     "sharpe": -0.37,
+     "max_dd_pct": -58.5,
+     "beta": 0.013,
+     "alpha_pct_yr": -4.0,
+     "alpha_t": -1.62,
+     "years_positive": "6/17"
+    }
+   },
+   "vol 120d": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": -0.89,
+     "vol_pct": 10.48,
+     "sharpe": -0.033,
+     "max_dd_pct": -60.2,
+     "beta": -0.029,
+     "alpha_pct_yr": -0.04,
+     "alpha_t": -0.03,
+     "years_positive": "16/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -4.35,
+     "vol_pct": 10.48,
+     "sharpe": -0.372,
+     "max_dd_pct": -58.2,
+     "beta": 0.006,
+     "alpha_pct_yr": -3.99,
+     "alpha_t": -1.59,
+     "years_positive": "5/17"
+    }
+   },
+   "daily rebal": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": -1.02,
+     "vol_pct": 10.29,
+     "sharpe": -0.048,
+     "max_dd_pct": -59.8,
+     "beta": -0.042,
+     "alpha_pct_yr": -0.04,
+     "alpha_t": -0.03,
+     "years_positive": "18/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -4.44,
+     "vol_pct": 10.28,
+     "sharpe": -0.391,
+     "max_dd_pct": -58.2,
+     "beta": -0.021,
+     "alpha_pct_yr": -3.72,
+     "alpha_t": -1.52,
+     "years_positive": "6/17"
+    }
+   },
+   "monthly rebal": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": 0.32,
+     "vol_pct": 10.78,
+     "sharpe": 0.083,
+     "max_dd_pct": -44.9,
+     "beta": -0.004,
+     "alpha_pct_yr": 0.94,
+     "alpha_t": 0.53,
+     "years_positive": "21/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -1.92,
+     "vol_pct": 10.95,
+     "sharpe": -0.122,
+     "max_dd_pct": -44.9,
+     "beta": 0.02,
+     "alpha_pct_yr": -1.62,
+     "alpha_t": -0.62,
+     "years_positive": "8/17"
+    }
+   },
+   "no financing": {
+    "all": {
+     "from": "1991-01-02",
+     "to": "2026-12-17",
+     "cagr_pct": 1.59,
+     "vol_pct": 10.4,
+     "sharpe": 0.204,
+     "max_dd_pct": -40.3,
+     "beta": -0.027,
+     "alpha_pct_yr": 2.41,
+     "alpha_t": 1.41,
+     "years_positive": "20/36"
+    },
+    "2010-26": {
+     "from": "2010-01-01",
+     "to": "2026-12-17",
+     "cagr_pct": -1.8,
+     "vol_pct": 10.41,
+     "sharpe": -0.122,
+     "max_dd_pct": -40.3,
+     "beta": 0.01,
+     "alpha_pct_yr": -1.41,
+     "alpha_t": -0.57,
+     "years_positive": "7/17"
+    }
+   }
+  }
+ },
+ "versions_tried": 18,
+ "deflated_sharpe_B": 0.008,
+ "duka_indices_check": {
+  "duka": {
+   "from": "2013-01-11",
+   "to": "2026-12-16",
+   "cagr_pct": -4.29,
+   "vol_pct": 11.0,
+   "sharpe": -0.344,
+   "max_dd_pct": -54.0,
+   "beta": -0.034,
+   "alpha_pct_yr": -3.32,
+   "alpha_t": -1.13,
+   "years_positive": "3/14"
+  },
+  "yahoo_same_period": {
+   "from": "2013-01-11",
+   "to": "2026-12-17",
+   "cagr_pct": -3.76,
+   "vol_pct": 10.51,
+   "sharpe": -0.312,
+   "max_dd_pct": -52.9,
+   "beta": 0.016,
+   "alpha_pct_yr": -3.5,
+   "alpha_t": -1.26,
+   "years_positive": "4/14"
+  },
+  "daily_corr": 0.82
+ },
+ "vs_momentum_gotobi": {
+  "B multi-asset": {
+   "daily_corr": 0.005,
+   "monthly_corr": 0.091,
+   "trend_in_mg_worst5_months": {
+    "2014-12": [
+     -7.9,
+     0.1
+    ],
+    "2015-08": [
+     -7.7,
+     -3.9
+    ],
+    "2018-04": [
+     -7.6,
+     -3.8
+    ],
+    "2021-02": [
+     -6.9,
+     0.5
+    ],
+    "2013-06": [
+     -6.0,
+     -1.6
+    ]
+   },
+   "combined": {
+    "0": {
+     "cagr_pct": 19.23,
+     "sharpe": 1.264,
+     "max_dd_pct": -28.4,
+     "trend_leverage_vs_its_10pct_book": 0.0
+    },
+    "0.25": {
+     "cagr_pct": 17.47,
+     "sharpe": 1.132,
+     "max_dd_pct": -27.9,
+     "trend_leverage_vs_its_10pct_book": 0.34
+    },
+    "0.5": {
+     "cagr_pct": 15.58,
+     "sharpe": 0.957,
+     "max_dd_pct": -27.8,
+     "trend_leverage_vs_its_10pct_book": 0.67
+    },
+    "1.0": {
+     "cagr_pct": 11.43,
+     "sharpe": 0.621,
+     "max_dd_pct": -43.3,
+     "trend_leverage_vs_its_10pct_book": 1.35
+    }
+   },
+   "trend_alone_same_period": {
+    "from": "2012-02-09",
+    "to": "2026-12-03",
+    "cagr_pct": -4.69,
+    "vol_pct": 10.96,
+    "sharpe": -0.383,
+    "max_dd_pct": -58.8,
+    "beta": -0.041,
+    "alpha_pct_yr": -3.61,
+    "alpha_t": -1.27,
+    "years_positive": "3/15"
+   }
+  },
+  "A indices": {
+   "daily_corr": -0.006,
+   "monthly_corr": -0.007,
+   "trend_in_mg_worst5_months": {
+    "2014-12": [
+     -7.9,
+     -6.0
+    ],
+    "2015-08": [
+     -7.7,
+     1.2
+    ],
+    "2018-04": [
+     -7.6,
+     -4.0
+    ],
+    "2021-02": [
+     -6.9,
+     0.9
+    ],
+    "2013-06": [
+     -6.0,
+     -2.4
+    ]
+   },
+   "combined": {
+    "0": {
+     "cagr_pct": 19.23,
+     "sharpe": 1.264,
+     "max_dd_pct": -28.4,
+     "trend_leverage_vs_its_10pct_book": 0.0
+    },
+    "0.25": {
+     "cagr_pct": 17.87,
+     "sharpe": 1.157,
+     "max_dd_pct": -29.9,
+     "trend_leverage_vs_its_10pct_book": 0.35
+    },
+    "0.5": {
+     "cagr_pct": 16.36,
+     "sharpe": 1.002,
+     "max_dd_pct": -35.7,
+     "trend_leverage_vs_its_10pct_book": 0.7
+    },
+    "1.0": {
+     "cagr_pct": 12.96,
+     "sharpe": 0.688,
+     "max_dd_pct": -49.4,
+     "trend_leverage_vs_its_10pct_book": 1.41
+    }
+   },
+   "trend_alone_same_period": {
+    "from": "2012-02-09",
+    "to": "2026-12-03",
+    "cagr_pct": -3.56,
+    "vol_pct": 10.48,
+    "sharpe": -0.293,
+    "max_dd_pct": -52.8,
+    "beta": 0.019,
+    "alpha_pct_yr": -3.36,
+    "alpha_t": -1.23,
+    "years_positive": "4/15"
+   }
+  }
+ },
+ "verdict_B": {
+  "1_sharpe_alpha": false,
+  "2_both_halves": false,
+  "3_low_corr": true,
+  "4_improves_combo": false
+ },
+ "verdict_A_bars_1_3": {
+  "1": false,
+  "2": false,
+  "3": true
+ }
+}
