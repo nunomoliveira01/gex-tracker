@@ -1,0 +1,869 @@
+{
+ "weeks": {
+  "AAPL": 571,
+  "AMZN": 572,
+  "GLD": 570,
+  "GOOGL": 572,
+  "META": 572,
+  "MSFT": 572,
+  "NVDA": 571,
+  "QQQ": 571,
+  "SPY": 570,
+  "TSLA": 570,
+  "USO": 571
+ },
+ "versions": {
+  "main": {
+   "per_market": {
+    "AAPL": {
+     "n": 323,
+     "avg": -0.0555,
+     "median": -0.044,
+     "t": -1.53,
+     "win_pct": 46.4,
+     "worst": -1.468,
+     "best": 1.406,
+     "avg_without_best5pct": -0.1164
+    },
+    "AMZN": {
+     "n": 325,
+     "avg": -0.0028,
+     "median": -0.0322,
+     "t": -0.07,
+     "win_pct": 48.0,
+     "worst": -2.18,
+     "best": 1.618,
+     "avg_without_best5pct": -0.0686
+    },
+    "GLD": {
+     "n": 301,
+     "avg": -0.0183,
+     "median": 0.007,
+     "t": -0.49,
+     "win_pct": 50.8,
+     "worst": -1.887,
+     "best": 1.589,
+     "avg_without_best5pct": -0.0878
+    },
+    "GOOGL": {
+     "n": 348,
+     "avg": 0.0,
+     "median": -0.0183,
+     "t": 0.0,
+     "win_pct": 48.0,
+     "worst": -1.25,
+     "best": 1.305,
+     "avg_without_best5pct": -0.0579
+    },
+    "META": {
+     "n": 341,
+     "avg": 0.005,
+     "median": -0.0025,
+     "t": 0.13,
+     "win_pct": 49.9,
+     "worst": -1.178,
+     "best": 3.305,
+     "avg_without_best5pct": -0.0659
+    },
+    "MSFT": {
+     "n": 329,
+     "avg": 0.0147,
+     "median": 0.0099,
+     "t": 0.41,
+     "win_pct": 50.5,
+     "worst": -1.19,
+     "best": 1.744,
+     "avg_without_best5pct": -0.0469
+    },
+    "NVDA": {
+     "n": 342,
+     "avg": -0.0337,
+     "median": -0.0651,
+     "t": -0.9,
+     "win_pct": 45.9,
+     "worst": -1.612,
+     "best": 1.744,
+     "avg_without_best5pct": -0.1048
+    },
+    "QQQ": {
+     "n": 320,
+     "avg": -0.0447,
+     "median": -0.0692,
+     "t": -1.26,
+     "win_pct": 44.1,
+     "worst": -1.482,
+     "best": 2.015,
+     "avg_without_best5pct": -0.112
+    },
+    "SPY": {
+     "n": 331,
+     "avg": -0.0,
+     "median": -0.0486,
+     "t": -0.0,
+     "win_pct": 45.6,
+     "worst": -1.322,
+     "best": 1.791,
+     "avg_without_best5pct": -0.063
+    },
+    "TSLA": {
+     "n": 344,
+     "avg": -0.086,
+     "median": -0.0971,
+     "t": -2.36,
+     "win_pct": 43.9,
+     "worst": -1.568,
+     "best": 1.311,
+     "avg_without_best5pct": -0.1483
+    },
+    "USO": {
+     "n": 304,
+     "avg": -0.0371,
+     "median": -0.0332,
+     "t": -1.04,
+     "win_pct": 46.7,
+     "worst": -2.177,
+     "best": 1.98,
+     "avg_without_best5pct": -0.1026
+    }
+   },
+   "groups": {
+    "ETFs (SPY QQQ GLD USO)": {
+     "all": {
+      "n": 1256,
+      "avg": -0.0248,
+      "median": -0.0388,
+      "t": -1.39,
+      "win_pct": 46.7,
+      "worst": -2.177,
+      "best": 2.015,
+      "avg_without_best5pct": -0.0892
+     },
+     "2016-20": {
+      "n": 559,
+      "avg": -0.0557,
+      "median": -0.0718,
+      "t": -2.16,
+      "win_pct": 43.6,
+      "worst": -1.75,
+      "best": 1.425,
+      "avg_without_best5pct": -0.1158
+     },
+     "2021-26": {
+      "n": 697,
+      "avg": -0.0,
+      "median": -0.0067,
+      "t": -0.0,
+      "win_pct": 49.2,
+      "worst": -2.177,
+      "best": 2.015,
+      "avg_without_best5pct": -0.0677
+     },
+     "long": {
+      "n": 594,
+      "avg": 0.0377,
+      "median": 0.0475,
+      "t": 1.32,
+      "win_pct": 54.0,
+      "worst": -1.887,
+      "best": 1.874,
+      "avg_without_best5pct": -0.0272
+     },
+     "short": {
+      "n": 662,
+      "avg": -0.0808,
+      "median": -0.0899,
+      "t": -3.71,
+      "win_pct": 40.2,
+      "worst": -2.177,
+      "best": 2.015,
+      "avg_without_best5pct": -0.1464
+     },
+     "exits": {
+      "week end": 939,
+      "stop": 174,
+      "target": 143
+     },
+     "beta": 0.048,
+     "alpha_pct_yr": -1.99,
+     "alpha_t": -1.06,
+     "sharpe": -0.22,
+     "pass": false
+    },
+    "Mag 7": {
+     "all": {
+      "n": 2352,
+      "avg": -0.0227,
+      "median": -0.0312,
+      "t": -1.62,
+      "win_pct": 47.5,
+      "worst": -2.18,
+      "best": 3.305,
+      "avg_without_best5pct": -0.0847
+     },
+     "2016-20": {
+      "n": 1049,
+      "avg": -0.0447,
+      "median": -0.0453,
+      "t": -2.14,
+      "win_pct": 46.8,
+      "worst": -1.612,
+      "best": 1.819,
+      "avg_without_best5pct": -0.1069
+     },
+     "2021-26": {
+      "n": 1303,
+      "avg": -0.005,
+      "median": -0.0225,
+      "t": -0.27,
+      "win_pct": 48.0,
+      "worst": -2.18,
+      "best": 3.305,
+      "avg_without_best5pct": -0.0677
+     },
+     "long": {
+      "n": 1022,
+      "avg": 0.0287,
+      "median": 0.0209,
+      "t": 1.31,
+      "win_pct": 51.5,
+      "worst": -2.18,
+      "best": 1.744,
+      "avg_without_best5pct": -0.0313
+     },
+     "short": {
+      "n": 1330,
+      "avg": -0.0622,
+      "median": -0.0624,
+      "t": -3.44,
+      "win_pct": 44.4,
+      "worst": -1.568,
+      "best": 3.305,
+      "avg_without_best5pct": -0.1266
+     },
+     "exits": {
+      "week end": 1550,
+      "stop": 436,
+      "target": 366
+     },
+     "beta": 0.025,
+     "alpha_pct_yr": -1.38,
+     "alpha_t": -0.52,
+     "sharpe": -0.12,
+     "pass": false
+    }
+   },
+   "spy_by_gamma": {
+    "gamma<0": {
+     "n": 134,
+     "avg": 0.0646,
+     "median": -0.0439,
+     "t": 1.11,
+     "win_pct": 46.3,
+     "worst": -1.041,
+     "best": 1.791,
+     "avg_without_best5pct": -0.0045
+    },
+    "gamma>=0": {
+     "n": 113,
+     "avg": -0.0651,
+     "median": -0.0945,
+     "t": -1.19,
+     "win_pct": 39.8,
+     "worst": -1.322,
+     "best": 1.425,
+     "avg_without_best5pct": -0.1298
+    }
+   }
+  },
+  "B": {
+   "per_market": {
+    "AAPL": {
+     "n": 275,
+     "avg": -0.0472,
+     "median": -0.0435,
+     "t": -1.18,
+     "win_pct": 46.2,
+     "worst": -1.658,
+     "best": 1.512,
+     "avg_without_best5pct": -0.1079
+    },
+    "AMZN": {
+     "n": 286,
+     "avg": 0.0231,
+     "median": -0.028,
+     "t": 0.56,
+     "win_pct": 48.6,
+     "worst": -2.17,
+     "best": 1.971,
+     "avg_without_best5pct": -0.0454
+    },
+    "GLD": {
+     "n": 291,
+     "avg": -0.0324,
+     "median": 0.0043,
+     "t": -0.85,
+     "win_pct": 50.5,
+     "worst": -1.672,
+     "best": 1.663,
+     "avg_without_best5pct": -0.1022
+    },
+    "GOOGL": {
+     "n": 303,
+     "avg": -0.0363,
+     "median": -0.062,
+     "t": -0.94,
+     "win_pct": 44.6,
+     "worst": -1.587,
+     "best": 1.687,
+     "avg_without_best5pct": -0.103
+    },
+    "META": {
+     "n": 287,
+     "avg": 0.0005,
+     "median": -0.0379,
+     "t": 0.01,
+     "win_pct": 46.7,
+     "worst": -1.388,
+     "best": 4.609,
+     "avg_without_best5pct": -0.0772
+    },
+    "MSFT": {
+     "n": 305,
+     "avg": 0.0445,
+     "median": 0.0606,
+     "t": 1.11,
+     "win_pct": 55.1,
+     "worst": -1.147,
+     "best": 2.103,
+     "avg_without_best5pct": -0.0248
+    },
+    "NVDA": {
+     "n": 309,
+     "avg": -0.0292,
+     "median": -0.0335,
+     "t": -0.75,
+     "win_pct": 47.9,
+     "worst": -1.821,
+     "best": 1.657,
+     "avg_without_best5pct": -0.0988
+    },
+    "QQQ": {
+     "n": 280,
+     "avg": -0.0517,
+     "median": -0.0954,
+     "t": -1.34,
+     "win_pct": 41.1,
+     "worst": -1.569,
+     "best": 1.714,
+     "avg_without_best5pct": -0.1229
+    },
+    "SPY": {
+     "n": 267,
+     "avg": 0.0028,
+     "median": -0.0667,
+     "t": 0.07,
+     "win_pct": 43.8,
+     "worst": -1.423,
+     "best": 1.831,
+     "avg_without_best5pct": -0.0684
+    },
+    "TSLA": {
+     "n": 312,
+     "avg": -0.0547,
+     "median": -0.0657,
+     "t": -1.53,
+     "win_pct": 44.6,
+     "worst": -1.411,
+     "best": 1.43,
+     "avg_without_best5pct": -0.1162
+    },
+    "USO": {
+     "n": 282,
+     "avg": -0.0287,
+     "median": -0.0286,
+     "t": -0.77,
+     "win_pct": 47.9,
+     "worst": -2.231,
+     "best": 1.967,
+     "avg_without_best5pct": -0.0968
+    }
+   },
+   "groups": {
+    "ETFs (SPY QQQ GLD USO)": {
+     "all": {
+      "n": 1120,
+      "avg": -0.0279,
+      "median": -0.0542,
+      "t": -1.46,
+      "win_pct": 45.9,
+      "worst": -2.231,
+      "best": 1.967,
+      "avg_without_best5pct": -0.0961
+     },
+     "2016-20": {
+      "n": 465,
+      "avg": -0.0479,
+      "median": -0.0626,
+      "t": -1.62,
+      "win_pct": 45.6,
+      "worst": -1.672,
+      "best": 1.301,
+      "avg_without_best5pct": -0.1106
+     },
+     "2021-26": {
+      "n": 655,
+      "avg": -0.0137,
+      "median": -0.0433,
+      "t": -0.54,
+      "win_pct": 46.1,
+      "worst": -2.231,
+      "best": 1.967,
+      "avg_without_best5pct": -0.0872
+     },
+     "long": {
+      "n": 528,
+      "avg": 0.0212,
+      "median": 0.0185,
+      "t": 0.71,
+      "win_pct": 51.1,
+      "worst": -1.599,
+      "best": 1.781,
+      "avg_without_best5pct": -0.0475
+     },
+     "short": {
+      "n": 592,
+      "avg": -0.0717,
+      "median": -0.1127,
+      "t": -2.91,
+      "win_pct": 41.2,
+      "worst": -2.231,
+      "best": 1.967,
+      "avg_without_best5pct": -0.1411
+     },
+     "exits": {
+      "week end": 835,
+      "stop": 159,
+      "target": 126
+     },
+     "beta": 0.019,
+     "alpha_pct_yr": -1.64,
+     "alpha_t": -0.8,
+     "sharpe": -0.21,
+     "pass": false
+    },
+    "Mag 7": {
+     "all": {
+      "n": 2077,
+      "avg": -0.0143,
+      "median": -0.0352,
+      "t": -0.96,
+      "win_pct": 47.7,
+      "worst": -2.17,
+      "best": 4.609,
+      "avg_without_best5pct": -0.0799
+     },
+     "2016-20": {
+      "n": 884,
+      "avg": -0.031,
+      "median": -0.0495,
+      "t": -1.37,
+      "win_pct": 46.3,
+      "worst": -1.821,
+      "best": 1.971,
+      "avg_without_best5pct": -0.0955
+     },
+     "2021-26": {
+      "n": 1193,
+      "avg": -0.0019,
+      "median": -0.0221,
+      "t": -0.1,
+      "win_pct": 48.7,
+      "worst": -2.17,
+      "best": 4.609,
+      "avg_without_best5pct": -0.0693
+     },
+     "long": {
+      "n": 900,
+      "avg": 0.0264,
+      "median": 0.0251,
+      "t": 1.12,
+      "win_pct": 51.4,
+      "worst": -2.17,
+      "best": 2.103,
+      "avg_without_best5pct": -0.0387
+     },
+     "short": {
+      "n": 1177,
+      "avg": -0.0455,
+      "median": -0.0597,
+      "t": -2.39,
+      "win_pct": 44.8,
+      "worst": -1.466,
+      "best": 4.609,
+      "avg_without_best5pct": -0.1113
+     },
+     "exits": {
+      "week end": 1402,
+      "stop": 365,
+      "target": 310
+     },
+     "beta": 0.001,
+     "alpha_pct_yr": -0.2,
+     "alpha_t": -0.07,
+     "sharpe": -0.02,
+     "pass": false
+    }
+   },
+   "spy_by_gamma": {
+    "gamma<0": {
+     "n": 133,
+     "avg": 0.0558,
+     "median": -0.0614,
+     "t": 0.89,
+     "win_pct": 44.4,
+     "worst": -1.423,
+     "best": 1.831,
+     "avg_without_best5pct": -0.0263
+    },
+    "gamma>=0": {
+     "n": 72,
+     "avg": -0.0427,
+     "median": -0.1358,
+     "t": -0.74,
+     "win_pct": 37.5,
+     "worst": -1.029,
+     "best": 1.033,
+     "avg_without_best5pct": -0.1041
+    }
+   }
+  },
+  "C": {
+   "per_market": {
+    "AAPL": {
+     "n": 323,
+     "avg": -0.0483,
+     "median": -0.0455,
+     "t": -1.26,
+     "win_pct": 45.8,
+     "worst": -1.468,
+     "best": 2.317,
+     "avg_without_best5pct": -0.1352
+    },
+    "AMZN": {
+     "n": 325,
+     "avg": -0.0122,
+     "median": -0.0341,
+     "t": -0.31,
+     "win_pct": 46.8,
+     "worst": -2.18,
+     "best": 2.055,
+     "avg_without_best5pct": -0.1012
+    },
+    "GLD": {
+     "n": 301,
+     "avg": -0.0159,
+     "median": 0.0044,
+     "t": -0.4,
+     "win_pct": 50.5,
+     "worst": -1.887,
+     "best": 2.644,
+     "avg_without_best5pct": -0.1057
+    },
+    "GOOGL": {
+     "n": 348,
+     "avg": 0.0429,
+     "median": -0.0183,
+     "t": 1.0,
+     "win_pct": 48.0,
+     "worst": -1.25,
+     "best": 2.984,
+     "avg_without_best5pct": -0.0688
+    },
+    "META": {
+     "n": 341,
+     "avg": -0.0179,
+     "median": -0.0213,
+     "t": -0.45,
+     "win_pct": 48.1,
+     "worst": -1.249,
+     "best": 3.606,
+     "avg_without_best5pct": -0.1174
+    },
+    "MSFT": {
+     "n": 329,
+     "avg": 0.0117,
+     "median": 0.0068,
+     "t": 0.31,
+     "win_pct": 50.2,
+     "worst": -1.19,
+     "best": 2.841,
+     "avg_without_best5pct": -0.0704
+    },
+    "NVDA": {
+     "n": 342,
+     "avg": -0.0441,
+     "median": -0.081,
+     "t": -1.14,
+     "win_pct": 44.7,
+     "worst": -1.612,
+     "best": 2.353,
+     "avg_without_best5pct": -0.1348
+    },
+    "QQQ": {
+     "n": 320,
+     "avg": -0.0502,
+     "median": -0.0718,
+     "t": -1.38,
+     "win_pct": 43.8,
+     "worst": -1.482,
+     "best": 2.659,
+     "avg_without_best5pct": -0.1334
+    },
+    "SPY": {
+     "n": 331,
+     "avg": -0.0043,
+     "median": -0.0568,
+     "t": -0.12,
+     "win_pct": 45.0,
+     "worst": -1.322,
+     "best": 2.166,
+     "avg_without_best5pct": -0.0906
+    },
+    "TSLA": {
+     "n": 344,
+     "avg": -0.0761,
+     "median": -0.0996,
+     "t": -2.0,
+     "win_pct": 43.6,
+     "worst": -1.568,
+     "best": 1.822,
+     "avg_without_best5pct": -0.1593
+    },
+    "USO": {
+     "n": 304,
+     "avg": -0.0357,
+     "median": -0.0332,
+     "t": -0.95,
+     "win_pct": 46.7,
+     "worst": -2.177,
+     "best": 3.62,
+     "avg_without_best5pct": -0.1173
+    }
+   },
+   "groups": {
+    "ETFs (SPY QQQ GLD USO)": {
+     "all": {
+      "n": 1256,
+      "avg": -0.0264,
+      "median": -0.0417,
+      "t": -1.42,
+      "win_pct": 46.4,
+      "worst": -2.177,
+      "best": 3.62,
+      "avg_without_best5pct": -0.1108
+     },
+     "2016-20": {
+      "n": 559,
+      "avg": -0.0535,
+      "median": -0.0718,
+      "t": -2.0,
+      "win_pct": 43.6,
+      "worst": -1.75,
+      "best": 2.644,
+      "avg_without_best5pct": -0.1313
+     },
+     "2021-26": {
+      "n": 697,
+      "avg": -0.0046,
+      "median": -0.0185,
+      "t": -0.18,
+      "win_pct": 48.6,
+      "worst": -2.177,
+      "best": 3.62,
+      "avg_without_best5pct": -0.093
+     },
+     "long": {
+      "n": 594,
+      "avg": 0.0237,
+      "median": 0.0405,
+      "t": 0.82,
+      "win_pct": 53.5,
+      "worst": -1.887,
+      "best": 2.153,
+      "avg_without_best5pct": -0.057
+     },
+     "short": {
+      "n": 662,
+      "avg": -0.0713,
+      "median": -0.0907,
+      "t": -2.98,
+      "win_pct": 40.0,
+      "worst": -2.177,
+      "best": 3.62,
+      "avg_without_best5pct": -0.158
+     },
+     "exits": {
+      "week end": 1081,
+      "stop": 175
+     },
+     "beta": 0.044,
+     "alpha_pct_yr": -2.28,
+     "alpha_t": -1.21,
+     "sharpe": -0.27,
+     "pass": false
+    },
+    "Mag 7": {
+     "all": {
+      "n": 2352,
+      "avg": -0.0205,
+      "median": -0.0396,
+      "t": -1.38,
+      "win_pct": 46.7,
+      "worst": -2.18,
+      "best": 3.606,
+      "avg_without_best5pct": -0.1107
+     },
+     "2016-20": {
+      "n": 1049,
+      "avg": -0.0396,
+      "median": -0.0518,
+      "t": -1.79,
+      "win_pct": 46.4,
+      "worst": -1.612,
+      "best": 2.89,
+      "avg_without_best5pct": -0.1293
+     },
+     "2021-26": {
+      "n": 1303,
+      "avg": -0.0051,
+      "median": -0.0331,
+      "t": -0.25,
+      "win_pct": 47.0,
+      "worst": -2.18,
+      "best": 3.606,
+      "avg_without_best5pct": -0.0966
+     },
+     "long": {
+      "n": 1022,
+      "avg": 0.0336,
+      "median": 0.0056,
+      "t": 1.42,
+      "win_pct": 50.5,
+      "worst": -2.18,
+      "best": 2.984,
+      "avg_without_best5pct": -0.0598
+     },
+     "short": {
+      "n": 1330,
+      "avg": -0.062,
+      "median": -0.0715,
+      "t": -3.28,
+      "win_pct": 43.8,
+      "worst": -1.568,
+      "best": 3.606,
+      "avg_without_best5pct": -0.1504
+     },
+     "exits": {
+      "week end": 1914,
+      "stop": 438
+     },
+     "beta": 0.021,
+     "alpha_pct_yr": -1.53,
+     "alpha_t": -0.51,
+     "sharpe": -0.13,
+     "pass": false
+    }
+   },
+   "spy_by_gamma": {
+    "gamma<0": {
+     "n": 134,
+     "avg": 0.069,
+     "median": -0.0439,
+     "t": 1.13,
+     "win_pct": 46.3,
+     "worst": -1.041,
+     "best": 2.137,
+     "avg_without_best5pct": -0.0213
+    },
+    "gamma>=0": {
+     "n": 113,
+     "avg": -0.084,
+     "median": -0.1255,
+     "t": -1.48,
+     "win_pct": 38.1,
+     "worst": -1.322,
+     "best": 2.166,
+     "avg_without_best5pct": -0.1748
+    }
+   }
+  }
+ },
+ "band_behaviour": {
+  "AAPL": {
+   "weeks": 570,
+   "close_beyond_1sd_pct": 30.4,
+   "touched_1sd_pct": 57.0,
+   "of_touches_went_to_2sd_pct": 19.7
+  },
+  "AMZN": {
+   "weeks": 571,
+   "close_beyond_1sd_pct": 31.7,
+   "touched_1sd_pct": 57.1,
+   "of_touches_went_to_2sd_pct": 17.5
+  },
+  "GLD": {
+   "weeks": 569,
+   "close_beyond_1sd_pct": 28.1,
+   "touched_1sd_pct": 53.1,
+   "of_touches_went_to_2sd_pct": 17.2
+  },
+  "GOOGL": {
+   "weeks": 571,
+   "close_beyond_1sd_pct": 33.3,
+   "touched_1sd_pct": 60.9,
+   "of_touches_went_to_2sd_pct": 17.8
+  },
+  "META": {
+   "weeks": 571,
+   "close_beyond_1sd_pct": 32.2,
+   "touched_1sd_pct": 60.2,
+   "of_touches_went_to_2sd_pct": 20.9
+  },
+  "MSFT": {
+   "weeks": 571,
+   "close_beyond_1sd_pct": 27.8,
+   "touched_1sd_pct": 57.6,
+   "of_touches_went_to_2sd_pct": 15.2
+  },
+  "NVDA": {
+   "weeks": 570,
+   "close_beyond_1sd_pct": 33.9,
+   "touched_1sd_pct": 60.5,
+   "of_touches_went_to_2sd_pct": 20.6
+  },
+  "QQQ": {
+   "weeks": 570,
+   "close_beyond_1sd_pct": 30.5,
+   "touched_1sd_pct": 56.1,
+   "of_touches_went_to_2sd_pct": 14.1
+  },
+  "SPY": {
+   "weeks": 569,
+   "close_beyond_1sd_pct": 32.0,
+   "touched_1sd_pct": 58.2,
+   "of_touches_went_to_2sd_pct": 12.1
+  },
+  "TSLA": {
+   "weeks": 569,
+   "close_beyond_1sd_pct": 33.4,
+   "touched_1sd_pct": 60.6,
+   "of_touches_went_to_2sd_pct": 22.9
+  },
+  "USO": {
+   "weeks": 570,
+   "close_beyond_1sd_pct": 28.9,
+   "touched_1sd_pct": 53.7,
+   "of_touches_went_to_2sd_pct": 15.0
+  }
+ }
+}
