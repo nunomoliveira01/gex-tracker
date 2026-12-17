@@ -1,0 +1,32 @@
+name: Research - Test 26 diversified trend on Darwinex CFDs
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/research-trend-multi.yml, research/trend_multi.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install pandas numpy yfinance
+      - run: npm install --no-save dukascopy-node@latest
+      - run: cd research && python trend_multi.py fetch
+      - run: node research/node/duka_daily.js research/data/trend/duka 2003 eurusd gbpusd usdjpy audusd usdcad usdchf nzdusd xauusd xagusd lightcmdusd gascmdusd usa500idxusd usatechidxusd usa30idxusd deuidxeur eusidxeur gbridxgbp jpnidxjpy espidxeur > research/data/trend/duka_log.txt 2>&1; cat research/data/trend/duka_log.txt
+      - run: cd research && python trend_multi.py run > results_trend_multi_log.txt 2>&1; tail -5 results_trend_multi_log.txt
+        shell: bash
+      - if: always()
+        run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add -f research/data/trend research/results_trend_multi* || true
+          git diff --cached --quiet || git commit -m "research: Test 26 data + results"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 7; done
