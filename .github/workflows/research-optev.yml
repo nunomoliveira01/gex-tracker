@@ -1,0 +1,61 @@
+name: Research - Tests 24 + 25 option data (earnings crush, weekly bands)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/research-optev.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: thetadata
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas numpy scipy yfinance
+      - name: Start Theta Terminal
+        env:
+          TD_EMAIL: ${{ secrets.THETADATA_EMAIL }}
+          TD_PASSWORD: ${{ secrets.THETADATA_PASSWORD }}
+          TD_JAR_URL: ${{ vars.THETADATA_JAR_URL }}
+        run: |
+          if [ -z "$TD_EMAIL" ] || [ -z "$TD_PASSWORD" ]; then
+            echo "::error::Secrets THETADATA_EMAIL / THETADATA_PASSWORD are missing or empty (Settings > Secrets and variables > Actions > Repository secrets)"; exit 1; fi
+          mkdir -p ~/theta && cd ~/theta
+          printf '%s\n%s\n' "$TD_EMAIL" "$TD_PASSWORD" > creds.txt
+          ok=0
+          for u in "$TD_JAR_URL" https://download-unstable.thetadata.us/ThetaTerminalv3.jar https://download-stable.thetadata.us/ThetaTerminalv3.jar https://download.thetadata.us/ThetaTerminalv3.jar; do
+            [ -z "$u" ] && continue
+            if curl -fsSL -o ThetaTerminalv3.jar "$u" && unzip -tq ThetaTerminalv3.jar >/dev/null 2>&1; then echo "jar from $u"; ok=1; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "Could not download ThetaTerminalv3.jar - set repository variable THETADATA_JAR_URL"; exit 1; }
+          nohup java -Xmx6g -jar ThetaTerminalv3.jar --creds-file=creds.txt > terminal.log 2>&1 &
+          up=0
+          for i in $(seq 1 60); do
+            curl -s -o /dev/null "http://127.0.0.1:25503/v3/option/list/symbols?format=csv" && { echo "terminal up after ${i}x5s"; up=1; break; }
+            sleep 5
+          done
+          # terminal log without anything that looks like an email or password
+          grep -viE "password|@" terminal.log | tail -40 || true
+          [ "$up" = 1 ] || { echo "::error::Theta Terminal did not start"; exit 1; }
+      - run: cd research && python opt_events_fetch.py prices
+      - run: cd research && python opt_events_fetch.py earnings > data/optev/log_earnings.txt 2>&1; tail -40 data/optev/log_earnings.txt
+        shell: bash
+      - run: cd research && python opt_events_fetch.py weekly 4.3 > data/optev/log_weekly.txt 2>&1; tail -20 data/optev/log_weekly.txt; tail -3 data/optev/weekly_atm.csv; wc -l data/optev/*.csv
+        shell: bash
+      - if: always()
+        run: |
+          git config user.name "gex-bot"; git config user.email "gex-bot@users.noreply.github.com"
+          git add -f research/data/optev || true
+          git diff --cached --quiet || git commit -m "research: Tests 24+25 option data"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 7; done
