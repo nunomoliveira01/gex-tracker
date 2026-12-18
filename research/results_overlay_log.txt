@@ -1,0 +1,4 @@
+base {'trades': 2461, 'avg_R': 0.1045, 'total_R': 257.3, 'pf': 1.173, 'win_pct': 36.7, 'worst_R': -3.33, 'sharpe_daily_R': 0.726, 'avg_bars_waited': 0.0, 'avg_entry_gain_pts': 0.0}
+O1 entry only {'trades': 2383, 'avg_R': 0.0855, 'total_R': 203.8, 'pf': 1.14, 'win_pct': 36.9, 'worst_R': -3.26, 'sharpe_daily_R': 0.585, 'avg_bars_waited': 1.93, 'avg_entry_gain_pts': -0.067}
+O2 stop exit only {'trades': 2447, 'avg_R': 0.0921, 'total_R': 225.3, 'pf': 1.144, 'win_pct': 39.3, 'worst_R': -10.02, 'sharpe_daily_R': 0.589, 'avg_bars_waited': 0.0, 'avg_entry_gain_pts': 0.0}
+O3 entry + exit (paper) {'trades': 2374, 'avg_R': 0.0818, 'total_R': 194.2, 'pf': 1.128, 'win_pct': 38.6, 'worst_R': -17.17, 'sharpe_daily_R': 0.509, 'avg_bars_waited': 1.93, 'avg_entry_gain_pts': -0.112}

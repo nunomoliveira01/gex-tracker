@@ -1,0 +1,282 @@
+{
+ "cost_per_fill": 0.79,
+ "versions": {
+  "base": {
+   "signals_skipped": 0,
+   "2012-19": {
+    "trades": 1340,
+    "avg_R": 0.0332,
+    "total_R": 44.4,
+    "pf": 1.049,
+    "win_pct": 35.1,
+    "worst_R": -3.33,
+    "sharpe_daily_R": 0.216,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   },
+   "2020-26": {
+    "trades": 1121,
+    "avg_R": 0.1898,
+    "total_R": 212.8,
+    "pf": 1.368,
+    "win_pct": 38.6,
+    "worst_R": -1.13,
+    "sharpe_daily_R": 1.461,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   },
+   "all": {
+    "trades": 2461,
+    "avg_R": 0.1045,
+    "total_R": 257.3,
+    "pf": 1.173,
+    "win_pct": 36.7,
+    "worst_R": -3.33,
+    "sharpe_daily_R": 0.726,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   },
+   "live_cost_filter_all": {
+    "trades": 1353,
+    "avg_R": 0.1739,
+    "total_R": 235.3,
+    "pf": 1.334,
+    "win_pct": 38.5,
+    "worst_R": -1.1,
+    "sharpe_daily_R": 1.021,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   },
+   "live_cost_filter_2020-26": {
+    "trades": 1112,
+    "avg_R": 0.1862,
+    "total_R": 207.0,
+    "pf": 1.36,
+    "win_pct": 38.4,
+    "worst_R": -1.1,
+    "sharpe_daily_R": 1.424,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   }
+  },
+  "O1 entry only": {
+   "signals_skipped": 0,
+   "2012-19": {
+    "trades": 1286,
+    "avg_R": 0.0175,
+    "total_R": 22.5,
+    "pf": 1.026,
+    "win_pct": 34.4,
+    "worst_R": -3.26,
+    "sharpe_daily_R": 0.111,
+    "avg_bars_waited": 1.9,
+    "avg_entry_gain_pts": 0.082
+   },
+   "2020-26": {
+    "trades": 1097,
+    "avg_R": 0.1652,
+    "total_R": 181.2,
+    "pf": 1.316,
+    "win_pct": 39.9,
+    "worst_R": -1.13,
+    "sharpe_daily_R": 1.276,
+    "avg_bars_waited": 1.97,
+    "avg_entry_gain_pts": -0.241
+   },
+   "all": {
+    "trades": 2383,
+    "avg_R": 0.0855,
+    "total_R": 203.8,
+    "pf": 1.14,
+    "win_pct": 36.9,
+    "worst_R": -3.26,
+    "sharpe_daily_R": 0.585,
+    "avg_bars_waited": 1.93,
+    "avg_entry_gain_pts": -0.067
+   },
+   "live_cost_filter_all": {
+    "trades": 1318,
+    "avg_R": 0.1685,
+    "total_R": 222.0,
+    "pf": 1.325,
+    "win_pct": 40.1,
+    "worst_R": -1.1,
+    "sharpe_daily_R": 0.984,
+    "avg_bars_waited": 1.95,
+    "avg_entry_gain_pts": -0.059
+   },
+   "live_cost_filter_2020-26": {
+    "trades": 1089,
+    "avg_R": 0.1622,
+    "total_R": 176.6,
+    "pf": 1.31,
+    "win_pct": 39.8,
+    "worst_R": -1.1,
+    "sharpe_daily_R": 1.246,
+    "avg_bars_waited": 1.98,
+    "avg_entry_gain_pts": -0.262
+   }
+  },
+  "O2 stop exit only": {
+   "signals_skipped": 0,
+   "2012-19": {
+    "trades": 1327,
+    "avg_R": 0.0054,
+    "total_R": 7.1,
+    "pf": 1.007,
+    "win_pct": 37.5,
+    "worst_R": -10.02,
+    "sharpe_daily_R": 0.032,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   },
+   "2020-26": {
+    "trades": 1120,
+    "avg_R": 0.1948,
+    "total_R": 218.1,
+    "pf": 1.363,
+    "win_pct": 41.4,
+    "worst_R": -5.31,
+    "sharpe_daily_R": 1.402,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   },
+   "all": {
+    "trades": 2447,
+    "avg_R": 0.0921,
+    "total_R": 225.3,
+    "pf": 1.144,
+    "win_pct": 39.3,
+    "worst_R": -10.02,
+    "sharpe_daily_R": 0.589,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   },
+   "live_cost_filter_all": {
+    "trades": 1348,
+    "avg_R": 0.1764,
+    "total_R": 237.9,
+    "pf": 1.327,
+    "win_pct": 41.3,
+    "worst_R": -5.31,
+    "sharpe_daily_R": 0.968,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   },
+   "live_cost_filter_2020-26": {
+    "trades": 1111,
+    "avg_R": 0.1901,
+    "total_R": 211.2,
+    "pf": 1.353,
+    "win_pct": 41.2,
+    "worst_R": -5.31,
+    "sharpe_daily_R": 1.361,
+    "avg_bars_waited": 0.0,
+    "avg_entry_gain_pts": 0.0
+   }
+  },
+  "O3 entry + exit (paper)": {
+   "signals_skipped": 0,
+   "2012-19": {
+    "trades": 1280,
+    "avg_R": -0.0027,
+    "total_R": -3.5,
+    "pf": 0.996,
+    "win_pct": 36.2,
+    "worst_R": -17.17,
+    "sharpe_daily_R": -0.016,
+    "avg_bars_waited": 1.89,
+    "avg_entry_gain_pts": 0.058
+   },
+   "2020-26": {
+    "trades": 1094,
+    "avg_R": 0.1807,
+    "total_R": 197.7,
+    "pf": 1.336,
+    "win_pct": 41.4,
+    "worst_R": -8.35,
+    "sharpe_daily_R": 1.29,
+    "avg_bars_waited": 1.98,
+    "avg_entry_gain_pts": -0.311
+   },
+   "all": {
+    "trades": 2374,
+    "avg_R": 0.0818,
+    "total_R": 194.2,
+    "pf": 1.128,
+    "win_pct": 38.6,
+    "worst_R": -17.17,
+    "sharpe_daily_R": 0.509,
+    "avg_bars_waited": 1.93,
+    "avg_entry_gain_pts": -0.112
+   },
+   "live_cost_filter_all": {
+    "trades": 1313,
+    "avg_R": 0.1755,
+    "total_R": 230.4,
+    "pf": 1.327,
+    "win_pct": 41.3,
+    "worst_R": -8.35,
+    "sharpe_daily_R": 0.952,
+    "avg_bars_waited": 1.96,
+    "avg_entry_gain_pts": -0.137
+   },
+   "live_cost_filter_2020-26": {
+    "trades": 1086,
+    "avg_R": 0.1776,
+    "total_R": 192.9,
+    "pf": 1.33,
+    "win_pct": 41.3,
+    "worst_R": -8.35,
+    "sharpe_daily_R": 1.261,
+    "avg_bars_waited": 1.98,
+    "avg_entry_gain_pts": -0.332
+   }
+  }
+ },
+ "paired_vs_base": {
+  "O1 entry only": {
+   "2012-19": {
+    "avg_daily_R_diff": -0.01075,
+    "t": -0.51
+   },
+   "2020-26": {
+    "avg_daily_R_diff": -0.01745,
+    "t": -1.15
+   },
+   "all": {
+    "avg_daily_R_diff": -0.0139,
+    "t": -1.05
+   }
+  },
+  "O2 stop exit only": {
+   "2012-19": {
+    "avg_daily_R_diff": -0.01831,
+    "t": -1.19
+   },
+   "2020-26": {
+    "avg_daily_R_diff": 0.00294,
+    "t": 0.28
+   },
+   "all": {
+    "avg_daily_R_diff": -0.00832,
+    "t": -0.88
+   }
+  },
+  "O3 entry + exit (paper)": {
+   "2012-19": {
+    "avg_daily_R_diff": -0.02352,
+    "t": -0.9
+   },
+   "2020-26": {
+    "avg_daily_R_diff": -0.00835,
+    "t": -0.46
+   },
+   "all": {
+    "avg_daily_R_diff": -0.01639,
+    "t": -1.01
+   }
+  }
+ },
+ "verdict_pass": false
+}
